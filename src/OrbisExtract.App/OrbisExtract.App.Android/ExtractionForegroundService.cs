@@ -41,6 +41,9 @@ public sealed class ExtractionForegroundService : Service
                 StopSelf(startId);
                 break;
         }
+        // A stale notification button must not leave an idle service running.
+        if (intent?.Action != AndroidNotificationHelper.ActionStart && !AndroidNotificationHelper.IsActive)
+            StopSelf(startId);
         return StartCommandResult.NotSticky;
     }
 

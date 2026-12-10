@@ -18,8 +18,6 @@ namespace OrbisExtract.App.Android;
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 public class MainActivity : AvaloniaMainActivity
 {
-    private const string CHANNEL_ID = "orbis_extract_channel";
-
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         UpdateChecker.IsPlayInstall = IsInstalledFromPlayStore;
@@ -27,11 +25,7 @@ public class MainActivity : AvaloniaMainActivity
         UpdateChecker.OpenAndroidUrl = url => StartActivity(new Intent(Intent.ActionView, global::Android.Net.Uri.Parse(url)));
         base.OnCreate(savedInstanceState);
 
-        // Cria o canal de notificação imediatamente para evitar erros em versões recentes do Android
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
-            CreateNotificationChannel();
-
-        // Inicializa o helper de notificações
+        // O helper cria o único canal de notificação (importância baixa, nome traduzido).
         AppNotificationHelper.Initialize();
 
         // Android 13+ exige consentimento em tempo de execução para exibir notificações
@@ -64,25 +58,4 @@ public class MainActivity : AvaloniaMainActivity
 #pragma warning restore CA1416
     }
 
-    private void CreateNotificationChannel()
-    {
-#pragma warning disable CA1416 // Called only when SDK >= 26.
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
-        {
-            var channel = new NotificationChannel(
-                CHANNEL_ID,
-                "OrbisExtract - Extração",
-                NotificationImportance.High
-            );
-            channel.EnableVibration(false);
-            channel.SetSound(null, null);
-            
-            var nm = GetNotificationManager();
-            nm.CreateNotificationChannel(channel);
-        }
-#pragma warning restore CA1416
-    }
-
-    private NotificationManagerCompat GetNotificationManager() => 
-        NotificationManagerCompat.From(this) ?? throw new System.InvalidOperationException("Notification manager unavailable.");
 }

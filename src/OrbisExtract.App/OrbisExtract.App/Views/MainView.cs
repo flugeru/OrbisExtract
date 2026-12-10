@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Controls.Primitives;
@@ -30,6 +31,7 @@ public sealed class MainView : UserControl
 {
     private const int MaxLogLines = 250;
     private const string RepositoryUrl = "https://github.com/flugeru/OrbisExtract";
+    private const string ResumeHint = "Para continuar de onde parou, marque \"Retomar e verificar arquivos existentes\" e extraia de novo.";
 
     // Pacote
     private readonly TextBlock _fileName;
@@ -98,6 +100,7 @@ public sealed class MainView : UserControl
     private readonly List<(TextBox Box, string Original)> _logEntries = new();
     private readonly Dictionary<TextBlock, string> _localizedLabels = new();
     private readonly Dictionary<Button, string> _localizedButtons = new();
+    private readonly Dictionary<Button, string> _tips = new();
     private readonly Dictionary<Button, (string Mode, string Label, TextBlock Name, TextBlock Check)> _languageChoices = new();
     private readonly Dictionary<TextBlock, Func<string>> _dynamicLabels = new();
 
@@ -358,7 +361,10 @@ public sealed class MainView : UserControl
         foreach (var label in new[] { _fileName, _destinationName, _gameTitle, _version, _contentId, _stateTitle, _counter, _status, _bannerText, _updateMessage, _aboutChangelog })
             _localizedLabels.Remove(label);
         foreach (var button in this.GetLogicalDescendants().OfType<Button>())
+        {
             if (button.Content is string text) _localizedButtons[button] = text;
+            if (ToolTip.GetTip(button) is string tip) _tips[button] = tip;
+        }
         AppLanguage.Changed += ApplyLanguage;
         DetachedFromVisualTree += (_, _) =>
         {
@@ -630,9 +636,12 @@ public sealed class MainView : UserControl
         }
         foreach (var (label, value) in _dynamicLabels) label.Text = value();
         foreach (var (box, original) in _logEntries) box.Text = LocalizeLog(original);
-        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
-            if (ToolTip.GetTip(button) is string tip && tip is ("Sobre" or "Configurações" or "About" or "Settings"))
-                ToolTip.SetTip(button, AppLanguage.Text(tip is "About" ? "Sobre" : tip is "Settings" ? "Configurações" : tip));
+        foreach (var (button, tip) in _tips)
+        {
+            var text = AppLanguage.Text(tip);
+            ToolTip.SetTip(button, text);
+            AutomationProperties.SetName(button, text);
+        }
     }
 
     private void SetLocalized(TextBlock label, Func<string> value)
@@ -1229,8 +1238,8 @@ public sealed class MainView : UserControl
             if (info.Kind == PackageKind.BaseGame) _chips.Children.Add(UiTheme.Chip(AppLanguage.Text("Jogo base")));
             if (info.Kind is PackageKind.Update or PackageKind.DeltaUpdate) _chips.Children.Add(UiTheme.Chip("Update"));
             _chips.IsVisible = true;
-            SetLiteral(_gameTitle, info.Title);
-            SetLiteral(_version, info.Version);
+            SetLocalized(_gameTitle, () => AppLanguage.Text(info.Title));
+            SetLocalized(_version, () => AppLanguage.Text(info.Version));
             SetLiteral(_contentId, info.ContentId);
             _infoRows.IsVisible = true;
             if (preview.Artwork is { } png && await ShowArtworkAsync(png, preview.ArtworkWidth, token))
@@ -1312,6 +1321,7 @@ public sealed class MainView : UserControl
         if (top is null || _run is not null || _selecting) return;
 
         IReadOnlyList<IStorageFolder> folders;
+        _selecting = true;
         try
         {
             folders = await top.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
@@ -1330,6 +1340,7 @@ public sealed class MainView : UserControl
             Log($"Aviso ao abrir o seletor de pastas: {ex.Message}");
             return;
         }
+        finally { _selecting = false; }
 
         if (folders.Count == 0) return;
         _destination = folders[0];
@@ -1378,6 +1389,10 @@ public sealed class MainView : UserControl
 
         var progressSlots = Enumerable.Range(0, packages.Count).Select(_ => new PackageProgress()).ToArray();
         int progressTotal = 0;
+        // Each package counts in proportion to its size, so a small update does not
+        // weigh as much as a 26 GB base game in the overall percentage.
+        var progressWeights = new double[packages.Count];
+        double progressWeightSum = 1;
         long lastNotificationSecond = -1;
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         timer.Tick += (_, _) =>
@@ -1388,7 +1403,8 @@ public sealed class MainView : UserControl
             var snapshots = progressSlots.Select(slot => slot.Snapshot).ToArray();
             int done = snapshots.Count(snapshot => snapshot.Completed);
             int active = snapshots.Count(snapshot => snapshot.Active);
-            double fraction = Math.Clamp(snapshots.Sum(snapshot => snapshot.Fraction) / progressTotal, 0, 1);
+            double fraction = Math.Clamp(
+                snapshots.Select((snapshot, index) => snapshot.Fraction * progressWeights[index]).Sum() / progressWeightSum, 0, 1);
             string Detail() => $"{done:N0} {AppLanguage.Text("de")} {progressTotal:N0} PKGs · {active:N0} {AppLanguage.Text("em execução")}";
             _progress.IsIndeterminate = false;
             _progress.Value = fraction * 100;
@@ -1435,6 +1451,9 @@ public sealed class MainView : UserControl
             _clock.Restart();
             AppNotificationHelper.StartExtraction(batchName, selectedFolder.Name, 0, 0);
             timer.Start();
+            foreach (var member in plan.Groups.SelectMany(group => group.Packages))
+                progressWeights[member.Index] = Math.Max(member.Size, 1);
+            progressWeightSum = Math.Max(progressWeights.Sum(), 1);
             progressTotal = plan.Groups.Sum(group => group.Packages.Count);
             var hardware = GetHardwareBudget();
             int workers = Math.Min(ParallelExtraction.WorkerLimit(hardware.Processors, hardware.Bytes, limitedIo,
@@ -1525,6 +1544,7 @@ public sealed class MainView : UserControl
             SetLocalized(_counter, () => AppLanguage.Text("A extração foi interrompida."));
             ShowBanner("Extração cancelada.", UiTheme.Primary);
             Log("Extração cancelada.");
+            if (packages.Count == 1) Log(ResumeHint);
             AppNotificationHelper.CancelExtraction();
         }
         catch (Exception ex)
@@ -1534,6 +1554,7 @@ public sealed class MainView : UserControl
             SetLocalized(_counter, () => AppLanguage.Text("Veja o log detalhado para mais informações."));
             SetBanner(() => $"{AppLanguage.Text("Falha na extração:")} {AppLanguage.Message(ex.Message)}", UiTheme.Error);
             Log($"Falha na extração: {ex.Message}");
+            if (packages.Count == 1) Log(ResumeHint);
             AppNotificationHelper.ShowError(AppLanguage.Message(ex.Message));
         }
         finally
@@ -1577,7 +1598,9 @@ public sealed class MainView : UserControl
             {
                 await using var source = await file.OpenReadAsync();
                 var metadata = await new OpenOrbisPkgMetadataReader().ReadAsync(source, ct);
-                inputs[index] = new BatchPackage(index, file.Name, metadata);
+                long size = 0;
+                try { if (source.CanSeek) size = source.Length; } catch (NotSupportedException) { }
+                inputs[index] = new BatchPackage(index, file.Name, metadata, size);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -1612,6 +1635,19 @@ public sealed class MainView : UserControl
 
         Log($"{package.Name}: {AppLanguage.Text("Preparando cópia temporária para leitura.")}");
         var tempPath = Path.Combine(Path.GetTempPath(), $"orbisextract-{Guid.NewGuid():N}.pkg");
+        long stagedLength = 0;
+        try { stagedLength = original.Length; } catch (NotSupportedException) { }
+        if (stagedLength > 0)
+        {
+            try
+            {
+                var free = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(tempPath))!).AvailableFreeSpace;
+                if (stagedLength > free)
+                    throw new PkgExtractionException(
+                        $"Espaço insuficiente para a cópia temporária. Necessário: {stagedLength:N0} bytes; disponível: {free:N0} bytes.");
+            }
+            catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException or NotSupportedException) { }
+        }
         await using var staged = new FileStream(tempPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None,
             1024 * 1024, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
         var buffer = ArrayPool<byte>.Shared.Rent(1024 * 1024);

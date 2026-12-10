@@ -2,7 +2,7 @@ using System.Text;
 
 namespace OrbisExtract.Core;
 
-public sealed record BatchPackage(int Index, string Name, PackageMetadata Metadata);
+public sealed record BatchPackage(int Index, string Name, PackageMetadata Metadata, long Size = 0);
 public sealed record PackageGroup(string OutputName, IReadOnlyList<BatchPackage> Packages);
 public sealed record BatchIssue(string Package, string Reason);
 public sealed record BatchPlan(IReadOnlyList<PackageGroup> Groups, IReadOnlyList<BatchIssue> Issues);

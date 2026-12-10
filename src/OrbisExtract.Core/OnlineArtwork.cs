@@ -14,6 +14,8 @@ public sealed class CommonsArtworkSearch
     private const int MaxImageBytes = 3 * 1024 * 1024;
     private static readonly HttpClient DefaultClient = new(new HttpClientHandler { AllowAutoRedirect = false });
     private static readonly string[] ArtworkTerms = ["cover", "box art", "key art", "artwork", "wallpaper", "screenshot", "screen shot", "gameplay"];
+    private static readonly string UserAgentVersion =
+        (System.Reflection.Assembly.GetEntryAssembly() ?? typeof(CommonsArtworkSearch).Assembly).GetName().Version?.ToString(3) ?? "1.0";
     private readonly HttpClient client;
     private readonly Dictionary<string, (OnlineArtwork? Artwork, DateTimeOffset Expiry)> cache = new(StringComparer.OrdinalIgnoreCase);
 
@@ -82,7 +84,7 @@ public sealed class CommonsArtworkSearch
     private async Task<byte[]?> FetchAsync(Uri uri, int byteLimit, string[] mediaTypes, CancellationToken token)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        request.Headers.UserAgent.ParseAdd("OrbisExtract/1.0.5 (+https://github.com/flugeru/OrbisExtract)");
+        request.Headers.UserAgent.ParseAdd($"OrbisExtract/{UserAgentVersion} (+https://github.com/flugeru/OrbisExtract)");
         using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode || response.Content.Headers.ContentLength > byteLimit ||
             !mediaTypes.Contains(response.Content.Headers.ContentType?.MediaType, StringComparer.OrdinalIgnoreCase))

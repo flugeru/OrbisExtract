@@ -5,7 +5,7 @@ using Avalonia.Android;
 
 namespace OrbisExtract.App.Android
 {
-    [Application]
+    [Application(AllowBackup = false)]
     public class Application : AvaloniaAndroidApplication<OrbisExtract.App.App>
     {
         protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)

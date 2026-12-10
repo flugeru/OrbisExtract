@@ -11,7 +11,10 @@ namespace OrbisExtract.App.Android;
 /// <summary>Notificações persistentes e integração com o serviço foreground da extração.</summary>
 public static class AndroidNotificationHelper
 {
-    internal const string ChannelId = "orbis_extract_channel";
+    // New id: installs that already hold the old high-importance channel keep its
+    // settings forever, so progress moved to a fresh low-importance channel.
+    internal const string ChannelId = "orbis_extract_progress";
+    private const string LegacyChannelId = "orbis_extract_channel";
     internal const int NotificationId = 1;
     private const int ResultNotificationId = 2;
     internal const string ActionStart = "orbisextract.action.START";
@@ -30,6 +33,7 @@ public static class AndroidNotificationHelper
     internal static void RequestCancellation() => CancellationRequested?.Invoke();
     private static Context? _context;
     private static bool _active;
+    internal static bool IsActive => _active;
     private static int _smallIcon;
     private static string _packageName = "PKG";
     private static string _destinationName = "Destino selecionado";
@@ -236,7 +240,9 @@ public static class AndroidNotificationHelper
         };
         channel.EnableVibration(false);
         channel.SetSound(null, null);
-        NotificationManagerCompat.From(context)?.CreateNotificationChannel(channel);
+        var manager = NotificationManagerCompat.From(context);
+        manager?.DeleteNotificationChannel(LegacyChannelId);
+        manager?.CreateNotificationChannel(channel);
 #pragma warning restore CA1416
     }
 }

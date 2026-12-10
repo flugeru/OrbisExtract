@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
@@ -186,6 +187,15 @@ public sealed class App : Application
             VerticalContentAlignment = VerticalAlignment.Center
         };
         ToolTip.SetTip(button, tooltip);
+        void Localize()
+        {
+            var text = AppLanguage.Text(tooltip);
+            ToolTip.SetTip(button, text);
+            AutomationProperties.SetName(button, text);
+        }
+        Localize();
+        button.AttachedToVisualTree += (_, _) => { AppLanguage.Changed += Localize; Localize(); };
+        button.DetachedFromVisualTree += (_, _) => AppLanguage.Changed -= Localize;
         button.PointerEntered += (_, _) =>
         {
             button.Background = UiTheme.Brush(isClose ? "#B32636" : UiTheme.SurfaceElevated);
