@@ -14,6 +14,7 @@ OrbisExtract's own code is licensed under [GPL-3.0-only](LICENSE). The [historic
 | [Avalonia UI](https://github.com/AvaloniaUI/Avalonia) | MIT. UI framework, Fluent theme and platform backends. The [`Avalonia.Fonts.Inter`](https://www.nuget.org/packages/Avalonia.Fonts.Inter) package is MIT; the bundled [Inter font family](https://github.com/rsms/inter/blob/master/LICENSE.txt) is licensed separately under SIL OFL 1.1. |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT. View models and UI state. |
 | [Xamarin.AndroidX.Core.SplashScreen](https://www.nuget.org/packages/Xamarin.AndroidX.Core.SplashScreen/1.0.1.15) | `MIT AND Apache-2.0`, as declared by the NuGet package. Android splash screen bindings and AndroidX components. |
+| [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) | SIL OFL 1.1 (license in `Assets/Fonts/FamiljenGrotesk-OFL.txt`). Bundled as the UI text font. |
 | [.NET runtime](https://github.com/dotnet/runtime) | MIT, with [separate third-party notices](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT). Self-contained desktop builds include runtime components. |
 
 ### Development tools and assets

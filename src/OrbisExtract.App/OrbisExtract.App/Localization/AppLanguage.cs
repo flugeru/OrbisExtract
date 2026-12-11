@@ -45,7 +45,7 @@ public static class AppLanguage
         ["Pasta de destino"] = "Destination folder", ["Pronto para extrair"] = "Ready to extract",
         ["Aguardando seleção de arquivo e destino."] = "Waiting for a file and destination.", ["Cancelar"] = "Cancel",
         ["Extrair PKG"] = "Extract PKG", ["Ferramenta de extração para pacotes PlayStation 4."] = "Extraction tool for PlayStation 4 packages.",
-        ["Fechar"] = "Close", ["Sobre o OrbisExtract"] = "About OrbisExtract", ["Repositório"] = "Repository",
+        ["Fechar"] = "Close", ["Sobre o OrbisExtract"] = "About OrbisExtract", ["Repositório"] = "Repository", ["Site do autor"] = "Author's website",
         ["Changelog"] = "Changelog", ["Licença GPL-3.0"] = "GPL-3.0 License", ["Verificar atualizações"] = "Check for updates",
         ["Abrir atualização"] = "Open update", ["Agora não"] = "Not now", ["Atualização do OrbisExtract"] = "OrbisExtract update",
         ["Configurações"] = "Settings", ["Idioma"] = "Language", ["Automático (sistema)"] = "Automatic (system)",
