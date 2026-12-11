@@ -1,8 +1,15 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="OrbisExtract.App.App">
+  <Application.Resources>
+    <FontFamily x:Key="AppFont">/Assets/Fonts#Familjen Grotesk</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">/Assets/Fonts#Familjen Grotesk</FontFamily>
+  </Application.Resources>
   <Application.Styles>
     <FluentTheme />
+    <Style Selector="Window, UserControl">
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+    </Style>
     <Style Selector="ComboBox.pkgPicker">
       <Style.Resources>
         <SolidColorBrush x:Key="ComboBoxDropDownBackground">#1D2530</SolidColorBrush>

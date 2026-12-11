@@ -25,12 +25,49 @@ public static class UiTheme
     public const string TextPrimary = "#F5F7FA";
     public const string TextSecondary = "#AAB4C3";
     public const string TextDisabled = "#667181";
-    public const double CardRadius = 18;
+    public const double CardRadius = 16;
     public const double ControlRadius = 12;
     public const double CompactGap = 8;
-    public const double SectionGap = 14;
+    public const double SectionGap = 16;
+    public const double CardPadding = 24;
+    public const double PageGap = 24;
+    public const double GridGap = 20;
 
     public static readonly FontFamily Mono = new("Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace");
+
+    /// <summary>Ícones de traço fino (grade 24, pontas arredondadas), no mesmo desenho do flugel.dev.</summary>
+    public static Control Icon(string name, double size = 22, string color = Primary)
+    {
+        var grid = new Grid { Width = 24, Height = 24 };
+        void Line(string data) => grid.Children.Add(new Avalonia.Controls.Shapes.Path
+        {
+            Data = Geometry.Parse(data), Stroke = Brush(color), StrokeThickness = 1.7,
+            StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round
+        });
+        switch (name)
+        {
+            case "history":
+                Line("M4 5 L4 10 L9 10 M4 10 A8 8 0 1 1 6 17 M12 7 L12 12 L16 14");
+                break;
+            case "tune":
+                Line("M4 7 L9 7 M15 7 L20 7 M4 17 L9 17 M15 17 L20 17");
+                Line("M12 4 A3 3 0 1 1 12 10 A3 3 0 1 1 12 4 M12 14 A3 3 0 1 1 12 20 A3 3 0 1 1 12 14");
+                break;
+            case "info":
+                Line("M12 3 A9 9 0 1 1 12 21 A9 9 0 1 1 12 3 M12 11 L12 16");
+                grid.Children.Add(new Avalonia.Controls.Shapes.Ellipse
+                {
+                    Width = 2, Height = 2, Fill = Brush(color),
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top,
+                    Margin = new Thickness(0, 7, 0, 0)
+                });
+                break;
+            case "open_in_new":
+                Line("M7 17 L17 7 M8.5 7 L17 7 L17 15.5");
+                break;
+        }
+        return new Viewbox { Width = size, Height = size, Child = grid, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    }
 
     private static readonly Dictionary<string, IBrush> Cache = new();
 
@@ -51,7 +88,7 @@ public static class UiTheme
         TextWrapping = TextWrapping.Wrap
     };
 
-    public static Border Card(Control child, double padding = 20) => new()
+    public static Border Card(Control child, double padding = CardPadding) => new()
     {
         Background = Brush(Surface),
         BorderBrush = Brush(Outline),
@@ -97,7 +134,7 @@ public static class UiTheme
     {
         button.HorizontalAlignment = HorizontalAlignment.Stretch;
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
-        button.Padding = new Thickness(16, 13);
+        button.Padding = new Thickness(20, 14);
         button.CornerRadius = new CornerRadius(ControlRadius);
         button.FontSize = 14;
         button.PropertyChanged += (_, e) =>

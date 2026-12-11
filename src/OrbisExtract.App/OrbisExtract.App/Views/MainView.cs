@@ -31,6 +31,7 @@ public sealed class MainView : UserControl
 {
     private const int MaxLogLines = 250;
     private const string RepositoryUrl = "https://github.com/flugeru/OrbisExtract";
+    private const string SiteUrl = "https://flugel.dev";
     private const string ResumeHint = "Para continuar de onde parou, marque \"Retomar e verificar arquivos existentes\" e extraia de novo.";
 
     // Pacote
@@ -288,7 +289,7 @@ public sealed class MainView : UserControl
         _monitorCard = UiTheme.Card(monitor);
 
         // ---------- Grid responsivo do conteúdo ----------
-        _contentGrid = new Grid { ColumnSpacing = 16, RowSpacing = 16 };
+        _contentGrid = new Grid { ColumnSpacing = UiTheme.GridGap, RowSpacing = UiTheme.GridGap };
         _contentGrid.Children.Add(_packageCard);
         _contentGrid.Children.Add(_settingsCard);
         _contentGrid.Children.Add(_monitorCard);
@@ -313,8 +314,8 @@ public sealed class MainView : UserControl
         pageHeader.Children.Add(headerActions);
         var page = new StackPanel
         {
-            Spacing = 18,
-            Margin = isAndroid ? new Thickness(14, 14, 14, 18) : new Thickness(28, 28, 28, 24),
+            Spacing = UiTheme.PageGap,
+            Margin = isAndroid ? new Thickness(16, 16, 16, 24) : new Thickness(32, 32, 32, 40),
             Children =
             {
                 pageHeader,
@@ -426,33 +427,7 @@ public sealed class MainView : UserControl
 
     private static Button CreateRoundHeaderButton(bool settings, string tip, bool history = false)
     {
-        // Both actions use the same outlined icon stroke, rather than mixing font glyphs.
-        var icon = new Grid { Width = 24, Height = 24 };
-        void Line(string data) => icon.Children.Add(new Avalonia.Controls.Shapes.Path
-        {
-            Data = Geometry.Parse(data), Stroke = UiTheme.Brush(UiTheme.Primary), StrokeThickness = 1.8,
-            StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round
-        });
-        if (history)
-        {
-            Line("M4 5 L4 10 L9 10 M4 10 A8 8 0 1 1 6 17 M12 7 L12 12 L16 14");
-        }
-        else if (settings)
-        {
-            // Sliders are used as a clear, lightweight settings symbol.
-            Line("M4 7 L9 7 M15 7 L20 7 M4 17 L9 17 M15 17 L20 17");
-            Line("M12 4 A3 3 0 1 1 12 10 A3 3 0 1 1 12 4 M12 14 A3 3 0 1 1 12 20 A3 3 0 1 1 12 14");
-        }
-        else
-        {
-            Line("M12 3 A9 9 0 1 1 12 21 A9 9 0 1 1 12 3 M12 11 L12 16");
-            icon.Children.Add(new Avalonia.Controls.Shapes.Ellipse
-            {
-                Width = 2, Height = 2, Fill = UiTheme.Brush(UiTheme.Primary),
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(0, 7, 0, 0)
-            });
-        }
+        var icon = UiTheme.Icon(history ? "history" : settings ? "tune" : "info", 24);
         var button = UiTheme.OutlinedButton("");
         button.Content = icon;
         button.Width = 44;
@@ -508,7 +483,7 @@ public sealed class MainView : UserControl
             VerticalAlignment = VerticalAlignment.Center,
             CornerRadius = new CornerRadius(UiTheme.CardRadius),
             ClipToBounds = true,
-            Child = UiTheme.Card(layout, 20)
+            Child = UiTheme.Card(layout)
         };
         var overlayGrid = new Grid
         {
@@ -685,6 +660,21 @@ public sealed class MainView : UserControl
         };
         _repositoryError = UiTheme.Text("", 13, UiTheme.Error);
         _repositoryError.IsVisible = false;
+        var site = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { UiTheme.Text("flugel.dev", 14, UiTheme.Primary, FontWeight.Medium), UiTheme.Icon("open_in_new", 16) }
+            },
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(0),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Cursor = new Cursor(StandardCursorType.Hand)
+        };
+        site.Click += (_, _) => OpenLink(SiteUrl);
         var showLicense = UiTheme.OutlinedButton("Mostrar mais");
         repository.Click += (_, _) => OpenLink(RepositoryUrl);
         showLicense.Click += (_, _) => OpenLink($"{RepositoryUrl}/blob/main/LICENSE");
@@ -708,7 +698,7 @@ public sealed class MainView : UserControl
 
         var content = new StackPanel
         {
-            Spacing = 12,
+            Spacing = 16,
             Children =
             {
                 new StackPanel
@@ -721,6 +711,7 @@ public sealed class MainView : UserControl
                     }
                 },
                 AboutSection("Repositório", repository),
+                AboutSection("Site do autor", site),
                 AboutSection("Changelog", _aboutChangelog, CreateUpdateButton()),
                 AboutSection("Licença GPL-3.0", licenseBox, showLicense),
                 _repositoryError
@@ -741,13 +732,13 @@ public sealed class MainView : UserControl
         var dialogCard = new Border
         {
             MaxWidth = 520,
-            MaxHeight = 560,
+            MaxHeight = 680,
             Margin = new Thickness(12),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             CornerRadius = new CornerRadius(UiTheme.CardRadius),
             ClipToBounds = true,
-            Child = UiTheme.Card(dialogContent, 20)
+            Child = UiTheme.Card(dialogContent)
         };
         // A single flexible cell constrains the dialog to the actual viewport,
         // including narrow Android screens, instead of letting an Auto column overflow.
@@ -760,7 +751,7 @@ public sealed class MainView : UserControl
         overlayGrid.SizeChanged += (_, e) =>
         {
             dialogCard.MaxWidth = Math.Min(520, Math.Max(0, e.NewSize.Width - 24));
-            dialogCard.MaxHeight = Math.Min(560, Math.Max(0, e.NewSize.Height - 24));
+            dialogCard.MaxHeight = Math.Min(680, Math.Max(0, e.NewSize.Height - 24));
         };
         return new Border
         {
@@ -960,8 +951,8 @@ public sealed class MainView : UserControl
 
     private static Border Section(string title, string description, params Control[] controls)
     {
-        var panel = new StackPanel { Spacing = 14 };
-        panel.Children.Add(UiTheme.Text(title, 18, UiTheme.TextPrimary, FontWeight.SemiBold));
+        var panel = new StackPanel { Spacing = UiTheme.SectionGap };
+        panel.Children.Add(UiTheme.Text(title, 20, UiTheme.TextPrimary, FontWeight.SemiBold));
         panel.Children.Add(UiTheme.Text(description, 13, UiTheme.TextSecondary));
         foreach (var c in controls) panel.Children.Add(c);
         return UiTheme.Card(panel);
