@@ -1570,7 +1570,12 @@ public sealed partial class MainView : UserControl
         private readonly bool _privateWorkspace;
         private readonly bool _overwrite;
         private readonly Dictionary<Stream, IStorageFile> _files = new();
+#if ANDROID
+        private readonly object _gate = new();
+        private readonly Dictionary<Stream, global::Android.Net.Uri> _uris = new();
+#endif
         private readonly Dictionary<string, IStorageFolder> _folders = new(StringComparer.Ordinal);
+
 
         public StorageFolderExtractionDestination(IStorageFolder root, Action<string> log,
             bool privateWorkspace = false, bool overwrite = false)
@@ -1654,6 +1659,30 @@ public sealed partial class MainView : UserControl
             if (!_privateWorkspace && (await folder.GetFileAsync(name) is not null || await folder.GetFolderAsync(name) is not null))
                 throw new PkgExtractionException($"O arquivo já existe: {relativePath}");
             cancellationToken.ThrowIfCancellationRequested();
+#if ANDROID
+            if (_privateWorkspace && !_overwrite)
+            {
+                // Caminho direto: uma chamada para criar o documento e outra para abrir a gravação.
+                var resolver = global::Android.App.Application.Context.ContentResolver!;
+                var parentUri = global::Android.Net.Uri.Parse(folder.Path.AbsoluteUri)!;
+                var created = global::Android.Provider.DocumentsContract.CreateDocument(
+                    resolver, parentUri, "application/octet-stream", name)
+                    ?? throw new PkgExtractionException($"O provedor de armazenamento não criou o arquivo de destino para '{relativePath}'.");
+                Stream directStream;
+                try
+                {
+                    directStream = resolver.OpenOutputStream(created, "w")
+                        ?? throw new PkgExtractionException($"O provedor de armazenamento não abriu '{relativePath}' para gravação.");
+                }
+                catch
+                {
+                    try { global::Android.Provider.DocumentsContract.DeleteDocument(resolver, created); } catch { }
+                    throw;
+                }
+                lock (_gate) _uris.Add(directStream, created);
+                return directStream;
+            }
+#endif
             var existing = _overwrite ? await folder.GetFileAsync(name) : null;
             var file = existing ?? await folder.CreateFileAsync(name);
             if (file is null)
@@ -1677,6 +1706,10 @@ public sealed partial class MainView : UserControl
         public async Task CommitAsync(Stream temporaryFile, string relativePath, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
+#if ANDROID
+            bool direct; lock (_gate) direct = _uris.Remove(temporaryFile);
+            if (direct) { await temporaryFile.DisposeAsync(); return; }
+#endif
             if (!_files.ContainsKey(temporaryFile))
                 throw new PkgExtractionException("Arquivo temporário de destino inválido.");
             await temporaryFile.DisposeAsync();
@@ -1686,6 +1719,15 @@ public sealed partial class MainView : UserControl
 
         public async Task DeleteTemporaryFileAsync(Stream temporaryFile, CancellationToken cancellationToken = default)
         {
+#if ANDROID
+            global::Android.Net.Uri? directUri = null; lock (_gate) { if (_uris.Remove(temporaryFile, out var u)) directUri = u; }
+            if (directUri is not null)
+            {
+                try { await temporaryFile.DisposeAsync(); } catch { }
+                try { global::Android.Provider.DocumentsContract.DeleteDocument(global::Android.App.Application.Context.ContentResolver!, directUri); } catch { }
+                return;
+            }
+#endif
             if (_files.Remove(temporaryFile, out var file))
             {
                 try { await temporaryFile.DisposeAsync(); } catch { }

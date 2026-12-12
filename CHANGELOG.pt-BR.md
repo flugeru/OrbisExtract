@@ -4,7 +4,7 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 ## 1.0.7
 
-A leitura e a extração dos pacotes não mudaram nesta versão. Esta versão trata da interface, do instalador e dos idiomas.
+A leitura dos pacotes não mudou nesta versão. No Android, a gravação em pastas escolhidas pelo seletor do sistema ficou bem mais rápida. Esta versão trata da interface, do instalador e dos idiomas.
 
 ### Novo
 
@@ -29,6 +29,8 @@ A leitura e a extração dos pacotes não mudaram nesta versão. Esta versão tr
 
 ### Corrigido
 
+- **Android:** extrair para uma pasta escolhida pelo seletor do sistema era extremamente lento em jogos grandes, porque cada arquivo criado numa pasta grande custava mais que o anterior. Os arquivos agora são criados direto pela API de armazenamento do Android, com custo constante. O God of War III Remastered (47 GB, 6.262 arquivos) é extraído em cerca de 21 minutos num Xiaomi POCO X6 Pro.
+- **Android:** o botão Voltar e o gesto de arrastar da borda fechavam o app a partir das Configurações e do registro. Agora eles voltam para a tela inicial, e só dela saem do app.
 - Os botões de minimizar, maximizar e fechar não respondiam quando o clique era na borda de cima. A área de redimensionar da janela ficava por cima deles.
 
 ### Removido

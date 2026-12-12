@@ -1,3 +1,5 @@
+using OrbisExtract.App.Shared;
+using Avalonia.Interactivity;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -70,13 +72,33 @@ public sealed partial class MainView
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && _screen != Screen.Main && !_updateOverlay.IsVisible)
+        if (e.Key == Key.Escape && !OperatingSystem.IsAndroid() && _screen != Screen.Main && !_updateOverlay.IsVisible)
         {
             Navigate(Screen.Main);
             e.Handled = true;
             return;
         }
         base.OnKeyDown(e);
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        BackNavigation.Handler = HandleBack;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (BackNavigation.Handler == HandleBack) BackNavigation.Handler = null;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    /// <summary>O voltar do Android fecha primeiro o aviso de atualização e depois as telas internas; só a tela inicial deixa o app sair.</summary>
+    private bool HandleBack()
+    {
+        if (_updateOverlay.IsVisible) { _updateOverlay.IsVisible = false; return true; }
+        if (_screen != Screen.Main) { Navigate(Screen.Main); return true; }
+        return false;
     }
 
     /// <summary>Estrutura comum: cabeçalho fixo com botão de voltar e corpo rolável centralizado.</summary>
