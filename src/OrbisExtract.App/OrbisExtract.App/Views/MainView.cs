@@ -1573,6 +1573,9 @@ public sealed partial class MainView : UserControl
 #if ANDROID
         private readonly object _gate = new();
         private readonly Dictionary<Stream, global::Android.Net.Uri> _uris = new();
+        // Nomes já presentes em cada pasta, lidos uma única vez: consultar o provedor a cada arquivo fica
+        // cada vez mais lento conforme a pasta enche.
+        private readonly Dictionary<string, HashSet<string>> _names = new(StringComparer.Ordinal);
 #endif
         private readonly Dictionary<string, IStorageFolder> _folders = new(StringComparer.Ordinal);
 
@@ -1625,15 +1628,48 @@ public sealed partial class MainView : UserControl
             var folder = _root;
 
             var folderPath = "";
+#if ANDROID
+            var fastNames = !_privateWorkspace && !_overwrite;
+            if (fastNames && !_names.ContainsKey("")) _names[""] = ListNames(_root);
+#endif
             foreach (var segment in segments[..^1])
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                var parentPath = folderPath;
                 folderPath = folderPath.Length == 0 ? segment : folderPath + "/" + segment;
                 if (_folders.TryGetValue(folderPath, out var cached))
                 {
                     folder = cached;
                     continue;
                 }
+#if ANDROID
+                if (fastNames)
+                {
+                    var siblings = _names[parentPath];
+                    IStorageFolder? made;
+                    if (siblings.Contains(segment))
+                    {
+                        made = await folder.GetFolderAsync(segment)
+                            ?? throw new PkgExtractionException($"Um arquivo ocupa o caminho da pasta '{segment}'.");
+                        _names[folderPath] = ListNames(made);
+                    }
+                    else
+                    {
+                        _log($"Criando diretório de saída: {segment}");
+                        made = await folder.CreateFolderAsync(segment);
+                        if (made is not null && !string.Equals(made.Name, segment, StringComparison.Ordinal))
+                        {
+                            try { await made.DeleteAsync(); } catch { }
+                            throw new PkgExtractionException($"O provedor alterou o nome da pasta '{segment}'.");
+                        }
+                        siblings.Add(segment);
+                        _names[folderPath] = new HashSet<string>(StringComparer.Ordinal);
+                    }
+                    folder = made ?? throw new PkgExtractionException($"O provedor de armazenamento não conseguiu abrir nem criar o diretório '{segment}'.");
+                    _folders[folderPath] = folder;
+                    continue;
+                }
+#endif
                 var child = await folder.GetFolderAsync(segment);
 
                 if (child is null)
@@ -1656,15 +1692,23 @@ public sealed partial class MainView : UserControl
             // Grava diretamente no arquivo final do SAF: evita copiar cada arquivo extraído
             // novamente do temporário para o destino, o que era muito lento em PKGs grandes.
             var name = segments[^1];
+#if ANDROID
+            if (fastNames)
+            {
+                if (!_names[folderPath].Add(name))
+                    throw new PkgExtractionException($"O arquivo já existe: {relativePath}");
+            }
+            else
+#endif
             if (!_privateWorkspace && (await folder.GetFileAsync(name) is not null || await folder.GetFolderAsync(name) is not null))
                 throw new PkgExtractionException($"O arquivo já existe: {relativePath}");
             cancellationToken.ThrowIfCancellationRequested();
 #if ANDROID
-            if (_privateWorkspace && !_overwrite)
+            if (!_overwrite)
             {
                 // Caminho direto: uma chamada para criar o documento e outra para abrir a gravação.
                 var resolver = global::Android.App.Application.Context.ContentResolver!;
-                var parentUri = global::Android.Net.Uri.Parse(folder.Path.AbsoluteUri)!;
+                var parentUri = DocumentUriOf(folder);
                 var created = global::Android.Provider.DocumentsContract.CreateDocument(
                     resolver, parentUri, "application/octet-stream", name)
                     ?? throw new PkgExtractionException($"O provedor de armazenamento não criou o arquivo de destino para '{relativePath}'.");
@@ -1702,6 +1746,31 @@ public sealed partial class MainView : UserControl
                 throw;
             }
         }
+
+#if ANDROID
+        // A pasta raiz escolhida pelo usuário vem como endereço de "árvore", sem o trecho "document", e as chamadas
+        // diretas do provedor exigem o endereço do documento. Subpastas já vêm no formato certo.
+        private static global::Android.Net.Uri DocumentUriOf(IStorageFolder folder)
+        {
+            var uri = global::Android.Net.Uri.Parse(folder.Path.AbsoluteUri)!;
+            if (global::Android.Provider.DocumentsContract.IsDocumentUri(global::Android.App.Application.Context, uri)) return uri;
+            return global::Android.Provider.DocumentsContract.BuildDocumentUriUsingTree(
+                uri, global::Android.Provider.DocumentsContract.GetTreeDocumentId(uri))!;
+        }
+
+        private static HashSet<string> ListNames(IStorageFolder folder)
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            var uri = DocumentUriOf(folder);
+            var children = global::Android.Provider.DocumentsContract.BuildChildDocumentsUriUsingTree(
+                uri, global::Android.Provider.DocumentsContract.GetDocumentId(uri))!;
+            using var cursor = global::Android.App.Application.Context.ContentResolver!.Query(
+                children, [global::Android.Provider.DocumentsContract.Document.ColumnDisplayName], null, null, null);
+            if (cursor is null) return names;
+            while (cursor.MoveToNext()) names.Add(cursor.GetString(0) ?? "");
+            return names;
+        }
+#endif
 
         public async Task CommitAsync(Stream temporaryFile, string relativePath, CancellationToken cancellationToken = default)
         {
