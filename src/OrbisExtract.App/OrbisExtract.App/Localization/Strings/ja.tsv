@@ -210,3 +210,9 @@ disponível:	利用可能:
 O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtractはGNU一般公衆利用許諾書バージョン3のみの下で配布されています。
 Registro	ログ
 Update	アップデート
+Em segundo plano a extração é um pouco mais lenta	バックグラウンドでは抽出が少し遅くなります
+Como funciona a extração	抽出のしくみ
+O OrbisExtract lê o PKG e grava cada arquivo do jogo na pasta de destino, direto no seu aparelho.	OrbisExtract は PKG を読み取り、ゲームの各ファイルをお使いの端末の保存先フォルダーに直接書き込みます。
+Jogos maiores levam mais tempo, na mesma proporção do tamanho.	サイズの大きいゲームほど、サイズに比例して時間がかかります。
+Extrações em segundo plano demoram um pouco mais. Para o ritmo máximo, deixe o aplicativo aberto na tela.	バックグラウンドでの抽出は少し時間がかかります。最速で行うには、アプリを画面に表示したままにしてください。
+Referência em um celular recente, com o aplicativo aberto. O tempo varia conforme o armazenamento.	最近のスマートフォンでアプリを開いた状態の目安です。時間はストレージによって異なります。

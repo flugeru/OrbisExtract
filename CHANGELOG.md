@@ -10,6 +10,8 @@ This release fixes slow extraction on Android.
 
 - **Android:** extracting a single PKG into a folder chosen with the system picker was extremely slow on large games and could look stuck at 1%, because the folder got slower to query with every file written. Files are now written straight through the Android storage API, with one folder listing instead of a query per file. God of War III Remastered (47 GB, 6,241 files) extracts in about 21 minutes on a Xiaomi POCO X6 Pro.
 - **Android:** the CPU is kept awake during an extraction, so it keeps running with the screen off or the app in the background.
+- **Android:** the progress notification keeps updating with the app in the background, plays the notification sound when the extraction ends, and warns that background extractions are a bit slower.
+- New **How extraction works** card in Settings, with a size and time comparison.
 
 ## 1.0.7
 

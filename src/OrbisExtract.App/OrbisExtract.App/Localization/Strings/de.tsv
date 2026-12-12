@@ -210,3 +210,9 @@ disponível:	verfügbar:
 O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract wird unter der GNU General Public License, ausschließlich Version 3, vertrieben.
 Registro	Protokoll
 Update	Update
+Em segundo plano a extração é um pouco mais lenta	Im Hintergrund läuft die Extraktion etwas langsamer
+Como funciona a extração	So funktioniert die Extraktion
+O OrbisExtract lê o PKG e grava cada arquivo do jogo na pasta de destino, direto no seu aparelho.	OrbisExtract liest das PKG und schreibt jede Spieldatei direkt auf deinem Gerät in den Zielordner.
+Jogos maiores levam mais tempo, na mesma proporção do tamanho.	Größere Spiele dauern länger, im Verhältnis zu ihrer Größe.
+Extrações em segundo plano demoram um pouco mais. Para o ritmo máximo, deixe o aplicativo aberto na tela.	Extraktionen im Hintergrund dauern etwas länger. Für das höchste Tempo lasse die App geöffnet auf dem Bildschirm.
+Referência em um celular recente, com o aplicativo aberto. O tempo varia conforme o armazenamento.	Richtwert auf einem aktuellen Smartphone bei geöffneter App. Die Dauer hängt vom Speicher ab.

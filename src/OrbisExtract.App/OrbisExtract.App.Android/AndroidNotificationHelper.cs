@@ -11,6 +11,7 @@ namespace OrbisExtract.App.Android;
 public static class AndroidNotificationHelper
 {
     internal const string ChannelId = "orbis_extract_progress";
+    internal const string ResultChannelId = "orbis_extract_result";
     private const string LegacyChannelId = "orbis_extract_channel";
     internal const int NotificationId = 1;
     private const int ResultNotificationId = 2;
@@ -98,28 +99,24 @@ public static class AndroidNotificationHelper
         NotificationManagerCompat.From(context)?.Notify(NotificationId, BuildNotification(context, true));
     }
 
-    public static void UpdateElapsed(TimeSpan elapsed)
-    {
-        _elapsed = elapsed;
-        var context = _context;
-        if (context is not null && _active)
-            NotificationManagerCompat.From(context)?.Notify(NotificationId, BuildNotification(context, true));
-    }
+    public static void UpdateElapsed(TimeSpan elapsed) => _elapsed = elapsed;
 
     internal static Notification BuildNotification(Context context, bool ongoing)
     {
         var detail = _lastCurrentFile is not null
             ? _lastCurrentFile
             : (_lastTotal > 0 ? $"{_lastFiles:N0} {AppLanguage.Text("de")} {_lastTotal:N0} {AppLanguage.Text("arquivos")} · {_lastProgress}%" : $"{_lastFiles:N0} {AppLanguage.Text("arquivos processados")}");
-        var builder = new NotificationCompat.Builder(context, ChannelId);
+        var builder = new NotificationCompat.Builder(context, ongoing ? ChannelId : ResultChannelId);
         builder.SetSmallIcon(SmallIcon(context));
         builder.SetContentTitle(ongoing ? $"OrbisExtract · {AppLanguage.Text(_lastState)}" : AppLanguage.Text(_lastState));
         builder.SetContentText($"{_packageName} · {detail}");
         builder.SetSubText(_destinationName);
-        builder.SetOnlyAlertOnce(true);
+        builder.SetOnlyAlertOnce(ongoing);
         builder.SetOngoing(ongoing);
-        builder.SetCategory(NotificationCompat.CategoryProgress);
+        builder.SetAutoCancel(!ongoing);
+        builder.SetCategory(ongoing ? NotificationCompat.CategoryProgress : NotificationCompat.CategoryStatus);
         builder.SetPriority((int)NotificationPriority.Default);
+        if (!ongoing) builder.SetDefaults(NotificationCompat.DefaultSound);
         builder.SetVisibility(NotificationCompat.VisibilityPublic);
         builder.SetWhen(Java.Lang.JavaSystem.CurrentTimeMillis());
         builder.SetShowWhen(true);
@@ -142,6 +139,7 @@ public static class AndroidNotificationHelper
         var views = new RemoteViews(context.PackageName, Resource.Layout.notification_extraction);
         views.SetTextViewText(Resource.Id.extraction_title, AppLanguage.Text(_lastState));
         views.SetTextViewText(Resource.Id.extraction_detail, $"{detail} · {(int)_elapsed.TotalMinutes:00}:{_elapsed.Seconds:00}");
+        views.SetTextViewText(Resource.Id.extraction_hint, AppLanguage.Text("Em segundo plano a extração é um pouco mais lenta"));
         views.SetProgressBar(Resource.Id.extraction_progress, 100, _lastProgress, _lastTotal <= 0);
         views.SetTextViewText(Resource.Id.extraction_pause, AppLanguage.Text(_paused ? "Retomar" : "Pausar"));
         views.SetTextViewText(Resource.Id.extraction_cancel, AppLanguage.Text("Cancelar"));
@@ -233,8 +231,10 @@ public static class AndroidNotificationHelper
         channel.EnableVibration(false);
         channel.SetSound(null, null);
         var manager = NotificationManagerCompat.From(context);
+        var result = new NotificationChannel(ResultChannelId, AppLanguage.Text("Extração concluída"), NotificationImportance.Default);
         manager?.DeleteNotificationChannel(LegacyChannelId);
         manager?.CreateNotificationChannel(channel);
+        manager?.CreateNotificationChannel(result);
 #pragma warning restore CA1416
     }
 }

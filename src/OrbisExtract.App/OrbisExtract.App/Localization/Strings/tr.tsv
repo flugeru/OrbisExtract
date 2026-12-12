@@ -210,3 +210,9 @@ disponível:	kullanılabilir:
 O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract, yalnızca 3. sürüm olmak üzere GNU Genel Kamu Lisansı altında dağıtılır.
 Registro	Günlük
 Update	Güncelleme
+Em segundo plano a extração é um pouco mais lenta	Arka planda çıkarma biraz daha yavaş çalışır
+Como funciona a extração	Çıkarma nasıl çalışır
+O OrbisExtract lê o PKG e grava cada arquivo do jogo na pasta de destino, direto no seu aparelho.	OrbisExtract PKG’yi okur ve oyunun her dosyasını doğrudan cihazınızdaki hedef klasöre yazar.
+Jogos maiores levam mais tempo, na mesma proporção do tamanho.	Daha büyük oyunlar, boyutlarıyla orantılı olarak daha uzun sürer.
+Extrações em segundo plano demoram um pouco mais. Para o ritmo máximo, deixe o aplicativo aberto na tela.	Arka plandaki çıkarmalar biraz daha uzun sürer. En yüksek hız için uygulamayı ekranda açık tutun.
+Referência em um celular recente, com o aplicativo aberto. O tempo varia conforme o armazenamento.	Uygulama açıkken yeni bir telefondaki referans değerdir. Süre depolamaya göre değişir.

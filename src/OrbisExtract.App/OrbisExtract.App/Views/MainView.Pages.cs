@@ -336,7 +336,8 @@ public sealed partial class MainView
             Children =
             {
                 SettingsCard("Idioma", CreateLanguageOptions()),
-                SettingsCard("Tema", CreateThemeOptions())
+                SettingsCard("Tema", CreateThemeOptions()),
+                SettingsCard("Como funciona a extração", CreateExtractionInfo())
             }
         };
         var right = CreateAboutCard();
@@ -356,6 +357,38 @@ public sealed partial class MainView
         Arrange(1000);
         grid.SizeChanged += (_, e) => Arrange(e.NewSize.Width);
         return BuildPage("Configurações", "Idioma, tema e informações do OrbisExtract.", grid, out _settingsScroll);
+    }
+
+    private static Control CreateExtractionInfo()
+    {
+        Control Row(string size, double ratio, string time)
+        {
+            var bar = new Grid { ColumnDefinitions = new ColumnDefinitions($"{ratio:0.###}*,{1 - ratio:0.###}*"), VerticalAlignment = VerticalAlignment.Center };
+            bar.Children.Add(new Border { Height = 6, CornerRadius = new CornerRadius(3), Background = UiTheme.Brush(UiTheme.Progress) });
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("56,*,64"), ColumnSpacing = 12 };
+            row.Children.Add(UiTheme.Text(size, 13, UiTheme.TextPrimary));
+            Grid.SetColumn(bar, 1);
+            row.Children.Add(bar);
+            var label = UiTheme.Text(time, 13, UiTheme.TextSecondary);
+            label.TextAlignment = TextAlignment.Right;
+            Grid.SetColumn(label, 2);
+            row.Children.Add(label);
+            return row;
+        }
+        return new StackPanel
+        {
+            Spacing = 10,
+            Children =
+            {
+                UiTheme.Text("O OrbisExtract lê o PKG e grava cada arquivo do jogo na pasta de destino, direto no seu aparelho.", 13, UiTheme.TextSecondary),
+                UiTheme.Text("Jogos maiores levam mais tempo, na mesma proporção do tamanho.", 13, UiTheme.TextSecondary),
+                UiTheme.Text("Extrações em segundo plano demoram um pouco mais. Para o ritmo máximo, deixe o aplicativo aberto na tela.", 13, UiTheme.TextSecondary),
+                UiTheme.Text("Referência em um celular recente, com o aplicativo aberto. O tempo varia conforme o armazenamento.", 12, UiTheme.TextSecondary),
+                Row("5 GB", 5 / 47.0, "~2 min"),
+                Row("20 GB", 20 / 47.0, "~9 min"),
+                Row("47 GB", 1, "~21 min")
+            }
+        };
     }
 
     private static Border SettingsCard(string title, Control content) => UiTheme.Card(new StackPanel

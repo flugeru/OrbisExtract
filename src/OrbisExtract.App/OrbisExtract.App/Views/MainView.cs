@@ -1093,7 +1093,7 @@ public sealed partial class MainView : UserControl
         int progressTotal = 0;
         var progressWeights = new double[packages.Count];
         double progressWeightSum = 1;
-        long lastNotificationSecond = -1;
+        string stageOf(ProgressSnapshot[] snapshots) => snapshots.Any(snapshot => snapshot.Verifying) ? "Verificando" : "Extraindo";
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         timer.Tick += (_, _) =>
         {
@@ -1109,15 +1109,27 @@ public sealed partial class MainView : UserControl
             _progress.IsIndeterminate = false;
             _progress.Value = fraction * 100;
             _percent.Text = $"{fraction:P0}";
-            string stage = snapshots.Any(snapshot => snapshot.Verifying) ? "Verificando" : "Extraindo";
+            string stage = stageOf(snapshots);
             if (!_extractionPaused) SetLocalized(_stateTitle, () => AppLanguage.Text(stage));
             SetLocalized(_counter, Detail);
-            var second = (long)elapsed.TotalSeconds;
-            if (lastNotificationSecond == second) return;
-            lastNotificationSecond = second;
-            AppNotificationHelper.UpdateElapsed(elapsed);
-            AppNotificationHelper.UpdateProgress((long)(fraction * 1000), 1000, stage, Detail());
         };
+        using var notificationClock = new System.Threading.Timer(_ =>
+        {
+            try
+            {
+                int total = Volatile.Read(ref progressTotal);
+                if (total == 0) return;
+                var snapshots = progressSlots.Select(slot => slot.Snapshot).ToArray();
+                int done = snapshots.Count(snapshot => snapshot.Completed);
+                int active = snapshots.Count(snapshot => snapshot.Active);
+                double fraction = Math.Clamp(
+                    snapshots.Select((snapshot, index) => snapshot.Fraction * progressWeights[index]).Sum() / progressWeightSum, 0, 1);
+                AppNotificationHelper.UpdateElapsed(_clock.Elapsed);
+                AppNotificationHelper.UpdateProgress((long)(fraction * 1000), 1000, stageOf(snapshots),
+                    $"{done:N0} {AppLanguage.Text("de")} {total:N0} PKGs · {active:N0} {AppLanguage.Text("em execução")}");
+            }
+            catch { }
+        }, null, 1000, 1000);
 
         try
         {
