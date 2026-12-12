@@ -4,7 +4,7 @@ Português (Brasil): [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md)
 
 ## 1.0.7
 
-How packages are read and extracted did not change in this version. This release is about the interface, the installer and the languages.
+How packages are read did not change in this version. On Android, writing into a folder chosen with the system picker is much faster. This release is about the interface, the installer and the languages.
 
 ### New
 
@@ -29,6 +29,8 @@ How packages are read and extracted did not change in this version. This release
 
 ### Fixed
 
+- **Android:** extracting into a folder chosen with the system picker was extremely slow on large games, because every file created in a big folder cost more than the previous one. Files are now created straight through the Android storage API at a constant cost. God of War III Remastered (47 GB, 6,262 files) extracts in about 21 minutes on a Xiaomi POCO X6 Pro.
+- **Android:** the Back button and the edge-swipe gesture closed the app from Settings and from the extraction log. They now return to the main screen, and only leave the app from there.
 - The minimize, maximize and close buttons did not respond when clicked on their top edge. The resize area above the window was covering them.
 
 ### Removed

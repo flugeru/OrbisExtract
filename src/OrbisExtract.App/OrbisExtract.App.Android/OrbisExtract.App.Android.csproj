@@ -40,6 +40,7 @@
   <ItemGroup>
     <Compile Include="..\OrbisExtract.App\App.axaml.cs" Link="App.axaml.cs" />
     <Compile Include="..\OrbisExtract.App\AppNotificationHelper.cs" Link="AppNotificationHelper.cs" />
+    <Compile Include="..\OrbisExtract.App\BackNavigation.cs" Link="BackNavigation.cs" />
     <Compile Include="..\OrbisExtract.App\AppLicense.cs" Link="AppLicense.cs" />
     <Compile Include="..\OrbisExtract.App\ExtractionHistory.cs" Link="ExtractionHistory.cs" />
     <Compile Include="..\OrbisExtract.App\PerformanceMonitor.cs" Link="PerformanceMonitor.cs" />
