@@ -99,10 +99,10 @@ VirusTotal reports for the [1.0.7 release](https://github.com/flugeru/OrbisExtra
 
 | File | Report |
 |---|---|
-| Windows x64 installer (`.exe`) | [View report](https://www.virustotal.com/gui/file/56918cf372cba51304c9306516a31aaa29ccc11d9dc18ceeb702d3723268970b) |
-| Windows x64 portable (`.zip`) | [View report](https://www.virustotal.com/gui/file/bd4e078e5e508cafc0eafe72c4625211cc2bd18492d9cbbf04b957ea4e3d7cd9) |
+| Windows x64 installer (`.exe`) | [View report](https://www.virustotal.com/gui/file/d5d7bf929991049530d33cf7e686d8cca6685df29e5e6f9c0cfb69fe138638a1) |
+| Windows x64 portable (`.zip`) | [View report](https://www.virustotal.com/gui/file/a0b676e64b9b03064d734be0b2bc426fff03f48f4f598580e3588da1ef38fb79) |
 | Linux x64 (`.AppImage`) | [View report](https://www.virustotal.com/gui/file/d7c2ca16bddf81ad991c85a7e72af16e413c4fddb73c1346e30bba7facb7fd74) |
-| Android (`.apk`) | [View report](https://www.virustotal.com/gui/file/9f409533e8d5b9a69b549d78bba2562bace66fc03398e5fe0f92db16c4abc9c7) |
+| Android (`.apk`) | [View report](https://www.virustotal.com/gui/file/9f923796c20c17b0877e76f0362118a3f0e45f7dfd31bd57839410d1c22426ca) |
 
 - [OpenOrbis/LibOrbisPkg](https://github.com/OpenOrbis/LibOrbisPkg) reads the packages. It is included with local changes in `vendor/LibOrbisPkg/` under LGPL-3.0.
 - [Avalonia UI](https://avaloniaui.net) draws the interface (MIT).
