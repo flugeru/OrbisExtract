@@ -8,7 +8,7 @@
     "Novo visual: fonte Familjen Grotesk, ícones de traço fino, espaçamento mais enxuto, log redesenhado e animações curtas.",
     "A janela abre ajustada à tela na primeira vez.",
     "Novo visual no instalador do Windows, com a marca do OrbisExtract e os 12 idiomas.",
-    "Android: extração muito mais rápida em pastas escolhidas pelo seletor do sistema, e o botão Voltar agora volta para a tela inicial.",
+    "Android: extração muito mais rápida em pastas escolhidas pelo seletor do sistema.",
     "Corrigido: botões de minimizar, maximizar e fechar não respondiam no topo."
   ],
   "releaseNotesEn": [
@@ -19,7 +19,7 @@
     "New look: Familjen Grotesk typeface, thin line icons, tighter spacing, a redesigned log and short animations.",
     "The window opens sized to fit your screen on first launch.",
     "New look for the Windows installer, with the OrbisExtract mark and the same 12 languages.",
-    "Android: extraction into folders chosen with the system picker is much faster, and the Back button now returns to the main screen.",
+    "Android: extraction into folders chosen with the system picker is much faster.",
     "Fixed: the minimize, maximize and close buttons did not respond when clicked at the top edge."
   ],
   "androidPlayUrl": "https://play.google.com/store/apps/details?id=com.flugel.orbisextract",
