@@ -461,6 +461,7 @@ public sealed partial class MainView : UserControl
 
     private void ApplyLanguage()
     {
+        UiTheme.ApplyFont(AppLanguage.Code);
         Motion.Settle(this);
         RefreshThemeChoices();
         if (_historyPage is { IsVisible: true }) RefreshHistory();
