@@ -17,9 +17,9 @@ $family = $fonts.Families[0]
 $logo = [System.Drawing.Image]::FromFile((Join-Path $assets 'logo.png'))
 
 function New-Canvas([int] $width, [int] $height) {
-    $bitmap = New-Object System.Drawing.Bitmap($width, $height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    $bitmap = New-Object System.Drawing.Bitmap($width, $height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bitmap)
-    $g.Clear($background)
+    $g.Clear([System.Drawing.Color]::Transparent)
     $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
     $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
@@ -47,16 +47,23 @@ foreach ($scale in 100, 125, 150, 200) {
     $mark = [int]($width * 0.62)
     $side.Graphics.DrawImage($logo, ([System.Drawing.Rectangle]::new([int](($width - $mark) / 2), [int]($height * 0.30), $mark, $mark)))
     Draw-Centered $side.Graphics 'OrbisExtract' ([single](22 * $scale / 100)) $brush $width ([single]($height * 0.30 + $mark + 14 * $scale / 100))
-    Save-Canvas $side "wizard-side-$scale.bmp" ([System.Drawing.Imaging.ImageFormat]::Bmp)
+    Save-Canvas $side "wizard-side-$scale.png" ([System.Drawing.Imaging.ImageFormat]::Png)
 }
 
-# Selo pequeno do cabeçalho das páginas internas: 55x55 a 100%.
+# Selo pequeno do cabeçalho das páginas internas: 55x55 a 100%, PNG com fundo transparente.
 foreach ($scale in 100, 125, 150, 200) {
     $size = [int](55 * $scale / 100)
-    $small = New-Canvas $size $size
-    $inset = [int]($size * 0.1)
-    $small.Graphics.DrawImage($logo, ([System.Drawing.Rectangle]::new($inset, $inset, ($size - 2 * $inset), ($size - 2 * $inset))))
-    Save-Canvas $small "wizard-small-$scale.bmp" ([System.Drawing.Imaging.ImageFormat]::Bmp)
+    $bitmap = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $g = [System.Drawing.Graphics]::FromImage($bitmap)
+    $g.Clear([System.Drawing.Color]::Transparent)
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+    $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+    $inset = [int]($size * 0.08)
+    $g.DrawImage($logo, ([System.Drawing.Rectangle]::new($inset, $inset, ($size - 2 * $inset), ($size - 2 * $inset))))
+    $g.Dispose()
+    $bitmap.Save((Join-Path $out "wizard-small-$scale.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+    $bitmap.Dispose()
 }
 $logo.Dispose(); $brush.Dispose(); $fonts.Dispose()
 Write-Host "Imagens do assistente criadas em $out"
