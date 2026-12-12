@@ -2,9 +2,18 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.0.8
+
+Esta versão corrige a extração lenta no Android.
+
+### Corrigido
+
+- **Android:** extrair um único PKG para uma pasta escolhida pelo seletor do sistema era extremamente lento em jogos grandes e podia parecer travado em 1%, porque a pasta ficava mais lenta de consultar a cada arquivo gravado. Os arquivos agora são gravados direto pela API de armazenamento do Android, com uma única listagem da pasta em vez de uma consulta por arquivo. O God of War III Remastered (47 GB, 6.241 arquivos) é extraído em cerca de 21 minutos num Xiaomi POCO X6 Pro.
+- **Android:** a CPU é mantida acordada durante a extração, então ela continua com a tela apagada ou com o app em segundo plano.
+
 ## 1.0.7
 
-A leitura e a extração dos pacotes não mudaram. Esta versão traz uma interface nova, um instalador novo para o Windows e 12 idiomas. No Android, extrair para uma pasta escolhida pelo seletor do sistema ficou bem mais rápido.
+A leitura e a extração dos pacotes não mudaram. Esta versão traz uma interface nova, um instalador novo para o Windows e 12 idiomas. No Android, extrair vários PKGs de uma vez para uma pasta escolhida pelo seletor do sistema ficou bem mais rápido.
 
 ### Novo
 
@@ -22,6 +31,6 @@ A leitura e a extração dos pacotes não mudaram. Esta versão traz uma interfa
 
 ### Corrigido
 
-- **Android:** extrair para uma pasta escolhida pelo seletor do sistema não fica mais lento conforme a pasta enche. O God of War III Remastered (47 GB, 6.262 arquivos) é extraído em cerca de 21 minutos num Xiaomi POCO X6 Pro.
+- **Android:** extrair vários PKGs de uma vez para uma pasta escolhida pelo seletor do sistema não fica mais lento conforme a pasta enche. O God of War III Remastered (47 GB, 6.262 arquivos) é extraído em cerca de 21 minutos num Xiaomi POCO X6 Pro.
 - Os botões de minimizar, maximizar e fechar não respondiam quando o clique era na borda de cima.
 

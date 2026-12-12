@@ -10,8 +10,6 @@ public sealed class PkgMetadataEntriesTests
 {
     private readonly ITestOutputHelper output;
     public PkgMetadataEntriesTests(ITestOutputHelper output) => this.output = output;
-    // Set both paths to compare the *original PKG entry bytes* with a known
-    // working full dump. No game payload is copied by this test.
     [Fact]
     public void PkgTableSystemFilesMatchReferenceDump()
     {

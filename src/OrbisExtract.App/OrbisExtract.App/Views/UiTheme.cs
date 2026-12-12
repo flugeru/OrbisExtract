@@ -11,7 +11,6 @@ using Button = Avalonia.Controls.Button;
 
 namespace OrbisExtract.App.Views;
 
-/// <summary>Tokens (cores, tipografia) e fábricas de controles do tema escuro Material 3.</summary>
 public static class UiTheme
 {
     public const string Background = "#0B0F14";
@@ -32,7 +31,6 @@ public static class UiTheme
     public const string PrimaryPressed = "#A593F2";
     public const string PrimaryBright = "#D6CCFF";
     public const string ContainerStrong = "#39314F";
-    // Desktop é enxuto; Android mantém alvos de toque maiores.
     private static readonly bool Touch = OperatingSystem.IsAndroid();
     public static readonly double CardRadius = Touch ? 14 : 12;
     public static readonly double ControlRadius = Touch ? 10 : 8;
@@ -44,7 +42,6 @@ public static class UiTheme
 
     public static readonly FontFamily Mono = new("Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace");
 
-    /// <summary>Ícones de traço fino (grade 24, pontas arredondadas), no mesmo desenho do flugel.dev.</summary>
     public static Control Icon(string name, double size = 22, string color = Primary)
     {
         var grid = new Grid { Width = 24, Height = 24 };
@@ -99,9 +96,6 @@ public static class UiTheme
         return new Viewbox { Width = size, Height = size, Child = grid, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     }
 
-    // As constantes acima são as chaves estáveis dos papéis de cor (valores do tema Lilás).
-    // Cada tema fornece o valor real de cada papel; os pincéis são compartilhados e mutáveis,
-    // então trocar de tema repinta a interface inteira na hora.
     private static readonly (string Name, string Key)[] Tokens =
     {
         (nameof(Background), Background), (nameof(Surface), Surface), (nameof(SurfaceElevated), SurfaceElevated),
@@ -135,11 +129,9 @@ public static class UiTheme
     public static ThemeInfo Current { get; private set; } = Load();
     public static event Action? Changed;
 
-    /// <summary>Cor de papel com transparência, para fundos tonais (selos, avisos).</summary>
     public static IBrush Tint(string key, double opacity) =>
         new SolidColorBrush(Color.Parse(Current.Colors.TryGetValue(key, out var hex) ? hex : key), opacity);
 
-    /// <summary>Marca do app (anel lilás) embutida; nulo se o recurso não existir nesta plataforma.</summary>
     public static Avalonia.Media.Imaging.Bitmap? AppIcon()
     {
         foreach (var assembly in new[] { "OrbisExtract.App", "OrbisExtract.App.Android" })
@@ -166,11 +158,6 @@ public static class UiTheme
 
     private const string SystemFonts = "Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Malgun Gothic, Noto Sans, sans-serif";
 
-    /// <summary>
-    /// Familjen Grotesk cobre só o alfabeto latino. Para japonês, chinês e coreano o app leva fontes
-    /// reduzidas aos caracteres que usa, porque o Android não escolhe sozinho uma fonte CJK para o texto
-    /// do app. A ordem muda com o idioma, para os ideogramas comuns saírem com o desenho da língua certa.
-    /// </summary>
     public static void ApplyFont(string languageCode)
     {
         if (Application.Current is not { } app) return;
@@ -206,7 +193,6 @@ public static class UiTheme
         Changed?.Invoke();
     }
 
-    /// <summary>Publica os pincéis vivos como recursos "OE.*" e repinta os estilos de ComboBox do App.axaml.</summary>
     public static void SyncResources()
     {
         var app = Application.Current;

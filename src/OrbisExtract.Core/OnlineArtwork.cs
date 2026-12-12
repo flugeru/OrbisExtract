@@ -39,7 +39,6 @@ public sealed class CommonsArtworkSearch
         var token = timeout.Token;
         try
         {
-            // Debounce rapid changes in the selected package before sending a query.
             await Task.Delay(350, token).ConfigureAwait(false);
             var result = await SearchAsync(title, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
@@ -107,8 +106,6 @@ public sealed class CommonsArtworkSearch
         if (filename is null || !filename.StartsWith("File:", StringComparison.OrdinalIgnoreCase)) return null;
         var baseName = Path.GetFileNameWithoutExtension(filename[5..]);
         var normalized = Normalize(baseName);
-        // Require both a title match and an artwork marker. Generic photos,
-        // logos, or hardware with the same name are weak matches.
         if (!normalized.StartsWith(gameTitle + " ", StringComparison.Ordinal) &&
             !normalized.StartsWith("screenshot of " + gameTitle + " ", StringComparison.Ordinal) &&
             !normalized.Equals("screenshot of " + gameTitle, StringComparison.Ordinal))
@@ -147,7 +144,6 @@ public sealed class CommonsArtworkSearch
             return null;
 
         var clean = new UriBuilder(thumbnail) { Query = "" }.Uri;
-        // Prefer cover art, then well-sized landscape artwork and screenshots.
         int score = (ArtworkTerms.Length - kind) * 10 + (width >= height ? 3 : 0);
         return new Candidate(clean, source, baseName, author, license, licenseUri, width, score);
     }

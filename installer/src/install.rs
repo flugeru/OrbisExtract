@@ -1,5 +1,3 @@
-//! Per-user installation: no elevation, everything under `%LOCALAPPDATA%\Programs\OrbisExtract`.
-//! The user's library and settings live elsewhere and are never touched.
 
 use crate::{
     i18n::{self, K},
@@ -31,9 +29,7 @@ use winreg::{RegKey, enums::HKEY_CURRENT_USER};
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const APPLICATION: &str = "OrbisExtract.App.Desktop.exe";
 const UNINSTALLER: &str = "uninstall.exe";
-/// Name prefix of the temporary copy that removes the installation.
 const TEMPORARY: &str = "orbisextract-uninstall-";
-/// Only folders carrying this file are ever replaced or removed.
 const MARKER: &str = "orbisextract-install.txt";
 const REGISTRY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\OrbisExtract";
 
@@ -41,7 +37,6 @@ const REGISTRY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Orb
 pub struct Options {
     pub target: Option<PathBuf>,
     pub desktop: bool,
-    /// Create shortcuts and the "installed apps" entry.
     pub system: bool,
 }
 
@@ -63,7 +58,6 @@ pub fn is_installed(target: &Path) -> bool {
     target.join(MARKER).is_file()
 }
 
-/// The earlier Inno Setup installation, made for all users. It is left alone.
 pub fn previous_orbisextract() -> bool {
     std::env::var_os("ProgramFiles").is_some_and(|programs| {
         PathBuf::from(programs)
@@ -93,7 +87,6 @@ fn sibling(target: &Path, suffix: &str) -> Result<PathBuf, String> {
     Ok(target.with_file_name(name))
 }
 
-/// A folder this installer may replace: absent, empty, or one it created.
 fn replaceable(folder: &Path) -> Result<(), String> {
     if !folder.exists() || is_installed(folder) {
         return Ok(());
@@ -107,7 +100,6 @@ fn replaceable(folder: &Path) -> Result<(), String> {
 fn ensure_closed(target: &Path) -> Result<(), String> {
     for name in [APPLICATION] {
         let file = target.join(name);
-        // A running executable or a loaded library cannot be opened for writing.
         if file.is_file() && fs::OpenOptions::new().write(true).open(&file).is_err() {
             return Err(i18n::tr(K::ErrAppOpen).into());
         }
@@ -128,7 +120,6 @@ impl<R: Read> Read for Counted<'_, R> {
     }
 }
 
-/// Unpacks the payload into an empty folder; entries may not leave it.
 pub fn unpack(
     packed: impl Read,
     unpacked: u64,
@@ -152,7 +143,6 @@ pub fn unpack(
         }
         progress((done.get() as f32 / unpacked.max(1) as f32).min(1.));
     }
-    // Reaching the end of the compressed stream verifies its checksum.
     io::copy(&mut archive.into_inner(), &mut io::sink()).map_err(text)?;
     Ok(())
 }
@@ -207,7 +197,6 @@ pub fn install(payload: &Payload, options: &Options, progress: &dyn Fn(f32)) -> 
     Ok(())
 }
 
-/// Shortcuts recorded by an earlier installation.
 fn read_record(target: &Path) -> Vec<PathBuf> {
     fs::read_to_string(target.join(MARKER))
         .unwrap_or_default()
@@ -281,7 +270,6 @@ pub fn uninstall(target: &Path, system: bool) -> Result<(), String> {
     if !is_installed(target) {
         return Err(i18n::tr(K::ErrNotInstall).into());
     }
-    // The uninstaller that started us may need a moment to exit.
     let mut closed = ensure_closed(target);
     for _ in 0..20 {
         if closed.is_ok() {
@@ -350,8 +338,6 @@ pub fn relocate(executable: &Path, target: &Path, silent: bool, system: bool) ->
     command.spawn().map(drop)
 }
 
-/// Copies left by earlier removals; a program cannot delete itself while it runs, and the next
-/// installation (or Windows' own temporary file cleanup) removes them.
 fn remove_temporary_uninstallers(folder: &Path) {
     for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
         let name = entry.file_name();
@@ -375,7 +361,6 @@ fn known_folder(id: &GUID) -> Result<PathBuf, String> {
 
 fn create_shortcut(shortcut: &Path, target: &Path, folder: &Path) -> Result<(), String> {
     unsafe {
-        // Already initialized on this thread is fine.
         let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
         let link: IShellLinkW =
             CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).map_err(text)?;

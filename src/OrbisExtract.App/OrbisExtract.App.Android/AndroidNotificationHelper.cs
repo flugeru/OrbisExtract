@@ -8,11 +8,8 @@ using OrbisExtract.App.Localization;
 
 namespace OrbisExtract.App.Android;
 
-/// <summary>Notificações persistentes e integração com o serviço foreground da extração.</summary>
 public static class AndroidNotificationHelper
 {
-    // New id: installs that already hold the old high-importance channel keep its
-    // settings forever, so progress moved to a fresh low-importance channel.
     internal const string ChannelId = "orbis_extract_progress";
     private const string LegacyChannelId = "orbis_extract_channel";
     internal const int NotificationId = 1;
@@ -114,9 +111,6 @@ public static class AndroidNotificationHelper
         var detail = _lastCurrentFile is not null
             ? _lastCurrentFile
             : (_lastTotal > 0 ? $"{_lastFiles:N0} {AppLanguage.Text("de")} {_lastTotal:N0} {AppLanguage.Text("arquivos")} · {_lastProgress}%" : $"{_lastFiles:N0} {AppLanguage.Text("arquivos processados")}");
-        // The AndroidX bindings annotate fluent Builder calls as nullable.
-        // Keep a single checked builder instead of chaining potentially-null
-        // return values, which also makes platform interop failures explicit.
         var builder = new NotificationCompat.Builder(context, ChannelId);
         builder.SetSmallIcon(SmallIcon(context));
         builder.SetContentTitle(ongoing ? $"OrbisExtract · {AppLanguage.Text(_lastState)}" : AppLanguage.Text(_lastState));
@@ -133,8 +127,6 @@ public static class AndroidNotificationHelper
 
         if (ongoing)
         {
-            // MIUI/HyperOS Classic often hides standard notification actions.
-            // Place real PendingIntent controls inside the compact content itself.
             var compact = BuildCompactControls(context, detail);
             builder.SetCustomContentView(compact);
             builder.SetCustomBigContentView(compact);

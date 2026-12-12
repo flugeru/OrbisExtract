@@ -26,7 +26,6 @@ public sealed class App : Application
     private static extern int DwmSetWindowAttribute(
         IntPtr hwnd, int attribute, ref uint value, int valueSize);
 
-    // Desktop-only custom title bar without the native gray Windows border.
     private static Window CreateDesktopWindow(Control content)
     {
         var window = new Window
@@ -37,15 +36,11 @@ public sealed class App : Application
             MinWidth = 360,
             MinHeight = 520,
             Background = UiTheme.Brush(UiTheme.Background),
-            // Keep native resize/Snap styles, but draw into the top frame instead
-            // of leaving its gray non-client strip above our custom title bar.
-            Opacity = 0, // aparece só depois de ajustada ao tamanho da tela
+            Opacity = 0,
             WindowDecorations = WindowDecorations.BorderOnly,
             ExtendClientAreaToDecorationsHint = OperatingSystem.IsWindows()
         };
 
-        // Windows 11: suppress the DWM accent/border without removing the
-        // native window styles used by Win+Arrow and snap arrangements.
         window.Opened += (_, _) =>
         {
             if (!OperatingSystem.IsWindows())
@@ -145,7 +140,6 @@ public sealed class App : Application
         layout.Children.Add(titleBar);
         Grid.SetRow(content, 1);
         layout.Children.Add(content);
-        // Keep explicit resize targets inside the custom client area.
         var resizeLayer = new Grid
         {
             RowDefinitions = new RowDefinitions("5,*,5"),
@@ -176,7 +170,6 @@ public sealed class App : Application
             return handle;
         }
         AddResizeHandle(0, 0, WindowEdge.NorthWest, StandardCursorType.TopLeftCorner, true);
-        // As bordas nunca cobrem a barra de título: antes, os 12 px de cima engoliam o clique dos botões.
         AddResizeHandle(0, 1, WindowEdge.North, StandardCursorType.TopSide, true).Margin = new Thickness(0, 0, 3 * 46, 0);
         AddResizeHandle(1, 0, WindowEdge.West, StandardCursorType.LeftSide, false).Margin = new Thickness(0, 40, 0, 0);
         AddResizeHandle(1, 2, WindowEdge.East, StandardCursorType.RightSide, false).Margin = new Thickness(0, 40, 0, 0);
@@ -196,10 +189,6 @@ public sealed class App : Application
         return window;
     }
 
-    /// <summary>
-    /// Na primeira abertura, dimensiona a janela para mostrar a tela inicial inteira dentro da área
-    /// útil do monitor; se nem assim couber, abre maximizada.
-    /// </summary>
     private static void FitToScreen(Window window, Control content)
     {
         try
@@ -294,7 +283,6 @@ public sealed class App : Application
         }
         catch (Exception ex)
         {
-            // Never leave a blank screen if the UI fails during startup.
             Debug.WriteLine($"[OrbisExtract startup] {ex}");
             var errorView = new ScrollViewer
             {

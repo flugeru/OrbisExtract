@@ -1,5 +1,3 @@
-//! Embeds the OrbisExtract icon, version and an `asInvoker` per-monitor DPI manifest with the SDK's
-//! `rc.exe`, like the application itself.
 
 use std::{env, path::PathBuf, process::Command};
 
@@ -7,7 +5,6 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=app.manifest");
     println!("cargo:rerun-if-changed=assets/orbisextract.ico");
-    // The release script packages the application by building a second time with these set.
     println!("cargo::rustc-check-cfg=cfg(packaged)");
     println!("cargo:rerun-if-env-changed=ORBIS_PAYLOAD");
     println!("cargo:rerun-if-env-changed=ORBIS_PAYLOAD_SIZE");

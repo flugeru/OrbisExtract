@@ -4,7 +4,6 @@ namespace OrbisExtract.App.Shared;
 
 public static class AppNotificationHelper
 {
-    // Esta classe é usada apenas no Android. Em outras plataformas, este método é um placeholder.
     
 #if ANDROID
     private static bool _initialized = false;
@@ -54,7 +53,6 @@ public static class AppNotificationHelper
         OrbisExtract.App.Android.AndroidNotificationHelper.ShowError(message);
     }
 #else
-    // Placeholder para outras plataformas
     public static event Action? TogglePauseRequested { add { } remove { } }
     public static event Action? PauseRequested { add { } remove { } }
     public static event Action? ResumeRequested { add { } remove { } }

@@ -34,7 +34,6 @@ public sealed partial class MainView : UserControl
     private const string SiteUrl = "https://flugel.dev";
     private const string ResumeHint = "Para continuar de onde parou, marque \"Retomar e verificar arquivos existentes\" e extraia de novo.";
 
-    // Pacote
     private readonly TextBlock _fileName;
     private readonly WrapPanel _chips;
     private readonly StackPanel _infoRows;
@@ -48,13 +47,11 @@ public sealed partial class MainView : UserControl
     private readonly ComboBox _previewPicker;
     private readonly Button _choosePackage;
 
-    // Configuração
     private readonly TextBlock _destinationName;
     private readonly Button _chooseDestination;
     private readonly Button _extract;
     private readonly CheckBox _resumeExisting;
 
-    // Monitor
     private readonly TextBlock _stateTitle, _counter, _percent, _elapsed, _status;
     private readonly ProgressBar _progress;
     private Control _performanceCard = null!;
@@ -66,7 +63,6 @@ public sealed partial class MainView : UserControl
     private readonly TextBlock _bannerText;
     private readonly Stopwatch _clock = new();
 
-    // Layout
     private readonly Grid _contentGrid;
     private readonly Control _packageCard, _settingsCard, _monitorCard;
     private int _contentColumns;
@@ -83,7 +79,6 @@ public sealed partial class MainView : UserControl
     private string? _updateUrl;
     private bool _startupUpdateChecked;
 
-    // Estado
     private IReadOnlyList<IStorageFile> _packages = [];
     private CancellationTokenSource? _previewRequest;
     private bool _selecting;
@@ -109,7 +104,6 @@ public sealed partial class MainView : UserControl
         Background = UiTheme.Brush(UiTheme.Background);
         Foreground = UiTheme.Brush(UiTheme.TextPrimary);
 
-        // ---------- Cartão do pacote ----------
         _fileName = UiTheme.Text("Nenhum pacote selecionado", 15, UiTheme.TextSecondary, FontWeight.Medium);
         _fileName.TextWrapping = TextWrapping.WrapWithOverflow;
         _chips = new WrapPanel { IsVisible = false, Margin = new Thickness(0, 12, 0, 0) };
@@ -168,7 +162,6 @@ public sealed partial class MainView : UserControl
             "Selecione um ou mais PKGs, incluindo o jogo base e seus updates.",
             _fileName, _choosePackage, _previewPicker, _chips, _infoRows);
 
-        // ---------- Cartão de configuração (passcode removido da UI) ----------
         _destinationName = UiTheme.Text("Nenhuma pasta escolhida", 14, UiTheme.TextSecondary);
         _chooseDestination = UiTheme.ActionButton("Escolher pasta");
         _chooseDestination.Click += async (_, _) => await ChooseDestinationAsync();
@@ -183,7 +176,6 @@ public sealed partial class MainView : UserControl
             Field("Pasta de destino", _destinationName), _chooseDestination,
             _resumeExisting, _extract);
 
-        // ---------- Monitor de extração ----------
         _stateTitle = UiTheme.Text("Pronto para extrair", 16, UiTheme.TextPrimary, FontWeight.SemiBold);
         _percent = UiTheme.Text("", 16, UiTheme.Progress, FontWeight.SemiBold);
         _counter = UiTheme.Text("Aguardando seleção de arquivo e destino.", 13, UiTheme.TextSecondary);
@@ -253,8 +245,6 @@ public sealed partial class MainView : UserControl
         Grid.SetColumn(_percent, 1);
         header.Children.Add(_percent);
 
-        // Wrap the extraction controls on narrow phones rather than compressing the
-        // file counter and elapsed time into an unreadable single row.
         var metaRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto,Auto"), ColumnSpacing = 8, VerticalAlignment = VerticalAlignment.Center };
         metaRow.SizeChanged += (_, e) =>
         {
@@ -287,7 +277,6 @@ public sealed partial class MainView : UserControl
         monitor.Children.Add(logBox);
         _monitorCard = UiTheme.Card(monitor);
 
-        // ---------- Grid responsivo do conteúdo ----------
         _contentGrid = new Grid { ColumnSpacing = UiTheme.GridGap, RowSpacing = UiTheme.GridGap };
         _contentGrid.Children.Add(_packageCard);
         _contentGrid.Children.Add(_settingsCard);
@@ -334,7 +323,6 @@ public sealed partial class MainView : UserControl
         scroll.SizeChanged += (_, e) =>
         {
             ApplyContentLayout(e.NewSize.Width);
-            // On narrow phones keep the subtitle full-width below the action icons.
             var narrow = e.NewSize.Width < 520;
             pageHeader.ColumnDefinitions = new ColumnDefinitions(narrow ? "*" : "*,Auto");
             pageHeader.RowDefinitions = new RowDefinitions(narrow ? "Auto,Auto" : "Auto");
@@ -345,7 +333,6 @@ public sealed partial class MainView : UserControl
             headerActions.HorizontalAlignment = narrow ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
         };
 
-        // ---------- Layout principal (coluna única simplificada) ----------
         var wrapper = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
         mainGrid.Children.Add(scroll);
         Grid.SetRow(scroll, 0);
@@ -641,11 +628,9 @@ public sealed partial class MainView : UserControl
         Motion.Fade(_updateOverlay, 0, 160);
     }
 
-    // ===================== Layout =====================
 
     private void ApplyContentLayout(double width)
     {
-        // Keep three cards side by side only when each has room for its controls and log.
         var columns = !OperatingSystem.IsAndroid() && width >= 1080 ? 3
             : !OperatingSystem.IsAndroid() && width >= 650 ? 2 : 1;
         if (_contentColumns == columns) return;
@@ -654,8 +639,6 @@ public sealed partial class MainView : UserControl
         _contentGrid.ColumnDefinitions = new ColumnDefinitions(columns == 3 ? "*,*,1.5*" : columns == 2 ? "*,*" : "*");
         _contentGrid.RowDefinitions = new RowDefinitions(columns == 1 ? "Auto,Auto,Auto" : columns == 2 ? "Auto,Auto" : "Auto");
 
-        // Android/narrow desktop: stacked. Medium desktop: two columns.
-        // Wide desktop: package | destination/settings | extraction monitor.
         Place(_packageCard, 0, 0, 1);
         Place(_settingsCard, columns == 3 ? 0 : 1, columns == 3 ? 1 : 0, 1);
         Place(_monitorCard, columns == 1 ? 2 : 0, columns == 1 ? 0 : columns == 2 ? 1 : 2, 1);
@@ -665,7 +648,6 @@ public sealed partial class MainView : UserControl
         _monitorCard.IsVisible = true;
     }
 
-    /// <summary>Entrada da tela inicial: cabeçalho e cartões sobem em sequência curta.</summary>
     public void PlayIntro()
     {
         Control[] order = [_pageHeader, _packageCard, _settingsCard, _monitorCard, _performanceCard];
@@ -680,7 +662,6 @@ public sealed partial class MainView : UserControl
         Grid.SetRowSpan(c, 1);
     }
 
-    // ===================== Helpers de UI =====================
 
     private static Border Section(string title, string description, params Control[] controls)
     {
@@ -714,8 +695,6 @@ public sealed partial class MainView : UserControl
         _banner.Background = UiTheme.Tint(color, 0.12);
     }
 
-    // The page scrolls vertically, so the card may be measured with unbounded height.
-    // Limit the log's requested height but let it stretch to the actual card height.
     private sealed class LogScrollViewer : ScrollViewer
     {
         protected override Type StyleKeyOverride => typeof(ScrollViewer);
@@ -735,8 +714,6 @@ public sealed partial class MainView : UserControl
 
     private static string LocalizeLog(string message)
     {
-        // Keep severity prefixes intact while translating the actual message.
-        // AppLanguage.Message expects the Portuguese text without [INFO]/[ERROR].
         var prefixEnd = message.IndexOf("]  ", StringComparison.Ordinal);
         if (message.StartsWith("[", StringComparison.Ordinal) && prefixEnd >= 0)
             return message[..(prefixEnd + 3)] + AppLanguage.Message(message[(prefixEnd + 3)..]);
@@ -816,7 +793,6 @@ public sealed partial class MainView : UserControl
         });
     }
 
-    /// <summary>Uma linha do registro: hora, nível colorido e mensagem selecionável.</summary>
     private static Border BuildLogRow(string time, string message, out TextBox logText)
     {
         var (level, _) = SplitLog(message);
@@ -874,7 +850,6 @@ public sealed partial class MainView : UserControl
         return $"{value:0.#} {units[i]}";
     }
 
-    // ===================== Ações =====================
 
     private async Task ChoosePackageAsync()
     {
@@ -909,7 +884,6 @@ public sealed partial class MainView : UserControl
         }
         catch (Exception ex)
         {
-            // O seletor nativo pode falhar se o caminho retornado não existir mais no disco.
             ShowBanner($"Não foi possível abrir o seletor de arquivos: {ex.Message}", UiTheme.Warning);
             Log($"Aviso ao abrir o seletor de pacotes: {ex.Message}");
             return;
@@ -1062,10 +1036,6 @@ public sealed partial class MainView : UserControl
         }
         catch (Exception ex)
         {
-            // O Win32StorageProvider lança ArgumentException ("Directory must exist") quando o
-            // caminho retornado pelo diálogo não existe mais no disco (ex.: pasta removida ou
-            // item virtual). Sem este tratamento a exceção escapava para o handler async void
-            // e encerrava o processo (aplicativo congelava e fechava).
             ShowBanner($"Não foi possível selecionar a pasta: {ex.Message}", UiTheme.Warning);
             Log($"Aviso ao abrir o seletor de pastas: {ex.Message}");
             return;
@@ -1121,8 +1091,6 @@ public sealed partial class MainView : UserControl
 
         var progressSlots = Enumerable.Range(0, packages.Count).Select(_ => new PackageProgress()).ToArray();
         int progressTotal = 0;
-        // Each package counts in proportion to its size, so a small update does not
-        // weigh as much as a 26 GB base game in the overall percentage.
         var progressWeights = new double[packages.Count];
         double progressWeightSum = 1;
         long lastNotificationSecond = -1;
@@ -1194,7 +1162,6 @@ public sealed partial class MainView : UserControl
             Log($"CPU: {hardware.Processors}; {AppLanguage.Text("RAM para o lote")}: {FormatSize((ulong)hardware.Bytes)}; " +
                 $"{AppLanguage.Text("estimativa por extração")}: {FormatSize((ulong)estimatedWorkerBytes)}.");
             bool directOutput = packages.Count == 1;
-            // Spend the CPU budget inside one local package, or across groups, not both.
             int fileWorkers = plan.Groups.Count == 1 && !limitedIo && !hardware.Pressure
                 ? Math.Clamp(Math.Min(hardware.Processors / 2, (int)Math.Min(4,
                     Math.Max(0, hardware.Bytes - estimatedWorkerBytes) / (16 * 1024 * 1024))), 1, 4)
@@ -1439,9 +1406,6 @@ public sealed partial class MainView : UserControl
         {
             using var available = new global::Android.App.ActivityManager.MemoryInfo();
             manager.GetMemoryInfo(available);
-            // Android's current low-memory state includes the native and
-            // managed parts of the app. GC counters can reflect an older GC
-            // and only describe limits for the managed runtime.
             if (available.TotalMem > 0)
                 return (processors, Math.Max(1, (available.AvailMem - available.Threshold) / 2), available.LowMemory);
         }
@@ -1573,8 +1537,6 @@ public sealed partial class MainView : UserControl
 #if ANDROID
         private readonly object _gate = new();
         private readonly Dictionary<Stream, global::Android.Net.Uri> _uris = new();
-        // Nomes já presentes em cada pasta, lidos uma única vez: consultar o provedor a cada arquivo fica
-        // cada vez mais lento conforme a pasta enche.
         private readonly Dictionary<string, HashSet<string>> _names = new(StringComparer.Ordinal);
 #endif
         private readonly Dictionary<string, IStorageFolder> _folders = new(StringComparer.Ordinal);
@@ -1689,8 +1651,6 @@ public sealed partial class MainView : UserControl
                 _folders[folderPath] = folder;
             }
 
-            // Grava diretamente no arquivo final do SAF: evita copiar cada arquivo extraído
-            // novamente do temporário para o destino, o que era muito lento em PKGs grandes.
             var name = segments[^1];
 #if ANDROID
             if (fastNames)
@@ -1706,7 +1666,6 @@ public sealed partial class MainView : UserControl
 #if ANDROID
             if (!_overwrite)
             {
-                // Caminho direto: uma chamada para criar o documento e outra para abrir a gravação.
                 var resolver = global::Android.App.Application.Context.ContentResolver!;
                 var parentUri = DocumentUriOf(folder);
                 var created = global::Android.Provider.DocumentsContract.CreateDocument(
@@ -1748,8 +1707,6 @@ public sealed partial class MainView : UserControl
         }
 
 #if ANDROID
-        // A pasta raiz escolhida pelo usuário vem como endereço de "árvore", sem o trecho "document", e as chamadas
-        // diretas do provedor exigem o endereço do documento. Subpastas já vêm no formato certo.
         private static global::Android.Net.Uri DocumentUriOf(IStorageFolder folder)
         {
             var uri = global::Android.Net.Uri.Parse(folder.Path.AbsoluteUri)!;
@@ -1783,7 +1740,6 @@ public sealed partial class MainView : UserControl
                 throw new PkgExtractionException("Arquivo temporário de destino inválido.");
             await temporaryFile.DisposeAsync();
             _files.Remove(temporaryFile);
-            // O arquivo já é o destino final; não faça uma segunda cópia de seus bytes.
         }
 
         public async Task DeleteTemporaryFileAsync(Stream temporaryFile, CancellationToken cancellationToken = default)

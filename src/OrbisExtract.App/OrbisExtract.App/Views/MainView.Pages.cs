@@ -15,7 +15,6 @@ using Button = Avalonia.Controls.Button;
 
 namespace OrbisExtract.App.Views;
 
-/// <summary>Telas cheias: registro de extrações e configurações (com a seção "Sobre").</summary>
 public sealed partial class MainView
 {
     private enum Screen { Main, History, Settings }
@@ -34,7 +33,6 @@ public sealed partial class MainView
     private static double PageWidth => 1008;
     private static Thickness PagePadding => OperatingSystem.IsAndroid() ? new Thickness(16, 0) : new Thickness(24, 0);
 
-    /// <summary>Altura que a tela inicial pede para mostrar tudo sem rolar, na largura dada.</summary>
     public double MeasurePreferredHeight(double width)
     {
         ApplyContentLayout(width);
@@ -43,7 +41,6 @@ public sealed partial class MainView
         return content.DesiredSize.Height;
     }
 
-    // ===================== Navegação =====================
 
     private void Navigate(Screen screen)
     {
@@ -93,7 +90,6 @@ public sealed partial class MainView
         base.OnDetachedFromVisualTree(e);
     }
 
-    /// <summary>O voltar do Android fecha primeiro o aviso de atualização e depois as telas internas; só a tela inicial deixa o app sair.</summary>
     private bool HandleBack()
     {
         if (_updateOverlay.IsVisible) { _updateOverlay.IsVisible = false; return true; }
@@ -101,7 +97,6 @@ public sealed partial class MainView
         return false;
     }
 
-    /// <summary>Estrutura comum: cabeçalho fixo com botão de voltar e corpo rolável centralizado.</summary>
     private Grid BuildPage(string title, string subtitle, Control body, out ScrollViewer scroll, Control? trailing = null)
     {
         var android = OperatingSystem.IsAndroid();
@@ -158,7 +153,6 @@ public sealed partial class MainView
         return root;
     }
 
-    // ===================== Registro de extrações =====================
 
     private Control CreateHistoryPage()
     {
@@ -333,7 +327,6 @@ public sealed partial class MainView
         return UiTheme.Card(new StackPanel { Children = { grid, reportBox } });
     }
 
-    // ===================== Configurações e sobre =====================
 
     private Control CreateSettingsPage()
     {
@@ -389,7 +382,6 @@ public sealed partial class MainView
 
         var options = new StackPanel { Spacing = 8 };
         options.Children.Add(Choice("system", "Automático (sistema)"));
-        // Nomes na própria língua, em duas colunas, como no seletor do site.
         var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, RowSpacing = 8 };
         var languages = AppLanguage.Languages;
         grid.RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", (languages.Count + 1) / 2)));

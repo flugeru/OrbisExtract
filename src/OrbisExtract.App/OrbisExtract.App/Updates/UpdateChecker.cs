@@ -14,7 +14,6 @@ public static class UpdateChecker
     private const string ManifestUrl = "https://raw.githubusercontent.com/flugeru/OrbisExtract/main/update.json";
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(8) };
 
-    // Set by the Android host. Unknown installers must not be treated as Play installs.
     public static Func<bool>? IsPlayInstall { get; set; }
     public static Action<string>? OpenAndroidUrl { get; set; }
 

@@ -1,5 +1,3 @@
-//! Textos do instalador nos 12 idiomas do OrbisExtract. O idioma vem do Windows e vale para
-//! a janela e para as mensagens de erro.
 
 use std::sync::atomic::{AtomicU8, Ordering};
 use windows::Win32::Globalization::GetUserDefaultUILanguage;
@@ -20,7 +18,6 @@ pub enum Lang {
     Id,
 }
 
-/// Posição de cada texto nas tabelas abaixo.
 #[derive(Clone, Copy)]
 pub enum K {
     Installer,
@@ -76,7 +73,6 @@ pub fn set(lang: Lang) {
     CURRENT.store(ALL.iter().position(|l| *l == lang).unwrap_or(1) as u8, Ordering::Relaxed);
 }
 
-/// Idioma da interface do Windows; inglês quando não é um dos 12.
 pub fn detect() -> Lang {
     let id = unsafe { GetUserDefaultUILanguage() } & 0x3ff;
     match id {
@@ -95,7 +91,6 @@ pub fn detect() -> Lang {
     }
 }
 
-/// Idiomas escritos sem espaços entre palavras: a quebra de linha é por caractere.
 pub fn breaks_by_character(lang: Lang) -> bool {
     matches!(lang, Lang::Ja | Lang::Zh)
 }
@@ -104,7 +99,6 @@ pub fn tr(key: K) -> &'static str {
     table(lang())[key as usize]
 }
 
-/// Texto com um `{}` substituído por `value`.
 pub fn tr_with(key: K, value: &str) -> String {
     tr(key).replacen("{}", value, 1)
 }

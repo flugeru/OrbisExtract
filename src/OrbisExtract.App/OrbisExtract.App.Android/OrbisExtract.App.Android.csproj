@@ -6,9 +6,9 @@
     <Nullable>enable</Nullable>
     <ApplicationId>com.flugel.orbisextract</ApplicationId>
     <ApplicationTitle>OrbisExtract</ApplicationTitle>
-    <ApplicationDisplayVersion>1.0.7</ApplicationDisplayVersion>
-    <ApplicationVersion>1070000</ApplicationVersion>
-    <Version>1.0.7</Version>
+    <ApplicationDisplayVersion>1.0.8</ApplicationDisplayVersion>
+    <ApplicationVersion>1080000</ApplicationVersion>
+    <Version>1.0.8</Version>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
   </PropertyGroup>

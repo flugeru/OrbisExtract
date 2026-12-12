@@ -1,8 +1,3 @@
-//! OrbisExtract's Windows installer. The release script builds it with the compressed application
-//! inside; built without it, it is the uninstaller kept in the installed folder.
-//!
-//! Options: `--silent`, `--dir <folder>`, `--no-desktop`, `--no-system` (no shortcuts or
-//! registry entry), `--uninstall`.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 #[cfg(windows)]
@@ -53,7 +48,6 @@ fn run() -> i32 {
     let uninstall = uninstall || payload.is_none();
     let target = match options.target.clone() {
         Some(target) => target,
-        // The uninstaller lives in the folder it removes.
         None if payload.is_none() => match executable.parent() {
             Some(parent) => parent.to_path_buf(),
             None => return 1,
@@ -67,7 +61,6 @@ fn run() -> i32 {
         return 1;
     };
     options.target = Some(target.clone());
-    // A running executable cannot delete itself: continue from a temporary copy.
     if uninstall && !relocated && executable.starts_with(&target) {
         return match install::relocate(&executable, &target, silent, options.system) {
             Ok(()) => 0,

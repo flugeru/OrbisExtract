@@ -1,5 +1,3 @@
-//! The installer window: a borderless, self-drawn surface with OrbisExtract's tokens (dark surface,
-//! Familjen Grotesk, the ring mark), so it needs no toolkit and stays small.
 
 use crate::{
     i18n::{self, K},
@@ -94,13 +92,10 @@ enum Weight {
 
 struct Painter {
     fonts: [Font; 3],
-    /// Fontes do sistema para o que a Familjen Grotesk não cobre (cirílico, japonês, chinês,
-    /// coreano): cada par é (regular, negrito).
     fallbacks: Vec<[Font; 2]>,
     logo: Pixmap,
 }
 
-/// Carrega uma fonte do Windows; arquivos .ttc usam a primeira face.
 fn system_font(name: &str) -> Option<Font> {
     let folder = std::env::var_os("windir")
         .map(PathBuf::from)
@@ -128,7 +123,6 @@ fn system_fallbacks() -> Vec<[Font; 2]> {
 }
 
 impl Painter {
-    /// A fonte da marca quando ela tem o caractere; senão a primeira fonte do sistema que tenha.
     fn font_for(&self, weight: Weight, c: char) -> &Font {
         let primary = &self.fonts[weight as usize];
         if c.is_whitespace() || primary.lookup_glyph_index(c) != 0 {
@@ -159,7 +153,6 @@ impl Painter {
     }
 }
 
-/// What a frame shows.
 struct View {
     uninstall: bool,
     update: bool,
@@ -262,7 +255,6 @@ impl Canvas<'_> {
             / self.scale
     }
 
-    /// Draws one line with its left edge at `x`.
     fn text(&mut self, weight: Weight, size: f32, value: u32, x: f32, baseline: f32, text: &str) {
         let painter = self.painter;
         let (width, height) = (self.pixmap.width() as i32, self.pixmap.height() as i32);
@@ -299,7 +291,6 @@ impl Canvas<'_> {
         self.text(weight, size, value, x, baseline, text);
     }
 
-    /// Centered text wrapped at word boundaries; returns the baseline after the last line.
     fn paragraph(&mut self, size: f32, value: u32, mut baseline: f32, text: &str) -> f32 {
         let limit = WIDTH - 2. * MARGIN - 16.;
         let by_character = i18n::breaks_by_character(i18n::lang());
@@ -327,7 +318,6 @@ impl Canvas<'_> {
         baseline + size * 1.6
     }
 
-    /// Keeps the end of a long path readable.
     fn shortened(&self, size: f32, limit: f32, text: &str) -> String {
         if self.measure(Weight::Regular, size, text) <= limit {
             return text.to_string();
@@ -686,7 +676,6 @@ fn draw(window: HWND) {
                 bmiHeader: BITMAPINFOHEADER {
                     biSize: size_of::<BITMAPINFOHEADER>() as u32,
                     biWidth: width as i32,
-                    // Negative: rows run from the top.
                     biHeight: -(height as i32),
                     biPlanes: 1,
                     biBitCount: 32,
@@ -807,11 +796,9 @@ unsafe extern "system" fn procedure(
     LRESULT(0)
 }
 
-/// Runs the window until closed; returns the process exit code.
 pub fn show(task: Task, mut options: install::Options) -> i32 {
     let target = options.target.clone().unwrap_or_default();
     let update = install::is_installed(&target);
-    // An update keeps the earlier choice about the desktop shortcut.
     if update && options.system && !install::had_desktop_shortcut(&target) {
         options.desktop = false;
     }
@@ -899,7 +886,6 @@ pub fn show(task: Task, mut options: install::Options) -> i32 {
 mod tests {
     use super::*;
 
-    /// `ORBIS_PREVIEW_DIR=<folder> cargo test -- --ignored` writes every screen as PNG.
     #[test]
     #[ignore]
     fn previews() {

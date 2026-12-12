@@ -3,7 +3,7 @@
 ; Para olhar o assistente sem pedir administrador: ISCC /DUiTest ...
 
 #ifndef AppVersion
-  #define AppVersion "1.0.7"
+  #define AppVersion "1.0.8"
 #endif
 
 #define AppName "OrbisExtract"
@@ -42,7 +42,7 @@ OutputBaseFilename=OrbisExtract-Setup-{#AppVersion}-x64
 SetupIconFile=orbisextract.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 UninstallDisplayName={#AppName}
-Compression=lzma2
+Compression=lzma2/normal
 SolidCompression=yes
 WizardStyle=modern dark
 WizardImageFile=wizard-side-100.png,wizard-side-125.png,wizard-side-150.png,wizard-side-200.png

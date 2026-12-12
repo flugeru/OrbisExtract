@@ -10,15 +10,10 @@ using Avalonia.Threading;
 
 namespace OrbisExtract.App.Views;
 
-/// <summary>
-/// Movimento da interface. Regras: só opacidade e deslocamento curto, curva ease-out forte, entradas de
-/// 120 a 260 ms, nada que anime dado que o usuário está lendo, e respeito ao "reduzir animações" do sistema.
-/// </summary>
 public static class Motion
 {
     public static readonly Easing EaseOut = new SplineEasing(0.23, 1, 0.32, 1);
 
-    /// <summary>Falso quando o Windows está com "efeitos de animação" desligado.</summary>
     public static bool Enabled
     {
         get
@@ -47,7 +42,6 @@ public static class Motion
 
     private static TransformOperations Shift(double dy) => TransformOperations.Parse($"translateY({dy.ToString(System.Globalization.CultureInfo.InvariantCulture)}px)");
 
-    /// <summary>Aparece subindo alguns pixels. Use logo depois de tornar o controle visível.</summary>
     public static void Enter(Control control, int delay = 0, double dy = 8, int milliseconds = 220)
     {
         if (!Enabled) { control.Opacity = 1; control.RenderTransform = null; return; }
@@ -61,10 +55,8 @@ public static class Motion
         }, TimeSpan.FromMilliseconds(24 + delay));
     }
 
-    /// <summary>Só opacidade: para o que não tem de onde vir (imagens, legendas, marcas).</summary>
     public static void Fade(Control control, int delay = 0, int milliseconds = 180) => Enter(control, delay, 0, milliseconds);
 
-    /// <summary>Respiro rápido ao trocar tema ou idioma: o conteúdo clareia de leve em vez de piscar.</summary>
     public static void Settle(Control control, double from = 0.55, int milliseconds = 240)
     {
         if (!Enabled) return;

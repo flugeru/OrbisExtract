@@ -6,15 +6,10 @@ using System.Linq;
 
 namespace OrbisExtract.App.Localization;
 
-/// <summary>
-/// Idiomas da interface, os mesmos do flugel.dev. O texto-fonte do código é português; cada idioma
-/// tem um arquivo <c>Strings/&lt;código&gt;.tsv</c> (chave em português, tabulação, tradução).
-/// </summary>
 public static class AppLanguage
 {
     public sealed record Language(string Code, string Name);
 
-    /// <summary>Nomes na própria língua, como no seletor do site.</summary>
     public static readonly IReadOnlyList<Language> Languages =
     [
         new("en", "English"), new("pt", "Português"), new("es", "Español"), new("fr", "Français"),
@@ -28,7 +23,6 @@ public static class AppLanguage
     public static event Action? Changed;
     public static string Mode { get; private set; } = LoadMode();
 
-    /// <summary>Código do idioma em uso (nunca "system").</summary>
     public static string Code => Mode == "system" ? FromSystem() : Mode;
 
     public static bool IsEnglish => Code == "en";
@@ -52,7 +46,6 @@ public static class AppLanguage
         return portuguese;
     }
 
-    /// <summary>Traduz uma mensagem inteira ou só o começo conhecido dela (o resto é dado dinâmico).</summary>
     public static string Message(string message)
     {
         var code = Code;

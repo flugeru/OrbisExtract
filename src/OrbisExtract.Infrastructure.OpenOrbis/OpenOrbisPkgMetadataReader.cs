@@ -23,8 +23,6 @@ public sealed class OpenOrbisPkgMetadataReader : IPkgMetadataReader
         if (package.CanSeek)
             return await Task.Run(() => Parse(package, includeArtwork, false, cancellationToken), cancellationToken).ConfigureAwait(false);
 
-        // Common PKGs keep metadata near the header. A non-seekable provider
-        // can identify them without staging the entire payload.
         using var prefix = new MemoryStream(1024 * 1024);
         var buffer = new byte[64 * 1024];
         for (int limit = 1024 * 1024; limit <= MaxPrefix; limit *= 2)
@@ -42,7 +40,6 @@ public sealed class OpenOrbisPkgMetadataReader : IPkgMetadataReader
             }
             catch (InvalidDataException) when (prefix.Length == limit && limit < MaxPrefix)
             {
-                // A larger metadata area may still fit within the bounded probe.
             }
         }
         throw new PkgExtractionException("Os metadados do PKG excedem o limite de leitura do provedor.");
@@ -54,7 +51,6 @@ public sealed class OpenOrbisPkgMetadataReader : IPkgMetadataReader
         var metadata = Describe(pkg);
         if (!includeArtwork) return new(metadata, null, 0);
 
-        // icon0 is the square console tile. pic1 supplies a wider alternative.
         Span<byte> header = stackalloc byte[24];
         foreach (var id in new[] { EntryId.ICON0_PNG, EntryId.PIC1_PNG })
         {
@@ -115,8 +111,6 @@ public sealed class OpenOrbisPkgMetadataReader : IPkgMetadataReader
         var appVersion = ReadValue("APP_VER");
         Version.TryParse(appVersion, out var parsedVersion);
         const long MiB = 1024 * 1024;
-        // Larger images can carry larger sector maps and inode indexes. The
-        // estimate includes room for the stream and native crypto buffers.
         long estimatedMemory = 48 * MiB + (long)Math.Min(pkg.Header.pfs_image_size / 512, 336UL * (ulong)MiB);
         return new PackageMetadata(
             ReadValue("TITLE") ?? "Título não informado",

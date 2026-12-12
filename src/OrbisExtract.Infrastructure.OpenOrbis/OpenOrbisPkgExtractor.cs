@@ -31,8 +31,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
             package.Header.pfs_image_size == 0)
             throw new PkgExtractionException("Imagem PFS ausente ou fora dos limites do PKG.");
 
-        // Fake PKGs commonly use the all-zero passcode. Verify it against the
-        // package digest rather than assuming it applies to every PKG.
         var passcode = request.Passcode;
         passcode = string.IsNullOrEmpty(passcode) ? new string('0', 32) : passcode;
         var passcodeValid = package.EntryKeys is not null && package.CheckPasscode(passcode);
@@ -55,8 +53,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
             throw new PkgExtractionException("O PKG não contém a imagem interna pfs_image.dat.");
         using var pfsc = new PFSCReader(innerImage.GetView(), innerImage.size) { Timings = timings };
         var inner = new PfsReader(pfsc, timings: timings, imageLength: pfsc.Length);
-        // The game payload is in the inner PFS. Some packages also carry Sc0
-        // files in the outer PFS; most system assets are PKG table entries.
         var files = new List<(string RelativePath, long Size, Func<Stream> Open)>();
         foreach (var file in inner.GetAllFiles())
         {
@@ -75,15 +71,11 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
                 path.EndsWith("/pfs_image.dat", StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            // Only Sc0 is an extractable system tree in the outer PFS. The
-            // remaining outer entries are PKG containers/index data and must not
-            // be emitted as game files (especially pfs_image.dat).
             path = RemoveContainerRoot(path, "uroot");
             if (path.StartsWith("Sc0/", StringComparison.OrdinalIgnoreCase))
                 path = "sce_sys/" + path["Sc0/".Length..];
             else if (path.StartsWith("sce_sys/", StringComparison.OrdinalIgnoreCase))
             {
-                // Already in the final system-tree layout.
             }
             else
             {
@@ -94,11 +86,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
             files.Add((path, file.size, () => new PfsFileStream(file)));
         }
 
-        // sce_sys assets in a full PKG are *package table entries*, not files
-        // inside either PFS image. This is how Gp4Creator in PkgTool extracts
-        // param.sfo, icons, licenses, PlayGo data and trophies. Copy the raw
-        // bytes at the entry's DataOffset (decrypting encrypted entries);
-        // parsing/re-serializing param.sfo would change the dump.
         foreach (var entry in package.Metas.Metas)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -158,7 +145,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
                     pending.Add(item);
                     continue;
                 }
-                // Compare with the current package, not a size, timestamp, or untrusted sidecar.
                 if (existing.CanSeek && existing.Length != item.Size)
                     throw ExistingFileMismatch(item.RelativePath);
                 using var source = item.Open();
@@ -179,7 +165,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
         }
 
         localDestination?.CheckAvailableSpace(totalBytes - bytes);
-        // Only opt in when both ends support independent file operations.
         var workers = packageSource.SupportsPositionalReads && localDestination is not null
             ? Math.Min(files.Count, Math.Clamp(request.MaxFileWorkers, 1, 4)) : 1;
         var preparationTime = Stopwatch.GetElapsedTime(preparationStarted);
@@ -238,9 +223,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
                     var remaining = item.Size - fileBytes - read;
                     if (spare is not null && remaining > 0 && request.PauseGate?.IsPaused != true)
                     {
-                        // At most one read and one write are in flight. A
-                        // failed write must drain the read before returning
-                        // memory to the pool or disposing the source.
                         var writing = WriteChunkAsync(target, buffer, read, token);
                         var reading = ReadChunkAsync(source, spare, remaining, token);
                         try { await writing.ConfigureAwait(false); }
@@ -280,16 +262,12 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
             {
                 if (target is not null)
                 {
-                    // Cleanup must never replace the real extraction error or cancellation
-                    // with a secondary SAF DeleteAsync failure.
                     try
                     {
                         await destination.DeleteTemporaryFileAsync(target, CancellationToken.None).ConfigureAwait(false);
                     }
                     catch
                     {
-                        // The original exception is more useful; some Android document providers
-                        // refuse deletion even after a write was cancelled.
                     }
                 }
                 throw;
@@ -321,7 +299,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
         progress?.Report(new ExtractionProgress("Concluído", null, count, totalFiles, bytes, null));
         return new ExtractionResult(count, bytes)
         {
-            // The accumulated read and write timings can overlap across files.
             PerformanceSummary = FormattableString.Invariant(
                 $"Performance: file-workers={(files.Count == 0 ? 0 : workers)}; preparation={preparationTime.TotalSeconds:F2}s; read+decrypt+decompress={(double)readTicks / Stopwatch.Frequency:F2}s; write={(double)writeTicks / Stopwatch.Frequency:F2}s; create+commit={(double)destinationTicks / Stopwatch.Frequency:F2}s; PKG-read={(double)timings.PackageReadTicks / Stopwatch.Frequency:F2}s; AES-XTS={(double)timings.DecryptionTicks / Stopwatch.Frequency:F2}s; deflate={(double)timings.DecompressionTicks / Stopwatch.Frequency:F2}s")
         };
@@ -463,8 +440,6 @@ public sealed class OpenOrbisPkgExtractor : IPkgExtractor
 
     private sealed class PackageSource(Stream stream)
     {
-        // Android document providers may expose unusual descriptors. Keep them on
-        // the buffered stream path; use an OS file offset only for desktop files.
         private readonly Microsoft.Win32.SafeHandles.SafeFileHandle? handle =
             !OperatingSystem.IsAndroid() && stream is FileStream file && stream.GetType() == typeof(FileStream)
                 ? file.SafeFileHandle : null;

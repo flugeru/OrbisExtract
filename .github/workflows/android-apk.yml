@@ -115,7 +115,7 @@ jobs:
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$HOME/.local/share/orbisextract-signing/development.jks"
           keytool -list -keystore "$HOME/.local/share/orbisextract-signing/development.jks" \
             -alias androiddebugkey -storepass android >/dev/null
-          echo "APK_VERSION_CODE=$((1070000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "APK_VERSION_CODE=$((1080000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
       - name: Publish signed development APK
         run: >-

@@ -7,7 +7,6 @@ using System.Text.Json.Serialization;
 
 namespace OrbisExtract.App;
 
-/// <summary>Local, bounded history of PKG extraction attempts. No package contents are stored.</summary>
 internal sealed record ExtractionHistoryEntry(
     DateTimeOffset StartedAt, string PackageName, string Destination,
     string Result, long Files, long Bytes, long ElapsedSeconds,
@@ -62,7 +61,6 @@ internal static class ExtractionHistory
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Extraction results must not be affected by a history write failure.
             }
         }
     }

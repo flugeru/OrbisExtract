@@ -9,7 +9,6 @@ using OrbisExtract.App.Localization;
 
 namespace OrbisExtract.App.Views;
 
-/// <summary>Medidor de desempenho da tela inicial: CPU, memória e disco do OrbisExtract na extração.</summary>
 public sealed partial class MainView
 {
     private enum MeterState { Idle, Live, Finished }
@@ -101,7 +100,6 @@ public sealed partial class MainView
         return (new Tile(value, detail, chart), box);
     }
 
-    // ===================== Ciclo de vida =====================
 
     private void StartPerformance()
     {
@@ -148,7 +146,6 @@ public sealed partial class MainView
         return text + ".";
     }
 
-    // ===================== Exibição =====================
 
     private static string FormatRate(double bytesPerSecond) => FormatSize((ulong)Math.Max(bytesPerSecond, 0)) + "/s";
 
@@ -156,7 +153,6 @@ public sealed partial class MainView
     {
         var finished = _meterState == MeterState.Finished;
         var has = _meterHasData || finished;
-        // Ao vivo, médias e picos vêm do coletor; depois da extração, do resumo final.
         var summary = finished ? _lastSummary : _meterState == MeterState.Live ? _performance.Snapshot() : default;
         var sample = _lastSample;
         var ioKnown = finished ? summary.HasIo : sample.HasIo;

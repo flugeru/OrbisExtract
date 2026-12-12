@@ -1,6 +1,3 @@
-//! Empacota a pasta preparada como o `tar.xz` embutido no instalador.
-//! Uso: `cargo run --release --example pack -- <pasta> <saida.tar.xz>`; imprime o tamanho
-//! descompactado, que o build do instalador usa na barra de progresso.
 
 #[cfg(windows)]
 fn main() {
@@ -46,7 +43,6 @@ fn main() {
     }
     let tar = builder.into_inner().expect("tar");
 
-    // O filtro x86 deixa os executáveis bem menores antes do LZMA2.
     let mut options = LzmaOptions::new_preset(9 | 0x8000_0000).expect("preset");
     options.dict_size(1 << 26);
     let mut filters = Filters::new();

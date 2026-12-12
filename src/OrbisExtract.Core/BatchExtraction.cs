@@ -103,7 +103,6 @@ public static class BatchPlanner
             if (safe.Length >= 80) break;
             safe.Append(char.IsLetterOrDigit(character) || character is ' ' or '_' or '-' ? character : '_');
         }
-        // Prefixing also avoids reserved device names on Windows.
         var identity = package.Metadata.Kind == PackageKind.BaseGame ? package.Metadata.TitleId : null;
         var title = safe.ToString().Trim();
         return $"{identity ?? "PKG"}{(title.Length > 0 ? " - " + title : "")}";
@@ -118,8 +117,6 @@ public static class ParallelExtraction
         long estimatedWorkerBytes = 0)
     {
         const long MiB = 1024 * 1024;
-        // CPU work includes AES and inflate. Give each active package a
-        // conservative memory allowance for inode indexes and sector maps.
         int cpuLimit = processors >= 4 ? (processors + 1) / 2 : 2;
         long workerBytes = estimatedWorkerBytes > 0
             ? Math.Max(estimatedWorkerBytes, (providerStorage ? 48 : 96) * MiB)

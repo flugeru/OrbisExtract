@@ -82,7 +82,6 @@ public sealed class LocalExtractionDestination : IResumableExtractionDestination
         long available;
         try
         {
-            // On Unix the destination may be on a nested mount rather than '/'.
             var comparison = System.OperatingSystem.IsWindows()
                 ? System.StringComparison.OrdinalIgnoreCase : System.StringComparison.Ordinal;
             DriveInfo? match = null;

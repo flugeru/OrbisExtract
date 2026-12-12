@@ -26,7 +26,6 @@ public class MainActivity : AvaloniaMainActivity
         UpdateChecker.OpenAndroidUrl = url => StartActivity(new Intent(Intent.ActionView, global::Android.Net.Uri.Parse(url)));
         base.OnCreate(savedInstanceState);
 
-        // Android 13+ com voltar preditivo não chama mais OnBackPressed; o retorno de chamada novo assume.
         if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
         {
 #pragma warning disable CA1416
@@ -34,10 +33,8 @@ public class MainActivity : AvaloniaMainActivity
 #pragma warning restore CA1416
         }
 
-        // O helper cria o único canal de notificação (importância baixa, nome traduzido).
         AppNotificationHelper.Initialize();
 
-        // Android 13+ exige consentimento em tempo de execução para exibir notificações
         if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
             RequestNotificationPermission();
     }

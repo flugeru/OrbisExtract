@@ -7,11 +7,6 @@ using System.Threading;
 
 namespace OrbisExtract.App;
 
-/// <summary>Uma leitura por segundo do próprio processo do OrbisExtract.</summary>
-/// <param name="Cpu">Uso de CPU em % da máquina inteira (0 a 100).</param>
-/// <param name="Memory">Memória física em uso (working set), em bytes.</param>
-/// <param name="ReadRate">Leitura de arquivos, em bytes por segundo (negativo: indisponível).</param>
-/// <param name="WriteRate">Gravação de arquivos, em bytes por segundo (negativo: indisponível).</param>
 internal readonly record struct PerformanceSample(double Cpu, long Memory, double ReadRate, double WriteRate)
 {
     public bool HasIo => ReadRate >= 0 && WriteRate >= 0;
@@ -22,11 +17,6 @@ internal readonly record struct PerformanceSummary(
     double ReadAverage, double ReadPeak, double WriteAverage, double WritePeak,
     ulong ReadTotal, ulong WriteTotal, bool HasIo);
 
-/// <summary>
-/// Mede CPU, memória e E/S de disco só do processo atual, enquanto uma extração roda.
-/// Funciona sem permissões extras: Windows usa os contadores de E/S do processo; Linux e
-/// Android leem /proc/self/io; onde nada disso existe, o disco fica como indisponível.
-/// </summary>
 internal sealed class PerformanceMonitor : IDisposable
 {
     private readonly object _gate = new();
@@ -42,10 +32,8 @@ internal sealed class PerformanceMonitor : IDisposable
     private long _memoryPeak;
     private ulong _readTotal, _writeTotal;
 
-    /// <summary>Disparado numa thread do pool; quem escuta deve levar o dado para a interface.</summary>
     public event Action<PerformanceSample>? Sampled;
 
-    /// <summary>Com a extração pausada nada é contabilizado, para não puxar a média para baixo.</summary>
     public volatile bool Paused;
 
     public void Start()
@@ -64,7 +52,6 @@ internal sealed class PerformanceMonitor : IDisposable
         }
     }
 
-    /// <summary>Resumo parcial do que foi medido até agora, sem parar a medição.</summary>
     public PerformanceSummary Snapshot()
     {
         lock (_gate) return Summarize();
@@ -151,7 +138,6 @@ internal sealed class PerformanceMonitor : IDisposable
         Sampled?.Invoke(sample);
     }
 
-    // ---- Contadores de E/S do processo ----
 
     [StructLayout(LayoutKind.Sequential)]
     private struct IoCounters

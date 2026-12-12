@@ -5,7 +5,6 @@ using Avalonia.Media;
 
 namespace OrbisExtract.App.Views;
 
-/// <summary>Mini gráfico de linha com os últimos 60 segundos; o valor mais novo fica à direita.</summary>
 internal sealed class Sparkline : Control
 {
     private const int Capacity = 60;
@@ -14,8 +13,6 @@ internal sealed class Sparkline : Control
     private readonly double _floor;
     private int _count;
 
-    /// <param name="fixedMax">Teto fixo da escala (por exemplo 100 para CPU); 0 para escala automática.</param>
-    /// <param name="floor">Menor teto aceito na escala automática, para o gráfico não "gritar" com valores baixos.</param>
     public Sparkline(double fixedMax, double floor)
     {
         _fixedMax = fixedMax;
