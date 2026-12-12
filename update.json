@@ -1,23 +1,29 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "releaseNotes": [
-    "Extração de PKGs bem mais rápida: leitura antecipada com buffers maiores e descompressão PFS mais eficiente.",
-    "Retomada da extração de um PKG: arquivos existentes são conferidos antes de serem reaproveitados.",
-    "Extração de update separado, sem selecionar o pacote base.",
-    "APK universal para Android (armeabi-v7a, arm64-v8a e x86_64).",
-    "Tela Sobre mais enxuta."
+    "Medidor de desempenho na tela inicial: CPU, memória e disco usados pelo OrbisExtract durante a extração.",
+    "Interface em 12 idiomas: inglês, português, espanhol, francês, alemão, italiano, russo, japonês, chinês, coreano, turco e indonésio.",
+    "Telas próprias para o registro de extrações e para configurações e Sobre, no lugar das janelas suspensas.",
+    "Tema Noite, mais escuro, com troca na hora.",
+    "Novo visual: fonte Familjen Grotesk, ícones de traço fino, espaçamento mais enxuto, log redesenhado e animações curtas.",
+    "A janela abre ajustada à tela na primeira vez.",
+    "Novo instalador do Windows, por usuário e sem pedir administrador, com tudo incluso (cerca de 30 MB).",
+    "Corrigido: botões de minimizar, maximizar e fechar não respondiam no topo."
   ],
   "releaseNotesEn": [
-    "Much faster PKG extraction: larger read-ahead buffers and more efficient PFS decompression.",
-    "Resume an interrupted single-PKG extraction: existing files are checked before reuse.",
-    "Extract an update on its own, without selecting the base package.",
-    "Universal Android APK (armeabi-v7a, arm64-v8a and x86_64).",
-    "Simpler About screen."
+    "Performance meter on the main screen: CPU, memory and disk used by OrbisExtract during extraction.",
+    "Interface in 12 languages: English, Portuguese, Spanish, French, German, Italian, Russian, Japanese, Chinese, Korean, Turkish and Indonesian.",
+    "Dedicated screens for the extraction log and for settings and About, replacing the pop-ups.",
+    "Night theme, darker, switched instantly.",
+    "New look: Familjen Grotesk typeface, thin line icons, tighter spacing, a redesigned log and short animations.",
+    "The window opens sized to fit your screen on first launch.",
+    "New per-user Windows installer that needs no administrator rights and includes everything (about 30 MB).",
+    "Fixed: the minimize, maximize and close buttons did not respond when clicked at the top edge."
   ],
   "androidPlayUrl": "https://play.google.com/store/apps/details?id=com.flugel.orbisextract",
   "androidGithubUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.6",
-  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.6",
-  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.6",
+  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7",
+  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7",
   "androidGithub": {
     "published": true,
     "version": "1.0.6",

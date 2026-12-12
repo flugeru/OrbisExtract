@@ -420,7 +420,7 @@ public sealed partial class MainView
 
     private Control CreateAboutCard()
     {
-        _aboutChangelog = UiTheme.Text("• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.", 13, UiTheme.TextSecondary);
+        _aboutChangelog = UiTheme.Text("• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas.", 13, UiTheme.TextSecondary);
         _aboutChangelog.TextWrapping = TextWrapping.Wrap;
         _repositoryError = UiTheme.Text("", 13, UiTheme.Error);
         _repositoryError.IsVisible = false;

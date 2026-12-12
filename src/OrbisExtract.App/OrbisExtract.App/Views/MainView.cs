@@ -401,7 +401,7 @@ public sealed partial class MainView : UserControl
         SetLocalized(_destinationName, () => AppLanguage.Text("Nenhuma pasta escolhida"));
         SetLocalized(_stateTitle, () => AppLanguage.Text("Pronto para extrair"));
         SetLocalized(_counter, () => AppLanguage.Text("Aguardando seleção de arquivo e destino."));
-        SetLocalized(_aboutChangelog, () => AppLanguage.Text("• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas."));
+        SetLocalized(_aboutChangelog, () => AppLanguage.Text("• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas."));
 
         ApplyContentLayout(isAndroid ? 400 : 900);
         SetProgressIdle();

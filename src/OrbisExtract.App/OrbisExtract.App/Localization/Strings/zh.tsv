@@ -200,7 +200,7 @@ Uma pasta ocupa o caminho do arquivo:	有文件夹占用了该文件的路径：
 Corpo fora dos limites do PKG.	正文超出 PKG 范围。
 Este destino não permite verificar arquivos existentes.	此目标不支持验证已有文件。
 Destino local recebeu um temporário inválido.	本地目标收到了无效的临时文件。
-• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• 采用 flugel.dev 字体的新设计、日志与设置专属页面、性能监测以及 12 种语言。
+• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas.	• 全新设计、日志与设置专属页面、性能监测以及 12 种语言。
 Nenhum PKG pôde ser preparado.	没有可准备的 PKG。
 O provedor alterou o nome da pasta '	提供程序重命名了文件夹 '
 Não foi possível remover a pasta temporária:	无法删除临时文件夹：

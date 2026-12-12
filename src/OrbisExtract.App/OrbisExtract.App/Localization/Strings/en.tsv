@@ -200,7 +200,7 @@ Uma pasta ocupa o caminho do arquivo:	A directory occupies the file path:
 Corpo fora dos limites do PKG.	Package body is outside the PKG bounds.
 Este destino não permite verificar arquivos existentes.	This destination does not support verifying existing files.
 Destino local recebeu um temporário inválido.	Local destination received an invalid temporary file.
-• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• New look with the flugel.dev typeface, dedicated log and settings screens, a performance meter and 12 languages.
+• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas.	• New look, dedicated log and settings screens, a performance meter and 12 languages.
 Nenhum PKG pôde ser preparado.	No PKG could be prepared.
 O provedor alterou o nome da pasta '	The provider renamed the folder '
 Não foi possível remover a pasta temporária:	Could not remove the temporary folder:
