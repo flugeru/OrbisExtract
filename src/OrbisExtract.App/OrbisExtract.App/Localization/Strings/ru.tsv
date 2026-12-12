@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	Пакет не выбран
+Selecionar arquivos PKG	Выбрать файлы PKG
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	Выберите один или несколько PKG, включая базовую игру и её обновления.
+PKGs selecionados	Выбрано PKG
+Jogo base	Базовая игра
+Capa indisponível:	Обложка недоступна:
+Buscando arte online…	Поиск обложки в интернете…
+Sem arte online disponível.	Обложка в интернете не найдена.
+Origem da imagem	Источник изображения
+Licença da imagem	Лицензия изображения
+em execução	выполняется
+Grupos de extração	Группы извлечения
+operações simultâneas	одновременных задач
+RAM para o lote	ОЗУ для пакета
+estimativa por extração	оценка на одно извлечение
+Extraindo PKG	Извлечение PKG
+Aplicando update	Применение обновления
+Grupo concluído	Группа завершена
+Concluído com falhas	Завершено с ошибками
+Alguns PKGs não foram extraídos. Veja o log.	Некоторые PKG не были извлечены. Проверьте журнал.
+Preparando cópia temporária para leitura.	Подготовка временной копии для чтения.
+Selecione o PKG base deste update.	Выберите базовый PKG для этого обновления.
+Mais de um PKG base é compatível com este update.	Этому обновлению соответствует более одного базового PKG.
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	Бинарные дельта-обновления требуют восстановления и не могут применяться как файлы.
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	Для определения порядка обновления должны иметь разные корректные версии APP_VER.
+O lote inclui um update da mesma versão ou anterior ao PKG base.	Пакет содержит обновление той же версии, что и базовый PKG, или более старое.
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	Выберите поставщика хранилища, который позволяет переименовывать папки для пакетного извлечения.
+O destino já existe:	Папка назначения уже существует:
+Jogo	Игра
+Versão	Версия
+Selecionar arquivo PKG	Выбрать файл PKG
+Arquivo do pacote	Файл пакета
+Selecione o PKG para consultar os metadados antes de extrair.	Выберите PKG, чтобы просмотреть метаданные перед извлечением.
+Nenhuma pasta escolhida	Папка не выбрана
+Escolher pasta	Выбрать папку
+Extrair arquivos	Извлечь файлы
+Configuração	Настройка
+Defina onde salvar os arquivos extraídos.	Укажите, куда сохранять извлечённые файлы.
+Pasta de destino	Папка назначения
+Pronto para extrair	Готово к извлечению
+Aguardando seleção de arquivo e destino.	Ожидание выбора файла и папки назначения.
+Cancelar	Отмена
+Extrair PKG	Извлечь PKG
+Ferramenta de extração para pacotes PlayStation 4.	Инструмент извлечения пакетов PlayStation 4.
+Fechar	Закрыть
+Sobre o OrbisExtract	Об OrbisExtract
+Repositório	Репозиторий
+Site do autor	Сайт автора
+Changelog	Список изменений
+Licença GPL-3.0	Лицензия GPL-3.0
+Verificar atualizações	Проверить обновления
+Abrir atualização	Открыть обновление
+Agora não	Не сейчас
+Atualização do OrbisExtract	Обновление OrbisExtract
+Registro de extrações	Журнал извлечений
+Relatórios locais por pacote PKG	Локальные отчёты по каждому пакету PKG
+Voltar	Назад
+Limpar registro	Очистить журнал
+Confirmar limpeza	Подтвердить очистку
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	Здесь появляются завершённые, отменённые и неудачные извлечения.
+extrações	извлечений
+concluídas	завершено
+com falhas	с ошибками
+canceladas	отменено
+Ocultar relatório	Скрыть отчёт
+Idioma, tema e informações do OrbisExtract.	Язык, тема и информация об OrbisExtract.
+Sobre	О программе
+Atualizações	Обновления
+Autor	Автор
+Mostrar mais	Показать больше
+Desempenho	Производительность
+Mede só o uso do OrbisExtract durante a extração.	Измеряет использование ресурсов только OrbisExtract во время извлечения.
+Memória	Память
+Leitura de disco	Чтение с диска
+Gravação de disco	Запись на диск
+Aguardando a extração	Ожидание извлечения
+Medindo ao vivo	Измерение в реальном времени
+Última extração	Последнее извлечение
+Indisponível neste sistema	Недоступно в этой системе
+pico	пик
+média	среднее
+total	всего
+Configurações	Настройки
+Idioma	Язык
+Tema	Тема
+Escuro	Тёмная
+Noite	Ночная
+Automático (sistema)	Автоматически (система)
+Arquivo selecionado.	Файл выбран.
+Metadados serão validados durante a extração.	Метаданные будут проверены во время извлечения.
+Lendo metadados do PKG…	Чтение метаданных PKG…
+Metadados do PKG lidos.	Метаданные PKG прочитаны.
+Metadados indisponíveis; o pacote ainda pode ser tentado.	Метаданные недоступны; вы всё равно можете попробовать извлечь пакет.
+Selecionar pacote PlayStation PKG	Выберите пакет PlayStation PKG
+Pacotes PKG	Пакеты PKG
+Escolher pasta para os arquivos extraídos	Выберите папку для извлечённых файлов
+Preparando	Подготовка
+Preparando a extração…	Подготовка извлечения…
+Preparando pacote	Подготовка пакета
+Abrindo e validando a estrutura interna do PKG…	Открытие и проверка внутренней структуры PKG…
+Concluindo	Завершение
+Concluído	Завершено
+Cancelado	Отменено
+A extração foi interrompida.	Извлечение было прервано.
+Extração cancelada.	Извлечение отменено.
+Falha na extração	Сбой извлечения
+Veja o log detalhado para mais informações.	Подробности смотрите в детальном журнале.
+Você já está na versão mais recente.	У вас уже последняя версия.
+Novidades:	Что нового:
+OrbisExtract iniciado.	OrbisExtract запущен.
+Nova versão	Новая версия
+disponível.	доступна.
+Deseja abrir a página para baixar a atualização?	Открыть страницу загрузки обновления?
+Não foi possível verificar atualizações:	Не удалось проверить обновления:
+Não foi possível abrir o link:	Не удалось открыть ссылку:
+Navegador indisponível.	Браузер недоступен.
+de	из
+arquivos	файлов
+Extraindo	Извлечение
+Histórico	История
+Histórico de extrações	История извлечений
+Nenhuma extração registrada.	Извлечений не зарегистрировано.
+Ver relatório	Показать отчёт
+Pausar	Пауза
+Retomar	Продолжить
+Pausado	На паузе
+Extração concluída com sucesso em	Извлечение успешно завершено за
+Preparando extração	Подготовка извлечения
+Extraindo arquivos	Извлечение файлов
+Extração concluída	Извлечение завершено
+Destino:	Назначение:
+arquivos processados	файлов обработано
+OrbisExtract · Extração	OrbisExtract · Извлечение
+Progresso da extração de pacotes PKG em segundo plano	Ход фонового извлечения пакетов PKG
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	Библиотеке LibOrbisPkg нужен источник с произвольным доступом.
+Escolha uma pasta local ou de rede para extrair em lote.	Выберите локальную или сетевую папку для пакетного извлечения.
+Este PKG é criptografado ou exige passcode.	Этот PKG зашифрован или требует пароль (passcode).
+Imagem PFS ausente ou fora dos limites do PKG.	Образ PFS отсутствует или выходит за границы PKG.
+O PKG contém uma entrada sem nome.	В PKG есть запись без имени.
+O PKG não contém a imagem interna pfs_image.dat.	В PKG нет внутреннего образа pfs_image.dat.
+O provedor não criou uma pasta temporária para o grupo.	Поставщик не создал временную папку для группы.
+O provedor não publicou a pasta do grupo.	Поставщик не опубликовал папку группы.
+O provedor não retornou uma pasta temporária válida.	Поставщик не вернул корректную временную папку.
+Os metadados do PKG excedem o limite de leitura do provedor.	Метаданные PKG превышают лимит чтения поставщика.
+Passcode inválido para este PKG.	Неверный passcode для этого PKG.
+TITLE_ID e Content ID são incompatíveis no PKG.	TITLE_ID и Content ID в PKG не совпадают.
+O arquivo não é um PKG válido ou está corrompido.	Файл не является корректным PKG или повреждён.
+Caminho duplicado no PKG:	Повторяющийся путь в PKG:
+Conflito entre caminhos no PKG:	Конфликт путей в PKG:
+Entrada PKG fora dos limites:	Запись PKG выходит за границы:
+Arquivo truncado:	Усечённый файл:
+Caminho interno inseguro no PKG:	Небезопасный внутренний путь в PKG:
+Os metadados mudaram antes da extração:	Метаданные изменились перед извлечением:
+Título não informado	Название не указано
+Versão não informada	Версия не указана
+Espaço insuficiente para a cópia temporária. Necessário:	Недостаточно места для временной копии. Требуется:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	Чтобы продолжить с места остановки, отметьте «Продолжить и проверить существующие файлы» и извлеките снова.
+Minimizar	Свернуть
+Maximizar ou restaurar	Развернуть или восстановить
+Não foi possível abrir o seletor de arquivos:	Не удалось открыть окно выбора файлов:
+Não foi possível selecionar a pasta:	Не удалось выбрать папку:
+Falha na extração:	Сбой извлечения:
+Manifesto de atualização inválido.	Недопустимый манифест обновления.
+Link de atualização inválido ou indisponível para esta plataforma.	Ссылка на обновление недопустима или недоступна для этой платформы.
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract не смог запустить интерфейс
+OrbisExtract — erro de inicialização	OrbisExtract — ошибка запуска
+Pacote selecionado:	Выбран пакет:
+Destino selecionado:	Выбрана папка назначения:
+Aviso ao abrir o seletor de pacotes:	Предупреждение при открытии выбора пакетов:
+Aviso ao abrir o seletor de pastas:	Предупреждение при открытии выбора папок:
+Aviso ao ler metadados:	Предупреждение при чтении метаданных:
+Iniciando extração. Pacote:	Запуск извлечения. Пакет:
+Passcode: não utilizado nesta versão.	Passcode: не используется в этой версии.
+Lendo o PKG selecionado diretamente, sem copiá-lo.	Выбранный PKG читается напрямую, без копирования.
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	Поставщик не поддерживает произвольный доступ; готовится временная копия для чтения.
+Falha ao acessar destino:	Не удалось получить доступ к папке назначения:
+Extração concluída. Arquivos:	Извлечение завершено. Файлов:
+Processo de extração finalizado.	Процесс извлечения завершён.
+Pasta '	Папка '
+Criando diretório de saída:	Создание выходной папки:
+Criando arquivo temporário:	Создание временного файла:
+Caminho interno inseguro:	Небезопасный внутренний путь:
+O provedor de armazenamento não forneceu a pasta de destino.	Поставщик хранилища не предоставил папку назначения.
+Pasta pai inválida ao criar '	Недопустимая родительская папка при создании '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	Поставщик хранилища не смог открыть или создать каталог '
+Pasta de destino inválida para '	Недопустимая папка назначения для '
+O provedor de armazenamento não criou o arquivo de destino para '	Поставщик хранилища не создал файл назначения для '
+Não foi possível abrir o arquivo temporário para escrita: '	Не удалось открыть временный файл для записи: '
+Arquivo temporário de destino inválido.	Недопустимый временный файл назначения.
+O arquivo já existe:	Файл уже существует:
+Retomar e verificar arquivos existentes	Продолжить и проверить существующие файлы
+Extrair somente o update?	Извлечь только обновление?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	Будут извлечены только файлы обновления. Это не устанавливает обновление и не создаёт полную игру.
+Extrair só o update	Извлечь только обновление
+Extraindo somente os arquivos do update.	Извлекаются только файлы обновления.
+Verificando	Проверка
+Arquivo existente diferente do PKG:	Существующий файл отличается от PKG:
+Espaço insuficiente no destino.	Недостаточно места в папке назначения.
+Uma pasta ocupa o caminho do arquivo:	Путь к файлу занят папкой:
+Corpo fora dos limites do PKG.	Тело выходит за границы PKG.
+Este destino não permite verificar arquivos existentes.	Это назначение не позволяет проверять существующие файлы.
+Destino local recebeu um temporário inválido.	Локальное назначение получило недопустимый временный файл.
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• Новый дизайн со шрифтом flugel.dev, экраны журнала и настроек, измеритель производительности и 12 языков.
+Nenhum PKG pôde ser preparado.	Не удалось подготовить ни один PKG.
+O provedor alterou o nome da pasta '	Поставщик переименовал папку '
+Não foi possível remover a pasta temporária:	Не удалось удалить временную папку:
+O provedor alterou o nome de '	Поставщик переименовал '
+Um arquivo ocupa o caminho da pasta '	Файл занимает путь к папке '
+disponível:	доступно:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract распространяется по лицензии GNU General Public License, только версии 3.
+Registro	Журнал
+Update	Обновление

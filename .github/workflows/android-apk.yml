@@ -115,7 +115,7 @@ jobs:
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$HOME/.local/share/orbisextract-signing/development.jks"
           keytool -list -keystore "$HOME/.local/share/orbisextract-signing/development.jks" \
             -alias androiddebugkey -storepass android >/dev/null
-          echo "APK_VERSION_CODE=$((1060000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "APK_VERSION_CODE=$((1070000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
       - name: Publish signed development APK
         run: >-
@@ -229,20 +229,9 @@ jobs:
             if (-not (Test-Path "artifacts/windows/$notice" -PathType Leaf)) { throw "Missing published notice: $notice" }
           }
 
-      - name: Generate branded installer image
+      - name: Build installer
         shell: pwsh
-        run: |
-          & "packaging/windows/generate-wizard-image.ps1"
-
-      - name: Build installer (Inno Setup)
-        shell: pwsh
-        run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup -y --no-progress
-          }
-          & $iscc "packaging\windows\orbisextract.iss"
-          if ($LASTEXITCODE -ne 0) { throw "ISCC falhou com código $LASTEXITCODE" }
+        run: ./scripts/build-installer.ps1 -SkipPublish
 
       - name: Verify installer
         shell: pwsh

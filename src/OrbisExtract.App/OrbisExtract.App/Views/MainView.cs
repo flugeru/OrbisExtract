@@ -27,7 +27,7 @@ using ProgressBar = Avalonia.Controls.ProgressBar;
 
 namespace OrbisExtract.App.Views;
 
-public sealed class MainView : UserControl
+public sealed partial class MainView : UserControl
 {
     private const int MaxLogLines = 250;
     private const string RepositoryUrl = "https://github.com/flugeru/OrbisExtract";
@@ -57,6 +57,8 @@ public sealed class MainView : UserControl
     // Monitor
     private readonly TextBlock _stateTitle, _counter, _percent, _elapsed, _status;
     private readonly ProgressBar _progress;
+    private Control _performanceCard = null!;
+    private Control _pageHeader = null!;
     private readonly Button _cancel, _pause;
     private readonly StackPanel _logPanel;
     private readonly ScrollViewer _logScroll;
@@ -68,10 +70,6 @@ public sealed class MainView : UserControl
     private readonly Grid _contentGrid;
     private readonly Control _packageCard, _settingsCard, _monitorCard;
     private int _contentColumns;
-    private readonly Border _aboutOverlay;
-    private readonly Border _historyOverlay;
-    private readonly StackPanel _historyList = new() { Spacing = 10 };
-    private readonly Border _languageOverlay;
     private readonly Border _updateOverlay;
     private readonly Border _standaloneUpdateOverlay;
     private readonly ScrollViewer _mainPage;
@@ -102,7 +100,8 @@ public sealed class MainView : UserControl
     private readonly Dictionary<TextBlock, string> _localizedLabels = new();
     private readonly Dictionary<Button, string> _localizedButtons = new();
     private readonly Dictionary<Button, string> _tips = new();
-    private readonly Dictionary<Button, (string Mode, string Label, TextBlock Name, TextBlock Check)> _languageChoices = new();
+    private readonly Dictionary<Button, (string Mode, string Label, TextBlock Name, Control Check)> _languageChoices = new();
+    private readonly Dictionary<Button, (string Id, string Label, TextBlock Name, Control Check)> _themeChoices = new();
     private readonly Dictionary<TextBlock, Func<string>> _dynamicLabels = new();
 
     public MainView()
@@ -185,8 +184,8 @@ public sealed class MainView : UserControl
             _resumeExisting, _extract);
 
         // ---------- Monitor de extração ----------
-        _stateTitle = UiTheme.Text("Pronto para extrair", 18, UiTheme.TextPrimary, FontWeight.SemiBold);
-        _percent = UiTheme.Text("", 18, UiTheme.Progress, FontWeight.SemiBold);
+        _stateTitle = UiTheme.Text("Pronto para extrair", 16, UiTheme.TextPrimary, FontWeight.SemiBold);
+        _percent = UiTheme.Text("", 16, UiTheme.Progress, FontWeight.SemiBold);
         _counter = UiTheme.Text("Aguardando seleção de arquivo e destino.", 13, UiTheme.TextSecondary);
         _status = UiTheme.Text("", 13, UiTheme.TextSecondary);
         _status.IsVisible = false;
@@ -197,8 +196,8 @@ public sealed class MainView : UserControl
             IsVisible = false,
             Minimum = 0,
             Maximum = 100,
-            Height = 8,
-            CornerRadius = new CornerRadius(4),
+            Height = 6,
+            CornerRadius = new CornerRadius(3),
             Foreground = UiTheme.Brush(UiTheme.Progress),
             Background = UiTheme.Brush(UiTheme.Outline)
         };
@@ -231,12 +230,12 @@ public sealed class MainView : UserControl
         };
         var logBox = new Border
         {
-            Background = UiTheme.Brush(UiTheme.SurfaceElevated),
+            Background = UiTheme.Brush(UiTheme.Background),
             BorderBrush = UiTheme.Brush(UiTheme.Outline),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(UiTheme.ControlRadius),
-            Padding = new Thickness(12),
-            MinHeight = 112,
+            Padding = new Thickness(10, 8),
+            MinHeight = 168,
             Child = _logScroll
         };
         _bannerText = UiTheme.Text("", 13, UiTheme.TextPrimary);
@@ -278,11 +277,11 @@ public sealed class MainView : UserControl
         Grid.SetColumn(_cancel, 3);
         metaRow.Children.Add(_cancel);
 
-        var monitor = new Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 10 };
+        var monitor = new Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 8 };
         monitor.Children.Add(new StackPanel
         {
             Spacing = 10,
-            Children = { header, _progress, metaRow, _status, _banner }
+            Children = { header, _progress, metaRow, _status, _banner, UiTheme.Text("Registro", 12, UiTheme.TextSecondary, FontWeight.Medium) }
         });
         Grid.SetRow(logBox, 1);
         monitor.Children.Add(logBox);
@@ -295,8 +294,8 @@ public sealed class MainView : UserControl
         _contentGrid.Children.Add(_monitorCard);
 
         var mainGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*") };
-        _aboutOverlay = CreateAboutOverlay();
-        _historyOverlay = CreateHistoryOverlay();
+        _historyPage = CreateHistoryPage();
+        _settingsPage = CreateSettingsPage();
         _updateOverlay = CreateUpdateOverlay(out _updateMessage, out _updateOpen);
         var isAndroid = OperatingSystem.IsAndroid();
         var heading = new StackPanel
@@ -304,7 +303,7 @@ public sealed class MainView : UserControl
             Spacing = 6,
             Children =
             {
-                UiTheme.Text("Extrair PKG", isAndroid ? 28 : 32, UiTheme.TextPrimary, FontWeight.SemiBold),
+                UiTheme.Text("Extrair PKG", isAndroid ? 24 : 26, UiTheme.TextPrimary, FontWeight.SemiBold),
                 UiTheme.Text("Ferramenta de extração para pacotes PlayStation 4.", 14, UiTheme.TextSecondary)
             }
         };
@@ -312,14 +311,17 @@ public sealed class MainView : UserControl
         var pageHeader = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12 };
         pageHeader.Children.Add(heading);
         pageHeader.Children.Add(headerActions);
+        _pageHeader = pageHeader;
+        var performanceCard = _performanceCard = CreatePerformanceCard();
         var page = new StackPanel
         {
             Spacing = UiTheme.PageGap,
-            Margin = isAndroid ? new Thickness(16, 16, 16, 24) : new Thickness(32, 32, 32, 40),
+            Margin = isAndroid ? new Thickness(16, 16, 16, 24) : new Thickness(24, 22, 24, 28),
             Children =
             {
                 pageHeader,
                 _contentGrid,
+                performanceCard,
             }
         };
         var centered = new Border { MaxWidth = isAndroid ? 820 : 1240, HorizontalAlignment = HorizontalAlignment.Stretch, Child = page };
@@ -347,10 +349,8 @@ public sealed class MainView : UserControl
         var wrapper = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
         mainGrid.Children.Add(scroll);
         Grid.SetRow(scroll, 0);
-        mainGrid.Children.Add(_aboutOverlay); // Add last so the modal overlay is rendered above the page.
-        mainGrid.Children.Add(_historyOverlay);
-        _languageOverlay = CreateLanguageOverlay();
-        mainGrid.Children.Add(_languageOverlay);
+        mainGrid.Children.Add(_historyPage);
+        mainGrid.Children.Add(_settingsPage);
         mainGrid.Children.Add(_updateOverlay);
         _standaloneUpdateOverlay = CreateStandaloneUpdateOverlay(out _standaloneUpdateCancel);
         mainGrid.Children.Add(_standaloneUpdateOverlay);
@@ -379,6 +379,7 @@ public sealed class MainView : UserControl
                 OrbisExtract.App.Shared.AppNotificationHelper.ResumeRequested -= ResumeFromNotification;
             }
         };
+        if (OperatingSystem.IsAndroid()) AttachedToVisualTree += (_, _) => PlayIntro();
         AttachedToVisualTree += (_, _) =>
         {
             AppLanguage.Changed -= ApplyLanguage;
@@ -400,7 +401,7 @@ public sealed class MainView : UserControl
         SetLocalized(_destinationName, () => AppLanguage.Text("Nenhuma pasta escolhida"));
         SetLocalized(_stateTitle, () => AppLanguage.Text("Pronto para extrair"));
         SetLocalized(_counter, () => AppLanguage.Text("Aguardando seleção de arquivo e destino."));
-        SetLocalized(_aboutChangelog, () => AppLanguage.Text("• Configurações de idioma: automático, português ou inglês.\n• Idioma inicial de acordo com o sistema; escolha manual salva no aparelho."));
+        SetLocalized(_aboutChangelog, () => AppLanguage.Text("• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas."));
 
         ApplyContentLayout(isAndroid ? 400 : 900);
         SetProgressIdle();
@@ -415,187 +416,54 @@ public sealed class MainView : UserControl
 
     private StackPanel CreateHeaderActions()
     {
-        var settings = CreateRoundHeaderButton(true, "Configurações");
-        settings.Click += (_, _) => _languageOverlay.IsVisible = true;
-        var about = CreateRoundHeaderButton(false, "Sobre");
-        about.Click += (_, _) => _aboutOverlay.IsVisible = true;
-        var history = CreateRoundHeaderButton(false, "Histórico", true);
-        history.Click += (_, _) => { RefreshHistory(); _historyOverlay.IsVisible = true; };
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { history, settings, about } };
-        return actions;
+        var history = IconButton("list", "Registro de extrações");
+        history.Click += (_, _) => Navigate(Screen.History);
+        var settings = IconButton("settings", "Configurações");
+        settings.Click += (_, _) => Navigate(Screen.Settings);
+        return new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { history, settings } };
     }
 
-    private static Button CreateRoundHeaderButton(bool settings, string tip, bool history = false)
+    private static Button IconButton(string icon, string tip)
     {
-        var icon = UiTheme.Icon(history ? "history" : settings ? "tune" : "info", 24);
-        var button = UiTheme.OutlinedButton("");
-        button.Content = icon;
-        button.Width = 44;
-        button.Height = 44;
-        button.MinWidth = 44;
-        button.MinHeight = 44;
+        var button = new Button
+        {
+            Content = UiTheme.Icon(icon, 22, UiTheme.TextSecondary),
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Cursor = new Cursor(StandardCursorType.Hand)
+        };
+        button.Classes.Add("icon");
+        var size = OperatingSystem.IsAndroid() ? 44 : 40;
+        button.Width = button.Height = button.MinWidth = button.MinHeight = size;
         button.Padding = new Thickness(0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         button.HorizontalAlignment = HorizontalAlignment.Center;
         button.VerticalAlignment = VerticalAlignment.Center;
-        button.CornerRadius = new CornerRadius(22);
+        button.CornerRadius = new CornerRadius(size / 2.0);
         ToolTip.SetTip(button, tip);
+        AutomationProperties.SetName(button, tip);
         return button;
     }
 
-    private Border CreateHistoryOverlay()
+    private void RefreshThemeChoices()
     {
-        var close = UiTheme.ActionButton("Fechar");
-        var heading = new StackPanel
+        foreach (var (button, (id, label, name, check)) in _themeChoices)
         {
-            Spacing = 6,
-            Children =
-            {
-                UiTheme.Text("Histórico de extrações", 22, UiTheme.TextPrimary, FontWeight.SemiBold),
-                UiTheme.Text("Relatórios locais por pacote PKG", 13, UiTheme.TextSecondary)
-            }
-        };
-        var listContent = new StackPanel
-        {
-            Spacing = 16,
-            Children = { heading, _historyList }
-        };
-        // Match the About dialog: one padded card, a scrollable body and a
-        // separate fixed footer. Do not let the report cards touch the frame.
-        var scroll = new ScrollViewer
-        {
-            Content = listContent,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        };
-        var layout = new Grid { RowDefinitions = new RowDefinitions("*,Auto"), RowSpacing = 14 };
-        layout.Children.Add(scroll);
-        Grid.SetRow(close, 1);
-        layout.Children.Add(close);
-
-        var dialogCard = new Border
-        {
-            MaxWidth = 560,
-            MaxHeight = 600,
-            Margin = new Thickness(12),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            CornerRadius = new CornerRadius(UiTheme.CardRadius),
-            ClipToBounds = true,
-            Child = UiTheme.Card(layout)
-        };
-        var overlayGrid = new Grid
-        {
-            RowDefinitions = new RowDefinitions("*"),
-            ColumnDefinitions = new ColumnDefinitions("*")
-        };
-        overlayGrid.Children.Add(dialogCard);
-        overlayGrid.SizeChanged += (_, e) =>
-        {
-            dialogCard.MaxWidth = Math.Min(560, Math.Max(0, e.NewSize.Width - 24));
-            dialogCard.MaxHeight = Math.Min(600, Math.Max(0, e.NewSize.Height - 24));
-        };
-        var overlay = new Border
-        {
-            IsVisible = false,
-            Background = new SolidColorBrush(Color.Parse("#CC000000")),
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Stretch,
-            Child = overlayGrid
-        };
-        close.Click += (_, _) => overlay.IsVisible = false;
-        return overlay;
-    }
-
-    private void RefreshHistory()
-    {
-        _historyList.Children.Clear();
-        var entries = ExtractionHistory.Load();
-        if (entries.Count == 0)
-        {
-            _historyList.Children.Add(UiTheme.Text(AppLanguage.Text("Nenhuma extração registrada."), 14, UiTheme.TextSecondary));
-            return;
+            var selected = UiTheme.Current.Id == id;
+            name.Text = AppLanguage.Text(label);
+            name.Foreground = UiTheme.Brush(selected ? UiTheme.TextPrimary : UiTheme.TextSecondary);
+            check.IsVisible = selected;
+            button.Background = selected ? UiTheme.Brush(UiTheme.PrimaryContainer) : UiTheme.Brush(UiTheme.Surface);
+            button.BorderBrush = UiTheme.Brush(selected ? UiTheme.Primary : UiTheme.Outline);
         }
-        foreach (var entry in entries)
-        {
-            var title = UiTheme.Text(entry.PackageName, 15, UiTheme.TextPrimary, FontWeight.SemiBold);
-            title.TextWrapping = TextWrapping.Wrap;
-            var subtitle = UiTheme.Text(
-                $"{entry.StartedAt.ToLocalTime():dd/MM/yyyy HH:mm} · {AppLanguage.Text(entry.Result)} · {TimeSpan.FromSeconds(entry.ElapsedSeconds):hh\\:mm\\:ss}",
-                12, UiTheme.Primary);
-            subtitle.TextWrapping = TextWrapping.Wrap;
-            var details = UiTheme.Text(
-                $"{AppLanguage.Text("Destino:")} {entry.Destination}\n{entry.Files:N0} {AppLanguage.Text("arquivos")} · {entry.Bytes / 1024d / 1024d:N1} MiB",
-                12, UiTheme.TextSecondary);
-            details.TextWrapping = TextWrapping.Wrap;
-            var eventPanel = new StackPanel { Spacing = 4, IsVisible = false };
-            foreach (var item in entry.Events)
-            {
-                var line = UiTheme.Text(item, 11, UiTheme.TextSecondary);
-                line.TextWrapping = TextWrapping.Wrap;
-                eventPanel.Children.Add(line);
-            }
-            var toggle = UiTheme.OutlinedButton(AppLanguage.Text("Ver relatório"));
-            toggle.HorizontalAlignment = HorizontalAlignment.Stretch;
-            toggle.Click += (_, _) => eventPanel.IsVisible = !eventPanel.IsVisible;
-            _historyList.Children.Add(UiTheme.Card(new StackPanel
-            {
-                Spacing = 8,
-                Children = { title, subtitle, details, toggle, eventPanel }
-            }));
-        }
-    }
-
-    private Border CreateLanguageOverlay()
-    {
-        var options = new StackPanel { Spacing = 8 };
-        foreach (var (mode, label) in new[] { ("system", "Automático (sistema)"), ("pt", "Português"), ("en", "Inglês") })
-        {
-            var name = UiTheme.Text(label, 15);
-            var check = UiTheme.Text("✓", 17, UiTheme.Primary, FontWeight.SemiBold);
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-            row.Children.Add(name);
-            Grid.SetColumn(check, 1);
-            row.Children.Add(check);
-            var choice = UiTheme.OutlinedButton("");
-            choice.Content = row;
-            choice.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            choice.Padding = new Thickness(16, 12);
-            _languageChoices[choice] = (mode, label, name, check);
-            choice.Click += (_, _) =>
-            {
-                try { AppLanguage.SetMode(mode); _languageOverlay.IsVisible = false; }
-                catch (Exception ex) { ShowBanner(ex.Message, UiTheme.Warning); }
-            };
-            options.Children.Add(choice);
-        }
-        var close = UiTheme.ActionButton("Fechar");
-        close.Click += (_, _) => _languageOverlay.IsVisible = false;
-        var card = UiTheme.Card(new ScrollViewer
-        {
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Content = new StackPanel
-            {
-                Spacing = 16,
-                Children = { UiTheme.Text("Configurações", 22, UiTheme.TextPrimary, FontWeight.SemiBold), UiTheme.Text("Idioma", 15, UiTheme.TextSecondary), options, close }
-            }
-        });
-        card.Width = 440;
-        card.HorizontalAlignment = HorizontalAlignment.Center;
-        card.VerticalAlignment = VerticalAlignment.Center;
-        var overlay = new Border { IsVisible = false, Background = new SolidColorBrush(Color.Parse("#CC000000")), Child = card };
-        overlay.SizeChanged += (_, e) =>
-        {
-            card.Width = Math.Min(440, Math.Max(0, e.NewSize.Width - 32));
-            card.MaxHeight = Math.Max(0, e.NewSize.Height - 32);
-        };
-        return overlay;
     }
 
     private void ApplyLanguage()
     {
+        Motion.Settle(this);
+        RefreshThemeChoices();
+        if (_historyPage is { IsVisible: true }) RefreshHistory();
         foreach (var (label, original) in _localizedLabels) label.Text = AppLanguage.Message(original);
         foreach (var (button, original) in _localizedButtons) button.Content = AppLanguage.Text(original);
         _resumeExisting.Content = AppLanguage.Text("Retomar e verificar arquivos existentes");
@@ -610,7 +478,7 @@ public sealed class MainView : UserControl
             button.BorderBrush = UiTheme.Brush(selected ? UiTheme.Primary : UiTheme.Outline);
         }
         foreach (var (label, value) in _dynamicLabels) label.Text = value();
-        foreach (var (box, original) in _logEntries) box.Text = LocalizeLog(original);
+        foreach (var (box, original) in _logEntries) box.Text = StripLogPrefix(LocalizeLog(original));
         foreach (var (button, tip) in _tips)
         {
             var text = AppLanguage.Text(tip);
@@ -629,150 +497,6 @@ public sealed class MainView : UserControl
     {
         _dynamicLabels.Remove(label);
         label.Text = value;
-    }
-
-    private Border CreateAboutOverlay()
-    {
-        var licenseText = UiTheme.Text(AppLicense.Current, 12, UiTheme.TextSecondary);
-        licenseText.TextWrapping = TextWrapping.Wrap;
-        _dynamicLabels[licenseText] = () => AppLicense.Current;
-        var close = UiTheme.ActionButton("Fechar");
-        var licenseBox = new Border
-        {
-            Background = UiTheme.Brush(UiTheme.SurfaceElevated),
-            BorderBrush = UiTheme.Brush(UiTheme.Outline),
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(UiTheme.CardRadius),
-            Padding = new Thickness(14),
-            Child = licenseText
-        };
-        _aboutChangelog = UiTheme.Text("• Configurações de idioma: automático, português ou inglês.\n• Idioma inicial de acordo com o sistema; escolha manual salva no aparelho.", 13, UiTheme.TextSecondary);
-        _aboutChangelog.TextWrapping = TextWrapping.Wrap;
-        var repository = new Button
-        {
-            Content = UiTheme.Text(RepositoryUrl, 13, UiTheme.Primary),
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
-            Padding = new Thickness(0),
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Left,
-            Cursor = new Cursor(StandardCursorType.Hand)
-        };
-        _repositoryError = UiTheme.Text("", 13, UiTheme.Error);
-        _repositoryError.IsVisible = false;
-        var site = new Button
-        {
-            Content = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 8,
-                Children = { UiTheme.Text("flugel.dev", 14, UiTheme.Primary, FontWeight.Medium), UiTheme.Icon("open_in_new", 16) }
-            },
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
-            Padding = new Thickness(0),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Cursor = new Cursor(StandardCursorType.Hand)
-        };
-        site.Click += (_, _) => OpenLink(SiteUrl);
-        var showLicense = UiTheme.OutlinedButton("Mostrar mais");
-        repository.Click += (_, _) => OpenLink(RepositoryUrl);
-        showLicense.Click += (_, _) => OpenLink($"{RepositoryUrl}/blob/main/LICENSE");
-
-        void OpenLink(string url)
-        {
-            try
-            {
-                if (OperatingSystem.IsAndroid())
-                    (UpdateChecker.OpenAndroidUrl ?? throw new InvalidOperationException(AppLanguage.Text("Navegador indisponível.")))(url);
-                else
-                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                _repositoryError.IsVisible = false;
-            }
-            catch (Exception ex)
-            {
-                SetLocalized(_repositoryError, () => $"{AppLanguage.Text("Não foi possível abrir o link:")} {ex.Message}");
-                _repositoryError.IsVisible = true;
-            }
-        }
-
-        var content = new StackPanel
-        {
-            Spacing = 16,
-            Children =
-            {
-                new StackPanel
-                {
-                    Spacing = 4,
-                    Children =
-                    {
-                        UiTheme.Text("Sobre o OrbisExtract", 22, UiTheme.TextPrimary, FontWeight.SemiBold),
-                        UiTheme.Text($"Versão {UpdateChecker.CurrentVersion}", 14, UiTheme.TextSecondary)
-                    }
-                },
-                AboutSection("Repositório", repository),
-                AboutSection("Site do autor", site),
-                AboutSection("Changelog", _aboutChangelog, CreateUpdateButton()),
-                AboutSection("Licença GPL-3.0", licenseBox, showLicense),
-                _repositoryError
-            }
-        };
-        close.Click += (_, _) => _aboutOverlay.IsVisible = false;
-        close.Margin = new Thickness(0, 12, 0, 0);
-        var body = new ScrollViewer
-        {
-            Content = content,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        };
-        var dialogContent = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
-        dialogContent.Children.Add(body);
-        Grid.SetRow(close, 1);
-        dialogContent.Children.Add(close);
-        var dialogCard = new Border
-        {
-            MaxWidth = 520,
-            MaxHeight = 680,
-            Margin = new Thickness(12),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            CornerRadius = new CornerRadius(UiTheme.CardRadius),
-            ClipToBounds = true,
-            Child = UiTheme.Card(dialogContent)
-        };
-        // A single flexible cell constrains the dialog to the actual viewport,
-        // including narrow Android screens, instead of letting an Auto column overflow.
-        var overlayGrid = new Grid
-        {
-            RowDefinitions = new RowDefinitions("*"),
-            ColumnDefinitions = new ColumnDefinitions("*")
-        };
-        overlayGrid.Children.Add(dialogCard);
-        overlayGrid.SizeChanged += (_, e) =>
-        {
-            dialogCard.MaxWidth = Math.Min(520, Math.Max(0, e.NewSize.Width - 24));
-            dialogCard.MaxHeight = Math.Min(680, Math.Max(0, e.NewSize.Height - 24));
-        };
-        return new Border
-        {
-            IsVisible = false,
-            Background = new SolidColorBrush(Color.Parse("#CC000000")),
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Stretch,
-            Child = overlayGrid
-        };
-    }
-
-    private static Border AboutSection(string title, params Control[] children)
-    {
-        var stack = new StackPanel { Spacing = 6 };
-        stack.Children.Add(UiTheme.Text(title, 15, UiTheme.TextPrimary, FontWeight.SemiBold));
-        foreach (var child in children) stack.Children.Add(child);
-        return new Border
-        {
-            Padding = new Thickness(0, 4),
-            Child = stack
-        };
     }
 
     private Button CreateUpdateButton()
@@ -812,7 +536,7 @@ public sealed class MainView : UserControl
             Content = new StackPanel
             {
                 Spacing = 14,
-                Children = { UiTheme.Text("Atualização do OrbisExtract", 20, UiTheme.TextPrimary, FontWeight.SemiBold), message, open, later }
+                Children = { UiTheme.Text("Atualização do OrbisExtract", 18, UiTheme.TextPrimary, FontWeight.SemiBold), message, open, later }
             }
         });
         card.Width = 440;
@@ -834,7 +558,7 @@ public sealed class MainView : UserControl
 
     private Border CreateStandaloneUpdateOverlay(out Button cancel)
     {
-        var title = UiTheme.Text("Extrair somente o update?", 20, UiTheme.TextPrimary, FontWeight.SemiBold);
+        var title = UiTheme.Text("Extrair somente o update?", 18, UiTheme.TextPrimary, FontWeight.SemiBold);
         title.TextWrapping = TextWrapping.Wrap;
         var message = UiTheme.Text("Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.", 14, UiTheme.TextSecondary);
         message.TextWrapping = TextWrapping.Wrap;
@@ -871,6 +595,7 @@ public sealed class MainView : UserControl
         _standaloneUpdateDecision = decision;
         _mainPage.IsEnabled = false;
         _standaloneUpdateOverlay.IsVisible = true;
+        Motion.Fade(_standaloneUpdateOverlay, 0, 160);
         _standaloneUpdateCancel.Focus();
         try { return await decision.Task; }
         finally
@@ -911,8 +636,8 @@ public sealed class MainView : UserControl
         _updateOpen.IsVisible = url is not null;
         _localizedButtons[_updateDismiss] = url is null ? "Fechar" : "Agora não";
         _updateDismiss.Content = AppLanguage.Text(_localizedButtons[_updateDismiss]);
-        _aboutOverlay.IsVisible = false;
         _updateOverlay.IsVisible = true;
+        Motion.Fade(_updateOverlay, 0, 160);
     }
 
     // ===================== Layout =====================
@@ -925,7 +650,7 @@ public sealed class MainView : UserControl
         if (_contentColumns == columns) return;
         _contentColumns = columns;
 
-        _contentGrid.ColumnDefinitions = new ColumnDefinitions(columns == 3 ? "*,*,*" : columns == 2 ? "*,*" : "*");
+        _contentGrid.ColumnDefinitions = new ColumnDefinitions(columns == 3 ? "*,*,1.5*" : columns == 2 ? "*,*" : "*");
         _contentGrid.RowDefinitions = new RowDefinitions(columns == 1 ? "Auto,Auto,Auto" : columns == 2 ? "Auto,Auto" : "Auto");
 
         // Android/narrow desktop: stacked. Medium desktop: two columns.
@@ -937,6 +662,13 @@ public sealed class MainView : UserControl
         _packageCard.IsVisible = true;
         _settingsCard.IsVisible = true;
         _monitorCard.IsVisible = true;
+    }
+
+    /// <summary>Entrada da tela inicial: cabeçalho e cartões sobem em sequência curta.</summary>
+    public void PlayIntro()
+    {
+        Control[] order = [_pageHeader, _packageCard, _settingsCard, _monitorCard, _performanceCard];
+        for (var i = 0; i < order.Length; i++) Motion.Enter(order[i], i * 45, 10, 280);
     }
 
     private static void Place(Control c, int row, int col, int colSpan)
@@ -952,7 +684,7 @@ public sealed class MainView : UserControl
     private static Border Section(string title, string description, params Control[] controls)
     {
         var panel = new StackPanel { Spacing = UiTheme.SectionGap };
-        panel.Children.Add(UiTheme.Text(title, 20, UiTheme.TextPrimary, FontWeight.SemiBold));
+        panel.Children.Add(UiTheme.Text(title, 16, UiTheme.TextPrimary, FontWeight.SemiBold));
         panel.Children.Add(UiTheme.Text(description, 13, UiTheme.TextSecondary));
         foreach (var c in controls) panel.Children.Add(c);
         return UiTheme.Card(panel);
@@ -973,10 +705,12 @@ public sealed class MainView : UserControl
 
     private void SetBanner(Func<string> message, string color)
     {
+        var appearing = !_banner.IsVisible;
         _banner.IsVisible = true;
+        if (appearing) Motion.Enter(_banner, 0, -6, 200);
         SetLocalized(_bannerText, message);
         _banner.BorderBrush = UiTheme.Brush(color);
-        _banner.Background = new SolidColorBrush(Color.Parse(color), 0.12);
+        _banner.Background = UiTheme.Tint(color, 0.12);
     }
 
     // The page scrolls vertically, so the card may be measured with unbounded height.
@@ -1016,6 +750,7 @@ public sealed class MainView : UserControl
         if (_extractionPaused) return;
         _extractionPaused = true;
         _pauseGate.Pause();
+        _performance.Paused = true;
         _clock.Stop();
         _pause.Content = AppLanguage.Text("Retomar");
         OrbisExtract.App.Shared.AppNotificationHelper.SetPaused(true);
@@ -1029,6 +764,7 @@ public sealed class MainView : UserControl
         if (_run is null || _run.IsCancellationRequested || _pauseGate is null || !_extractionPaused) return;
         _extractionPaused = false;
         _pauseGate.Resume();
+        _performance.Paused = false;
         _clock.Start();
         _pause.Content = AppLanguage.Text("Pausar");
         OrbisExtract.App.Shared.AppNotificationHelper.SetPaused(false);
@@ -1066,48 +802,7 @@ public sealed class MainView : UserControl
             while (_logMessages.Count > MaxLogLines)
                 _logMessages.RemoveAt(0);
 
-            var isError = message.Contains("Falha", StringComparison.OrdinalIgnoreCase) || message.Contains("[ERRO", StringComparison.OrdinalIgnoreCase);
-            var accent = isError ? UiTheme.Error : UiTheme.Primary;
-            var marker = new Border
-            {
-                Width = 7,
-                Height = 7,
-                CornerRadius = new CornerRadius(4),
-                Background = UiTheme.Brush(accent),
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 10, 0)
-            };
-            var logText = new TextBox
-            {
-                Text = LocalizeLog(message),
-                FontSize = 12,
-                Foreground = UiTheme.Brush(isError ? UiTheme.Error : UiTheme.Primary),
-                Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(0),
-                IsReadOnly = true,
-                AcceptsReturn = true,
-                TextWrapping = TextWrapping.Wrap,
-                MinHeight = 22,
-                HorizontalAlignment = HorizontalAlignment.Stretch
-            };
-            var details = new StackPanel
-            {
-                Spacing = 2,
-                VerticalAlignment = VerticalAlignment.Center,
-                Children =
-                {
-                    UiTheme.Text(time, 10, UiTheme.TextSecondary),
-                    logText
-                }
-            };
-            var line = new Border
-            {
-                Padding = new Thickness(4, 8),
-                BorderBrush = UiTheme.Brush(UiTheme.Outline),
-                BorderThickness = new Thickness(0, 0, 0, 1),
-                Child = CreateLogRow(marker, details)
-            };
+            var line = BuildLogRow(time, message, out var logText);
             _logPanel.Children.Add(line);
             _logEntries.Add((logText, message));
             _logLines.Enqueue(line);
@@ -1120,14 +815,54 @@ public sealed class MainView : UserControl
         });
     }
 
-    private static Grid CreateLogRow(Control marker, Control details)
+    /// <summary>Uma linha do registro: hora, nível colorido e mensagem selecionável.</summary>
+    private static Border BuildLogRow(string time, string message, out TextBox logText)
     {
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), VerticalAlignment = VerticalAlignment.Center };
-        row.Children.Add(marker);
-        row.Children.Add(details);
-        Grid.SetColumn(details, 1);
-        return row;
+        var (level, _) = SplitLog(message);
+        var isError = level is "ERRO" or "ERROR" || message.Contains("Falha", StringComparison.OrdinalIgnoreCase);
+        var isWarn = !isError && level == "AVISO";
+        var tone = isError ? UiTheme.Error : isWarn ? UiTheme.Warning : UiTheme.TextDisabled;
+        var tag = isError ? "ERRO" : isWarn ? "AVISO" : level.Length > 0 ? level : "INFO";
+        logText = new TextBox
+        {
+            Text = StripLogPrefix(LocalizeLog(message)),
+            FontFamily = UiTheme.Mono,
+            FontSize = 12,
+            Foreground = UiTheme.Brush(isError || isWarn ? tone : UiTheme.TextPrimary),
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(0),
+            MinHeight = 0,
+            IsReadOnly = true,
+            AcceptsReturn = true,
+            TextWrapping = TextWrapping.Wrap,
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+        var timeText = UiTheme.Text(time, 11, UiTheme.TextDisabled);
+        timeText.FontFamily = UiTheme.Mono;
+        var tagText = UiTheme.Text(tag, 11, tone, FontWeight.SemiBold);
+        tagText.FontFamily = UiTheme.Mono;
+        tagText.Width = 40;
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*"), ColumnSpacing = 10 };
+        row.Children.Add(timeText);
+        Grid.SetColumn(tagText, 1);
+        row.Children.Add(tagText);
+        Grid.SetColumn(logText, 2);
+        row.Children.Add(logText);
+        timeText.VerticalAlignment = tagText.VerticalAlignment = VerticalAlignment.Top;
+        timeText.Margin = tagText.Margin = new Thickness(0, 1, 0, 0);
+        return new Border { Padding = new Thickness(2, 2), Child = row };
     }
+
+    private static (string Level, string Body) SplitLog(string message)
+    {
+        var end = message.IndexOf("]  ", StringComparison.Ordinal);
+        if (message.StartsWith("[", StringComparison.Ordinal) && end > 0)
+            return (message[1..end].ToUpperInvariant(), message[(end + 3)..]);
+        return ("", message);
+    }
+
+    private static string StripLogPrefix(string message) => SplitLog(message).Body;
 
     private static string FormatSize(ulong bytes)
     {
@@ -1229,10 +964,12 @@ public sealed class MainView : UserControl
             if (info.Kind == PackageKind.BaseGame) _chips.Children.Add(UiTheme.Chip(AppLanguage.Text("Jogo base")));
             if (info.Kind is PackageKind.Update or PackageKind.DeltaUpdate) _chips.Children.Add(UiTheme.Chip("Update"));
             _chips.IsVisible = true;
+            Motion.Fade(_chips);
             SetLocalized(_gameTitle, () => AppLanguage.Text(info.Title));
             SetLocalized(_version, () => AppLanguage.Text(info.Version));
             SetLiteral(_contentId, info.ContentId);
             _infoRows.IsVisible = true;
+            Motion.Enter(_infoRows, 40, 6, 200);
             if (preview.Artwork is { } png && await ShowArtworkAsync(png, preview.ArtworkWidth, token))
                 return;
 
@@ -1282,6 +1019,7 @@ public sealed class MainView : UserControl
             }
             _artwork.Source = bitmap;
             _artworkFrame.IsVisible = true;
+            Motion.Enter(_artworkFrame, 0, 6, 260);
             return true;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -1374,9 +1112,11 @@ public sealed class MainView : UserControl
         SetLocalized(_counter, () => AppLanguage.Text("Preparando a extração…"));
         _progress.IsIndeterminate = true;
         _progress.IsVisible = true;
+        Motion.Fade(_progress, 0, 200);
         _percent.Text = "";
         _elapsed.Text = "00:00";
         _clock.Restart();
+        StartPerformance();
 
         var progressSlots = Enumerable.Range(0, packages.Count).Select(_ => new PackageProgress()).ToArray();
         int progressTotal = 0;
@@ -1561,8 +1301,10 @@ public sealed class MainView : UserControl
             _run.Dispose();
             _run = null;
             _elapsed.IsVisible = !declinedStandaloneUpdate;
+            var performance = StopPerformance();
             if (!declinedStandaloneUpdate)
             {
+                if (performance.Samples > 0) Log(PerformanceLogLine(performance));
                 Log("Processo de extração finalizado.");
                 ExtractionHistory.Add(new ExtractionHistoryEntry(
                     historyStartedAt, batchName, selectedFolder.Name, historyResult,
@@ -1635,7 +1377,7 @@ public sealed class MainView : UserControl
                 var free = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(tempPath))!).AvailableFreeSpace;
                 if (stagedLength > free)
                     throw new PkgExtractionException(
-                        $"Espaço insuficiente para a cópia temporária. Necessário: {stagedLength:N0} bytes; disponível: {free:N0} bytes.");
+                        $"Espaço insuficiente para a cópia temporária. Necessário: {stagedLength:N0} bytes; {AppLanguage.Text("disponível:")} {free:N0} bytes.");
             }
             catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException or NotSupportedException) { }
         }

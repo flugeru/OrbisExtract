@@ -61,5 +61,5 @@ public static class UpdateChecker
 
 public sealed record UpdateResult(string Version, string Url, IReadOnlyList<string> ReleaseNotes, IReadOnlyList<string>? ReleaseNotesEn)
 {
-    public IReadOnlyList<string> NotesForCurrentLanguage => AppLanguage.IsEnglish && ReleaseNotesEn is { Count: > 0 } ? ReleaseNotesEn : ReleaseNotes;
+    public IReadOnlyList<string> NotesForCurrentLanguage => !AppLanguage.IsPortuguese && ReleaseNotesEn is { Count: > 0 } ? ReleaseNotesEn : ReleaseNotes;
 }

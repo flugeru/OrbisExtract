@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	Ningún paquete seleccionado
+Selecionar arquivos PKG	Seleccionar archivos PKG
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	Selecciona uno o más PKG, incluido el juego base y sus actualizaciones.
+PKGs selecionados	PKG seleccionados
+Jogo base	Juego base
+Capa indisponível:	Carátula no disponible:
+Buscando arte online…	Buscando la carátula en línea…
+Sem arte online disponível.	No hay carátula en línea disponible.
+Origem da imagem	Origen de la imagen
+Licença da imagem	Licencia de la imagen
+em execução	en ejecución
+Grupos de extração	Grupos de extracción
+operações simultâneas	trabajos simultáneos
+RAM para o lote	RAM para el lote
+estimativa por extração	estimación por extracción
+Extraindo PKG	Extrayendo PKG
+Aplicando update	Aplicando actualización
+Grupo concluído	Grupo completado
+Concluído com falhas	Completado con errores
+Alguns PKGs não foram extraídos. Veja o log.	Algunos PKG no se extrajeron. Revisa el registro.
+Preparando cópia temporária para leitura.	Preparando una copia temporal para la lectura.
+Selecione o PKG base deste update.	Selecciona el PKG base de esta actualización.
+Mais de um PKG base é compatível com este update.	Más de un PKG base es compatible con esta actualización.
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	Las actualizaciones delta binarias requieren reconstrucción y no pueden aplicarse como archivos.
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	Las actualizaciones necesitan versiones APP_VER distintas y válidas para establecer el orden.
+O lote inclui um update da mesma versão ou anterior ao PKG base.	El lote incluye una actualización de la misma versión o anterior al PKG base.
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	Elige un proveedor de almacenamiento que permita renombrar carpetas para extraer por lotes.
+O destino já existe:	El destino ya existe:
+Jogo	Juego
+Versão	Versión
+Selecionar arquivo PKG	Seleccionar archivo PKG
+Arquivo do pacote	Archivo del paquete
+Selecione o PKG para consultar os metadados antes de extrair.	Selecciona el PKG para consultar los metadatos antes de extraer.
+Nenhuma pasta escolhida	Ninguna carpeta elegida
+Escolher pasta	Elegir carpeta
+Extrair arquivos	Extraer archivos
+Configuração	Configuración
+Defina onde salvar os arquivos extraídos.	Define dónde guardar los archivos extraídos.
+Pasta de destino	Carpeta de destino
+Pronto para extrair	Listo para extraer
+Aguardando seleção de arquivo e destino.	Esperando la selección de archivo y destino.
+Cancelar	Cancelar
+Extrair PKG	Extraer PKG
+Ferramenta de extração para pacotes PlayStation 4.	Herramienta de extracción para paquetes de PlayStation 4.
+Fechar	Cerrar
+Sobre o OrbisExtract	Acerca de OrbisExtract
+Repositório	Repositorio
+Site do autor	Sitio web del autor
+Changelog	Registro de cambios
+Licença GPL-3.0	Licencia GPL-3.0
+Verificar atualizações	Buscar actualizaciones
+Abrir atualização	Abrir actualización
+Agora não	Ahora no
+Atualização do OrbisExtract	Actualización de OrbisExtract
+Registro de extrações	Registro de extracciones
+Relatórios locais por pacote PKG	Informes locales por paquete PKG
+Voltar	Volver
+Limpar registro	Borrar registro
+Confirmar limpeza	Confirmar borrado
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	Las extracciones completadas, canceladas o con errores aparecen aquí.
+extrações	extracciones
+concluídas	completadas
+com falhas	con errores
+canceladas	canceladas
+Ocultar relatório	Ocultar informe
+Idioma, tema e informações do OrbisExtract.	Idioma, tema e información de OrbisExtract.
+Sobre	Acerca de
+Atualizações	Actualizaciones
+Autor	Autor
+Mostrar mais	Mostrar más
+Desempenho	Rendimiento
+Mede só o uso do OrbisExtract durante a extração.	Mide solo el uso de OrbisExtract durante la extracción.
+Memória	Memoria
+Leitura de disco	Lectura de disco
+Gravação de disco	Escritura de disco
+Aguardando a extração	Esperando la extracción
+Medindo ao vivo	Midiendo en vivo
+Última extração	Última extracción
+Indisponível neste sistema	No disponible en este sistema
+pico	pico
+média	media
+total	total
+Configurações	Configuración
+Idioma	Idioma
+Tema	Tema
+Escuro	Oscuro
+Noite	Noche
+Automático (sistema)	Automático (sistema)
+Arquivo selecionado.	Archivo seleccionado.
+Metadados serão validados durante a extração.	Los metadatos se validarán durante la extracción.
+Lendo metadados do PKG…	Leyendo los metadatos del PKG…
+Metadados do PKG lidos.	Metadatos del PKG leídos.
+Metadados indisponíveis; o pacote ainda pode ser tentado.	Metadatos no disponibles; aún puedes intentar extraer el paquete.
+Selecionar pacote PlayStation PKG	Seleccionar paquete PKG de PlayStation
+Pacotes PKG	Paquetes PKG
+Escolher pasta para os arquivos extraídos	Elegir carpeta para los archivos extraídos
+Preparando	Preparando
+Preparando a extração…	Preparando la extracción…
+Preparando pacote	Preparando el paquete
+Abrindo e validando a estrutura interna do PKG…	Abriendo y validando la estructura interna del PKG…
+Concluindo	Finalizando
+Concluído	Completado
+Cancelado	Cancelado
+A extração foi interrompida.	La extracción se interrumpió.
+Extração cancelada.	Extracción cancelada.
+Falha na extração	Error en la extracción
+Veja o log detalhado para mais informações.	Consulta el registro detallado para más información.
+Você já está na versão mais recente.	Ya tienes la versión más reciente.
+Novidades:	Novedades:
+OrbisExtract iniciado.	OrbisExtract iniciado.
+Nova versão	Nueva versión
+disponível.	disponible.
+Deseja abrir a página para baixar a atualização?	¿Quieres abrir la página de descarga de la actualización?
+Não foi possível verificar atualizações:	No se pudo buscar actualizaciones:
+Não foi possível abrir o link:	No se pudo abrir el enlace:
+Navegador indisponível.	Navegador no disponible.
+de	de
+arquivos	archivos
+Extraindo	Extrayendo
+Histórico	Historial
+Histórico de extrações	Historial de extracciones
+Nenhuma extração registrada.	No hay extracciones registradas.
+Ver relatório	Ver informe
+Pausar	Pausar
+Retomar	Reanudar
+Pausado	En pausa
+Extração concluída com sucesso em	Extracción completada correctamente en
+Preparando extração	Preparando la extracción
+Extraindo arquivos	Extrayendo archivos
+Extração concluída	Extracción completada
+Destino:	Destino:
+arquivos processados	archivos procesados
+OrbisExtract · Extração	OrbisExtract · Extracción
+Progresso da extração de pacotes PKG em segundo plano	Progreso de la extracción de paquetes PKG en segundo plano
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	La biblioteca LibOrbisPkg requiere un origen con acceso aleatorio.
+Escolha uma pasta local ou de rede para extrair em lote.	Elige una carpeta local o de red para extraer por lotes.
+Este PKG é criptografado ou exige passcode.	Este PKG está cifrado o requiere un código de acceso.
+Imagem PFS ausente ou fora dos limites do PKG.	La imagen PFS falta o está fuera de los límites del PKG.
+O PKG contém uma entrada sem nome.	El PKG contiene una entrada sin nombre.
+O PKG não contém a imagem interna pfs_image.dat.	El PKG no contiene la imagen interna pfs_image.dat.
+O provedor não criou uma pasta temporária para o grupo.	El proveedor no creó una carpeta temporal para el grupo.
+O provedor não publicou a pasta do grupo.	El proveedor no publicó la carpeta del grupo.
+O provedor não retornou uma pasta temporária válida.	El proveedor no devolvió una carpeta temporal válida.
+Os metadados do PKG excedem o limite de leitura do provedor.	Los metadatos del PKG superan el límite de lectura del proveedor.
+Passcode inválido para este PKG.	Código de acceso no válido para este PKG.
+TITLE_ID e Content ID são incompatíveis no PKG.	TITLE_ID y Content ID no coinciden en el PKG.
+O arquivo não é um PKG válido ou está corrompido.	El archivo no es un PKG válido o está dañado.
+Caminho duplicado no PKG:	Ruta duplicada en el PKG:
+Conflito entre caminhos no PKG:	Conflicto entre rutas en el PKG:
+Entrada PKG fora dos limites:	Entrada del PKG fuera de los límites:
+Arquivo truncado:	Archivo truncado:
+Caminho interno inseguro no PKG:	Ruta interna insegura en el PKG:
+Os metadados mudaram antes da extração:	Los metadatos cambiaron antes de la extracción:
+Título não informado	Título no indicado
+Versão não informada	Versión no indicada
+Espaço insuficiente para a cópia temporária. Necessário:	Espacio insuficiente para la copia temporal. Necesario:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	Para continuar donde se detuvo, marca "Reanudar y verificar archivos existentes" y vuelve a extraer.
+Minimizar	Minimizar
+Maximizar ou restaurar	Maximizar o restaurar
+Não foi possível abrir o seletor de arquivos:	No se pudo abrir el selector de archivos:
+Não foi possível selecionar a pasta:	No se pudo seleccionar la carpeta:
+Falha na extração:	Error en la extracción:
+Manifesto de atualização inválido.	Manifiesto de actualización no válido.
+Link de atualização inválido ou indisponível para esta plataforma.	Enlace de actualización no válido o no disponible para esta plataforma.
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract no pudo iniciar la interfaz
+OrbisExtract — erro de inicialização	OrbisExtract — error de inicio
+Pacote selecionado:	Paquete seleccionado:
+Destino selecionado:	Destino seleccionado:
+Aviso ao abrir o seletor de pacotes:	Aviso al abrir el selector de paquetes:
+Aviso ao abrir o seletor de pastas:	Aviso al abrir el selector de carpetas:
+Aviso ao ler metadados:	Aviso al leer los metadatos:
+Iniciando extração. Pacote:	Iniciando la extracción. Paquete:
+Passcode: não utilizado nesta versão.	Código de acceso: no se usa en esta versión.
+Lendo o PKG selecionado diretamente, sem copiá-lo.	Leyendo directamente el PKG seleccionado, sin copiarlo.
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	El proveedor no permite acceso aleatorio; preparando la copia temporal necesaria para la lectura.
+Falha ao acessar destino:	No se pudo acceder al destino:
+Extração concluída. Arquivos:	Extracción completada. Archivos:
+Processo de extração finalizado.	Proceso de extracción finalizado.
+Pasta '	Carpeta '
+Criando diretório de saída:	Creando el directorio de salida:
+Criando arquivo temporário:	Creando archivo temporal:
+Caminho interno inseguro:	Ruta interna insegura:
+O provedor de armazenamento não forneceu a pasta de destino.	El proveedor de almacenamiento no proporcionó la carpeta de destino.
+Pasta pai inválida ao criar '	Carpeta superior no válida al crear '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	El proveedor de almacenamiento no pudo abrir ni crear el directorio '
+Pasta de destino inválida para '	Carpeta de destino no válida para '
+O provedor de armazenamento não criou o arquivo de destino para '	El proveedor de almacenamiento no creó el archivo de destino para '
+Não foi possível abrir o arquivo temporário para escrita: '	No se pudo abrir el archivo temporal para escritura: '
+Arquivo temporário de destino inválido.	Archivo temporal de destino no válido.
+O arquivo já existe:	El archivo ya existe:
+Retomar e verificar arquivos existentes	Reanudar y verificar archivos existentes
+Extrair somente o update?	¿Extraer solo la actualización?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	Solo se extraerán los archivos de la actualización. Esto no instala la actualización ni genera el juego completo.
+Extrair só o update	Extraer solo la actualización
+Extraindo somente os arquivos do update.	Extrayendo solo los archivos de la actualización.
+Verificando	Verificando
+Arquivo existente diferente do PKG:	El archivo existente es distinto del PKG:
+Espaço insuficiente no destino.	Espacio insuficiente en el destino.
+Uma pasta ocupa o caminho do arquivo:	Una carpeta ocupa la ruta del archivo:
+Corpo fora dos limites do PKG.	El cuerpo está fuera de los límites del PKG.
+Este destino não permite verificar arquivos existentes.	Este destino no permite verificar los archivos existentes.
+Destino local recebeu um temporário inválido.	El destino local recibió un archivo temporal no válido.
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• Nuevo diseño con la tipografía de flugel.dev, pantallas de registro y configuración, medidor de rendimiento y 12 idiomas.
+Nenhum PKG pôde ser preparado.	No se pudo preparar ningún PKG.
+O provedor alterou o nome da pasta '	El proveedor cambió el nombre de la carpeta '
+Não foi possível remover a pasta temporária:	No se pudo eliminar la carpeta temporal:
+O provedor alterou o nome de '	El proveedor cambió el nombre de '
+Um arquivo ocupa o caminho da pasta '	Un archivo ocupa la ruta de la carpeta '
+disponível:	disponible:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract se distribuye bajo la Licencia Pública General de GNU, solo versión 3.
+Registro	Registro
+Update	Actualización

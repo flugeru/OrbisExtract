@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	Belum ada paket yang dipilih
+Selecionar arquivos PKG	Pilih file PKG
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	Pilih satu atau beberapa PKG, termasuk game dasar dan pembaruannya.
+PKGs selecionados	PKG terpilih
+Jogo base	Game dasar
+Capa indisponível:	Sampul tidak tersedia:
+Buscando arte online…	Mencari sampul secara daring…
+Sem arte online disponível.	Tidak ada sampul daring yang tersedia.
+Origem da imagem	Sumber gambar
+Licença da imagem	Lisensi gambar
+em execução	berjalan
+Grupos de extração	Grup ekstraksi
+operações simultâneas	tugas bersamaan
+RAM para o lote	RAM untuk batch
+estimativa por extração	perkiraan per ekstraksi
+Extraindo PKG	Mengekstrak PKG
+Aplicando update	Menerapkan pembaruan
+Grupo concluído	Grup selesai
+Concluído com falhas	Selesai dengan kegagalan
+Alguns PKGs não foram extraídos. Veja o log.	Beberapa PKG tidak diekstrak. Periksa log.
+Preparando cópia temporária para leitura.	Menyiapkan salinan sementara untuk dibaca.
+Selecione o PKG base deste update.	Pilih PKG dasar untuk pembaruan ini.
+Mais de um PKG base é compatível com este update.	Lebih dari satu PKG dasar cocok dengan pembaruan ini.
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	Pembaruan delta biner memerlukan rekonstruksi dan tidak dapat diterapkan sebagai file.
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	Pembaruan harus memiliki versi APP_VER yang berbeda dan valid untuk menentukan urutan.
+O lote inclui um update da mesma versão ou anterior ao PKG base.	Batch berisi pembaruan dengan versi yang sama dengan PKG dasar atau lebih lama.
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	Pilih penyedia penyimpanan yang mengizinkan penggantian nama folder untuk ekstraksi batch.
+O destino já existe:	Tujuan sudah ada:
+Jogo	Game
+Versão	Versi
+Selecionar arquivo PKG	Pilih file PKG
+Arquivo do pacote	File paket
+Selecione o PKG para consultar os metadados antes de extrair.	Pilih PKG untuk melihat metadata sebelum mengekstrak.
+Nenhuma pasta escolhida	Belum ada folder yang dipilih
+Escolher pasta	Pilih folder
+Extrair arquivos	Ekstrak file
+Configuração	Pengaturan
+Defina onde salvar os arquivos extraídos.	Tentukan tempat menyimpan file hasil ekstraksi.
+Pasta de destino	Folder tujuan
+Pronto para extrair	Siap mengekstrak
+Aguardando seleção de arquivo e destino.	Menunggu pilihan file dan tujuan.
+Cancelar	Batal
+Extrair PKG	Ekstrak PKG
+Ferramenta de extração para pacotes PlayStation 4.	Alat ekstraksi untuk paket PlayStation 4.
+Fechar	Tutup
+Sobre o OrbisExtract	Tentang OrbisExtract
+Repositório	Repositori
+Site do autor	Situs web penulis
+Changelog	Catatan perubahan
+Licença GPL-3.0	Lisensi GPL-3.0
+Verificar atualizações	Periksa pembaruan
+Abrir atualização	Buka pembaruan
+Agora não	Nanti saja
+Atualização do OrbisExtract	Pembaruan OrbisExtract
+Registro de extrações	Log ekstraksi
+Relatórios locais por pacote PKG	Laporan lokal per paket PKG
+Voltar	Kembali
+Limpar registro	Hapus log
+Confirmar limpeza	Konfirmasi penghapusan
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	Ekstraksi yang selesai, dibatalkan, atau gagal muncul di sini.
+extrações	ekstraksi
+concluídas	selesai
+com falhas	dengan kegagalan
+canceladas	dibatalkan
+Ocultar relatório	Sembunyikan laporan
+Idioma, tema e informações do OrbisExtract.	Bahasa, tema, dan informasi tentang OrbisExtract.
+Sobre	Tentang
+Atualizações	Pembaruan
+Autor	Penulis
+Mostrar mais	Tampilkan lebih banyak
+Desempenho	Performa
+Mede só o uso do OrbisExtract durante a extração.	Hanya mengukur penggunaan OrbisExtract selama ekstraksi.
+Memória	Memori
+Leitura de disco	Baca disk
+Gravação de disco	Tulis disk
+Aguardando a extração	Menunggu ekstraksi
+Medindo ao vivo	Mengukur langsung
+Última extração	Ekstraksi terakhir
+Indisponível neste sistema	Tidak tersedia di sistem ini
+pico	puncak
+média	rata-rata
+total	total
+Configurações	Pengaturan
+Idioma	Bahasa
+Tema	Tema
+Escuro	Gelap
+Noite	Malam
+Automático (sistema)	Otomatis (sistem)
+Arquivo selecionado.	File dipilih.
+Metadados serão validados durante a extração.	Metadata akan divalidasi selama ekstraksi.
+Lendo metadados do PKG…	Membaca metadata PKG…
+Metadados do PKG lidos.	Metadata PKG selesai dibaca.
+Metadados indisponíveis; o pacote ainda pode ser tentado.	Metadata tidak tersedia; Anda tetap bisa mencoba mengekstrak paketnya.
+Selecionar pacote PlayStation PKG	Pilih paket PKG PlayStation
+Pacotes PKG	Paket PKG
+Escolher pasta para os arquivos extraídos	Pilih folder untuk file hasil ekstraksi
+Preparando	Menyiapkan
+Preparando a extração…	Menyiapkan ekstraksi…
+Preparando pacote	Menyiapkan paket
+Abrindo e validando a estrutura interna do PKG…	Membuka dan memvalidasi struktur internal PKG…
+Concluindo	Menyelesaikan
+Concluído	Selesai
+Cancelado	Dibatalkan
+A extração foi interrompida.	Ekstraksi terhenti.
+Extração cancelada.	Ekstraksi dibatalkan.
+Falha na extração	Ekstraksi gagal
+Veja o log detalhado para mais informações.	Lihat log terperinci untuk informasi lebih lanjut.
+Você já está na versão mais recente.	Anda sudah memakai versi terbaru.
+Novidades:	Yang baru:
+OrbisExtract iniciado.	OrbisExtract dimulai.
+Nova versão	Versi baru
+disponível.	tersedia.
+Deseja abrir a página para baixar a atualização?	Ingin membuka halaman untuk mengunduh pembaruan?
+Não foi possível verificar atualizações:	Tidak dapat memeriksa pembaruan:
+Não foi possível abrir o link:	Tidak dapat membuka tautan:
+Navegador indisponível.	Browser tidak tersedia.
+de	dari
+arquivos	file
+Extraindo	Mengekstrak
+Histórico	Riwayat
+Histórico de extrações	Riwayat ekstraksi
+Nenhuma extração registrada.	Belum ada ekstraksi yang tercatat.
+Ver relatório	Lihat laporan
+Pausar	Jeda
+Retomar	Lanjutkan
+Pausado	Dijeda
+Extração concluída com sucesso em	Ekstraksi berhasil diselesaikan dalam
+Preparando extração	Menyiapkan ekstraksi
+Extraindo arquivos	Mengekstrak file
+Extração concluída	Ekstraksi selesai
+Destino:	Tujuan:
+arquivos processados	file diproses
+OrbisExtract · Extração	OrbisExtract · Ekstraksi
+Progresso da extração de pacotes PKG em segundo plano	Progres ekstraksi paket PKG di latar belakang
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	Pustaka LibOrbisPkg memerlukan sumber yang dapat diakses secara acak.
+Escolha uma pasta local ou de rede para extrair em lote.	Pilih folder lokal atau jaringan untuk ekstraksi batch.
+Este PKG é criptografado ou exige passcode.	PKG ini terenkripsi atau memerlukan passcode.
+Imagem PFS ausente ou fora dos limites do PKG.	Citra PFS tidak ada atau di luar batas PKG.
+O PKG contém uma entrada sem nome.	PKG berisi entri tanpa nama.
+O PKG não contém a imagem interna pfs_image.dat.	PKG tidak berisi citra internal pfs_image.dat.
+O provedor não criou uma pasta temporária para o grupo.	Penyedia tidak membuat folder sementara untuk grup.
+O provedor não publicou a pasta do grupo.	Penyedia tidak memublikasikan folder grup.
+O provedor não retornou uma pasta temporária válida.	Penyedia tidak mengembalikan folder sementara yang valid.
+Os metadados do PKG excedem o limite de leitura do provedor.	Metadata PKG melebihi batas baca penyedia.
+Passcode inválido para este PKG.	Passcode tidak valid untuk PKG ini.
+TITLE_ID e Content ID são incompatíveis no PKG.	TITLE_ID dan Content ID tidak cocok di PKG.
+O arquivo não é um PKG válido ou está corrompido.	File ini bukan PKG yang valid atau rusak.
+Caminho duplicado no PKG:	Jalur ganda di PKG:
+Conflito entre caminhos no PKG:	Konflik jalur di PKG:
+Entrada PKG fora dos limites:	Entri PKG di luar batas:
+Arquivo truncado:	File terpotong:
+Caminho interno inseguro no PKG:	Jalur internal tidak aman di PKG:
+Os metadados mudaram antes da extração:	Metadata berubah sebelum ekstraksi:
+Título não informado	Judul tidak diberikan
+Versão não informada	Versi tidak diberikan
+Espaço insuficiente para a cópia temporária. Necessário:	Ruang tidak cukup untuk salinan sementara. Dibutuhkan:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	Untuk melanjutkan dari titik berhenti, centang "Lanjutkan dan verifikasi file yang ada" lalu ekstrak lagi.
+Minimizar	Minimalkan
+Maximizar ou restaurar	Maksimalkan atau pulihkan
+Não foi possível abrir o seletor de arquivos:	Tidak dapat membuka pemilih file:
+Não foi possível selecionar a pasta:	Tidak dapat memilih folder:
+Falha na extração:	Ekstraksi gagal:
+Manifesto de atualização inválido.	Manifes pembaruan tidak valid.
+Link de atualização inválido ou indisponível para esta plataforma.	Tautan pembaruan tidak valid atau tidak tersedia untuk platform ini.
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract tidak dapat memulai antarmuka
+OrbisExtract — erro de inicialização	OrbisExtract — kesalahan saat memulai
+Pacote selecionado:	Paket terpilih:
+Destino selecionado:	Tujuan terpilih:
+Aviso ao abrir o seletor de pacotes:	Peringatan saat membuka pemilih paket:
+Aviso ao abrir o seletor de pastas:	Peringatan saat membuka pemilih folder:
+Aviso ao ler metadados:	Peringatan saat membaca metadata:
+Iniciando extração. Pacote:	Memulai ekstraksi. Paket:
+Passcode: não utilizado nesta versão.	Passcode: tidak digunakan di versi ini.
+Lendo o PKG selecionado diretamente, sem copiá-lo.	Membaca PKG terpilih secara langsung, tanpa menyalinnya.
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	Penyedia tidak mendukung akses acak; menyiapkan salinan sementara yang diperlukan untuk membaca.
+Falha ao acessar destino:	Tidak dapat mengakses tujuan:
+Extração concluída. Arquivos:	Ekstraksi selesai. File:
+Processo de extração finalizado.	Proses ekstraksi selesai.
+Pasta '	Folder '
+Criando diretório de saída:	Membuat direktori keluaran:
+Criando arquivo temporário:	Membuat file sementara:
+Caminho interno inseguro:	Jalur internal tidak aman:
+O provedor de armazenamento não forneceu a pasta de destino.	Penyedia penyimpanan tidak menyediakan folder tujuan.
+Pasta pai inválida ao criar '	Folder induk tidak valid saat membuat '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	Penyedia penyimpanan tidak dapat membuka atau membuat direktori '
+Pasta de destino inválida para '	Folder tujuan tidak valid untuk '
+O provedor de armazenamento não criou o arquivo de destino para '	Penyedia penyimpanan tidak membuat file tujuan untuk '
+Não foi possível abrir o arquivo temporário para escrita: '	Tidak dapat membuka file sementara untuk ditulis: '
+Arquivo temporário de destino inválido.	File sementara tujuan tidak valid.
+O arquivo já existe:	File sudah ada:
+Retomar e verificar arquivos existentes	Lanjutkan dan verifikasi file yang ada
+Extrair somente o update?	Ekstrak pembaruan saja?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	Hanya file pembaruan yang akan diekstrak. Ini tidak memasang pembaruan dan tidak menghasilkan game lengkap.
+Extrair só o update	Ekstrak pembaruan saja
+Extraindo somente os arquivos do update.	Mengekstrak hanya file pembaruan.
+Verificando	Memverifikasi
+Arquivo existente diferente do PKG:	File yang ada berbeda dari PKG:
+Espaço insuficiente no destino.	Ruang di tujuan tidak cukup.
+Uma pasta ocupa o caminho do arquivo:	Sebuah folder menempati jalur file:
+Corpo fora dos limites do PKG.	Isi berada di luar batas PKG.
+Este destino não permite verificar arquivos existentes.	Tujuan ini tidak mengizinkan verifikasi file yang ada.
+Destino local recebeu um temporário inválido.	Tujuan lokal menerima file sementara yang tidak valid.
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• Desain baru dengan font flugel.dev, layar khusus log dan pengaturan, pengukur performa, dan 12 bahasa.
+Nenhum PKG pôde ser preparado.	Tidak ada PKG yang dapat disiapkan.
+O provedor alterou o nome da pasta '	Penyedia mengganti nama folder '
+Não foi possível remover a pasta temporária:	Tidak dapat menghapus folder sementara:
+O provedor alterou o nome de '	Penyedia mengganti nama '
+Um arquivo ocupa o caminho da pasta '	Sebuah file menempati jalur folder '
+disponível:	tersedia:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract didistribusikan di bawah GNU General Public License, hanya versi 3.
+Registro	Log
+Update	Pembaruan

@@ -6,10 +6,10 @@
   </PropertyGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" Exclude="Assets\**\*.txt" />
+    <EmbeddedResource Include="Localization\Strings\*.tsv" LogicalName="OrbisExtract.Strings.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../../LICENSE" LogicalName="OrbisExtract.LICENSE" />
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
-    <PackageReference Include="Avalonia.Fonts.Inter" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
   <ItemGroup>

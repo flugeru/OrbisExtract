@@ -2,7 +2,6 @@
 [Bb]in/
 [Oo]bj/
 artifacts/
-/packaging/windows/wizard-brand.png
 TestResults/
 *.trx
 
@@ -38,3 +37,6 @@ project.lock.json
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Instalador (Rust)
+/installer/target/
