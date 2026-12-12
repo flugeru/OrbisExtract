@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" alt="Logo do OrbisExtract" width="112" />
+<img src="assets/icon.png" alt="Logo do OrbisExtract" width="112" />
 
 # OrbisExtract
 
@@ -14,7 +14,7 @@ Selecione o jogo e os updates juntos e receba o jogo atualizado em uma pasta só
 
 <br>
 
-<img src="docs/assets/screenshots/pt-BR/god-of-war-3-04-completed.png" alt="OrbisExtract depois de extrair God of War III Remastered com o patch v1.02" width="860" />
+<img src="assets/screenshots/pt-BR/god-of-war-3-04-completed.png" alt="OrbisExtract depois de extrair God of War III Remastered com o patch v1.02" width="860" />
 
 </div>
 
@@ -44,24 +44,23 @@ Fora isso:
 
 O instalador do Windows atualiza uma instalação existente no lugar e leva tudo o que o app precisa, então não há .NET separado para instalar. Ele pede direitos de administrador, como toda instalação em Arquivos de Programas.
 
-[Site](https://flugeru.github.io/OrbisExtract/) · [Suporte](https://flugeru.github.io/OrbisExtract/support.html) · [Privacidade](https://flugeru.github.io/OrbisExtract/privacy-policy.html) · [Termos](https://flugeru.github.io/OrbisExtract/terms.html)
 
 ## Como usar
 
 Abra o app, escolha os arquivos `.pkg`, escolha a pasta de destino e aperte Extrair. Para um jogo com updates, selecione o jogo base e todos os updates na mesma seleção. A lista suspensa abaixo alterna a prévia entre os pacotes escolhidos.
 
-<p align="center"><img src="docs/assets/screenshots/pt-BR/god-of-war-3-02-packages.png" alt="Jogo base e patch selecionados, com a capa e os metadados do jogo base" width="760" /></p>
+<p align="center"><img src="assets/screenshots/pt-BR/god-of-war-3-02-packages.png" alt="Jogo base e patch selecionados, com a capa e os metadados do jogo base" width="760" /></p>
 
 Durante a extração você acompanha o progresso, um registro passo a passo e o medidor de desempenho. O jogo base sai primeiro e o update é aplicado depois, no mesmo destino.
 
-<p align="center"><img src="docs/assets/screenshots/pt-BR/god-of-war-3-03-extracting.png" alt="Extração em andamento, em 17 por cento" width="760" /></p>
+<p align="center"><img src="assets/screenshots/pt-BR/god-of-war-3-03-extracting.png" alt="Extração em andamento, em 17 por cento" width="760" /></p>
 
 Ao terminar, a pasta tem o jogo já com o update aplicado. O ícone de lista no canto superior direito abre o registro de extrações.
 
 <details>
 <summary>Registro de extrações</summary>
 
-<p align="center"><img src="docs/assets/screenshots/pt-BR/god-of-war-3-05-history.png" alt="Registro de extrações com duas execuções concluídas" width="760" /></p>
+<p align="center"><img src="assets/screenshots/pt-BR/god-of-war-3-05-history.png" alt="Registro de extrações com duas execuções concluídas" width="760" /></p>
 
 </details>
 

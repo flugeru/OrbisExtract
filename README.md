@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" alt="OrbisExtract logo" width="112" />
+<img src="assets/icon.png" alt="OrbisExtract logo" width="112" />
 
 # OrbisExtract
 
@@ -14,7 +14,7 @@ English · [Português (Brasil)](README.pt-BR.md)
 
 <br>
 
-<img src="docs/assets/screenshots/en/god-of-war-3-04-completed.png" alt="OrbisExtract after extracting God of War III Remastered with its v1.02 patch" width="860" />
+<img src="assets/screenshots/en/god-of-war-3-04-completed.png" alt="OrbisExtract after extracting God of War III Remastered with its v1.02 patch" width="860" />
 
 </div>
 
@@ -44,24 +44,23 @@ Besides that:
 
 The Windows installer updates an existing installation in place and carries everything the app needs, so there is no separate .NET to install. It asks for administrator rights, as installing under Program Files requires.
 
-[Website](https://flugeru.github.io/OrbisExtract/en.html) · [Support](https://flugeru.github.io/OrbisExtract/support-en.html) · [Privacy](https://flugeru.github.io/OrbisExtract/privacy-policy-en.html) · [Terms](https://flugeru.github.io/OrbisExtract/terms-en.html)
 
 ## Using it
 
 Open the app, choose your `.pkg` files, choose an output folder and press Extract. For a game with updates, pick the base game and every update in the same selection. The drop-down under the list switches the preview between the packages you picked.
 
-<p align="center"><img src="docs/assets/screenshots/en/god-of-war-3-02-packages.png" alt="Base game and patch selected, with the base game's cover and metadata" width="760" /></p>
+<p align="center"><img src="assets/screenshots/en/god-of-war-3-02-packages.png" alt="Base game and patch selected, with the base game's cover and metadata" width="760" /></p>
 
 While it runs you get progress, a step-by-step log and the performance meter. The base game is extracted first and the update is applied afterwards, in the same destination.
 
-<p align="center"><img src="docs/assets/screenshots/en/god-of-war-3-03-extracting.png" alt="Extraction in progress at 17 percent" width="760" /></p>
+<p align="center"><img src="assets/screenshots/en/god-of-war-3-03-extracting.png" alt="Extraction in progress at 17 percent" width="760" /></p>
 
 When it finishes, the folder holds the game with the update already applied. The list icon at the top right opens the extraction log.
 
 <details>
 <summary>Extraction log</summary>
 
-<p align="center"><img src="docs/assets/screenshots/en/god-of-war-3-05-history.png" alt="Extraction log with two completed runs" width="760" /></p>
+<p align="center"><img src="assets/screenshots/en/god-of-war-3-05-history.png" alt="Extraction log with two completed runs" width="760" /></p>
 
 </details>
 
