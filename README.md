@@ -95,14 +95,14 @@ python tests/check_android_updates.py
 
 ## Scans, credits and license
 
-VirusTotal reports for the [1.0.7 release](https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7) files:
+VirusTotal reports for the [1.0.8 release](https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8) files:
 
 | File | Report |
 |---|---|
-| Windows x64 installer (`.exe`) | [View report](https://www.virustotal.com/gui/file/d5d7bf929991049530d33cf7e686d8cca6685df29e5e6f9c0cfb69fe138638a1) |
-| Windows x64 portable (`.zip`) | [View report](https://www.virustotal.com/gui/file/a0b676e64b9b03064d734be0b2bc426fff03f48f4f598580e3588da1ef38fb79) |
-| Linux x64 (`.AppImage`) | [View report](https://www.virustotal.com/gui/file/d7c2ca16bddf81ad991c85a7e72af16e413c4fddb73c1346e30bba7facb7fd74) |
-| Android (`.apk`) | [View report](https://www.virustotal.com/gui/file/9f923796c20c17b0877e76f0362118a3f0e45f7dfd31bd57839410d1c22426ca) |
+| Windows x64 installer (`.exe`) | [View report](https://www.virustotal.com/gui/file/d1a646e355ec9cf23d03a36ca1ed4d84ba68d95d5342eca31c6796254d766382) |
+| Windows x64 portable (`.zip`) | [View report](https://www.virustotal.com/gui/file/0f51c1a464dd0391acb36ebc1f3c3f91807d57efd6a2ca994f2bbff69adb8054) |
+| Linux x64 (`.AppImage`) | [View report](https://www.virustotal.com/gui/file/d03d1e72882ab6ceb558936ea60728f09275d0cf8da5424fd801cdc13219a405) |
+| Android (`.apk`) | [View report](https://www.virustotal.com/gui/file/3a708506fd60d563bb0778fa348e1b791a73a066ca6b1bf6af09c3661db5466b) |
 
 - [OpenOrbis/LibOrbisPkg](https://github.com/OpenOrbis/LibOrbisPkg) reads the packages. It is included with local changes in `vendor/LibOrbisPkg/` under LGPL-3.0.
 - [Avalonia UI](https://avaloniaui.net) draws the interface (MIT).

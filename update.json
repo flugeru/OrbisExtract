@@ -1,36 +1,20 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "releaseNotes": [
-    "Medidor de desempenho na tela inicial: CPU, memória e disco usados pelo OrbisExtract durante a extração.",
-    "Interface em 12 idiomas: inglês, português, espanhol, francês, alemão, italiano, russo, japonês, chinês, coreano, turco e indonésio.",
-    "Telas próprias para o registro de extrações e para configurações e Sobre, no lugar das janelas suspensas.",
-    "Tema Noite, mais escuro, com troca na hora.",
-    "Novo visual: fonte Familjen Grotesk, ícones de traço fino, espaçamento mais enxuto, log redesenhado e animações curtas.",
-    "A janela abre ajustada à tela na primeira vez.",
-    "Novo visual no instalador do Windows, com a marca do OrbisExtract e os 12 idiomas.",
-    "Android: extração muito mais rápida em pastas escolhidas pelo seletor do sistema.",
-    "Corrigido: botões de minimizar, maximizar e fechar não respondiam no topo."
+    "Android: a extração ficou muito mais rápida em pastas escolhidas pelo seletor do sistema, inclusive com um único PKG, e a CPU fica acordada durante a extração."
   ],
   "releaseNotesEn": [
-    "Performance meter on the main screen: CPU, memory and disk used by OrbisExtract during extraction.",
-    "Interface in 12 languages: English, Portuguese, Spanish, French, German, Italian, Russian, Japanese, Chinese, Korean, Turkish and Indonesian.",
-    "Dedicated screens for the extraction log and for settings and About, replacing the pop-ups.",
-    "Night theme, darker, switched instantly.",
-    "New look: Familjen Grotesk typeface, thin line icons, tighter spacing, a redesigned log and short animations.",
-    "The window opens sized to fit your screen on first launch.",
-    "New look for the Windows installer, with the OrbisExtract mark and the same 12 languages.",
-    "Android: extraction into folders chosen with the system picker is much faster.",
-    "Fixed: the minimize, maximize and close buttons did not respond when clicked at the top edge."
+    "Android: extraction is much faster into folders chosen with the system picker, including a single PKG, and the CPU stays awake during extraction."
   ],
   "androidPlayUrl": "https://play.google.com/store/apps/details?id=com.flugel.orbisextract",
-  "androidGithubUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7",
-  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7",
-  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7",
+  "androidGithubUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
+  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
+  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
   "androidGithub": {
     "published": true,
-    "version": "1.0.7",
-    "versionCode": 1070395,
-    "url": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.7"
+    "version": "1.0.8",
+    "versionCode": 1080396,
+    "url": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8"
   },
   "androidPlay": {
     "published": false,
