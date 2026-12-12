@@ -9,10 +9,9 @@ Selecione o jogo e os updates juntos e receba o jogo atualizado em uma pasta só
 
 [![Versão](https://img.shields.io/github/v/release/flugeru/OrbisExtract)](https://github.com/flugeru/OrbisExtract/releases/latest)
 [![Licença](https://img.shields.io/github/license/flugeru/OrbisExtract)](LICENSE)
+[![Página do projeto](https://img.shields.io/badge/site-flugel.dev-b9a8f5)](https://flugel.dev/OrbisExtract/?lang=pt)
 
 [English](README.md) · Português (Brasil)
-
-<a href="https://flugel.dev/OrbisExtract/?lang=pt"><img src="assets/project-page.pt-BR.svg" alt="Página do projeto" height="54" /></a>
 
 <br>
 
