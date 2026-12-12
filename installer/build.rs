@@ -7,9 +7,17 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=app.manifest");
     println!("cargo:rerun-if-changed=assets/orbisextract.ico");
-    // The release script appends the application to the finished executable; this only marks the
-    // setup build so its version resource says "installer" instead of "uninstaller".
-    println!("cargo:rerun-if-env-changed=ORBIS_SETUP");
+    // The release script packages the application by building a second time with these set.
+    println!("cargo::rustc-check-cfg=cfg(packaged)");
+    println!("cargo:rerun-if-env-changed=ORBIS_PAYLOAD");
+    println!("cargo:rerun-if-env-changed=ORBIS_PAYLOAD_SIZE");
+    if let Some(payload) = env::var_os("ORBIS_PAYLOAD") {
+        println!(
+            "cargo:rerun-if-changed={}",
+            PathBuf::from(payload).display()
+        );
+        println!("cargo:rustc-cfg=packaged");
+    }
     if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
@@ -18,7 +26,7 @@ fn main() {
     let slashes = |path: PathBuf| path.display().to_string().replace('\\', "/");
     let version = env::var("CARGO_PKG_VERSION").unwrap();
     let numbers = format!("{},0", version.replace('.', ","));
-    let (original, description) = if env::var_os("ORBIS_SETUP").is_some() {
+    let (original, description) = if env::var_os("ORBIS_PAYLOAD").is_some() {
         (
             format!("OrbisExtract-Setup-{version}-x64.exe"),
             "Instalador do OrbisExtract",
