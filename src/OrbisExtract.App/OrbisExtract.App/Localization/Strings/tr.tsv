@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	Hiçbir paket seçilmedi
+Selecionar arquivos PKG	PKG dosyalarını seç
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	Temel oyun ve güncellemeleri dahil bir veya daha fazla PKG seç.
+PKGs selecionados	Seçilen PKG'ler
+Jogo base	Temel oyun
+Capa indisponível:	Kapak kullanılamıyor:
+Buscando arte online…	Kapak çevrimiçi aranıyor…
+Sem arte online disponível.	Kullanılabilir çevrimiçi kapak yok.
+Origem da imagem	Görsel kaynağı
+Licença da imagem	Görsel lisansı
+em execução	çalışıyor
+Grupos de extração	Çıkarma grupları
+operações simultâneas	eşzamanlı iş
+RAM para o lote	Toplu işlem için RAM
+estimativa por extração	çıkarma başına tahmin
+Extraindo PKG	PKG çıkarılıyor
+Aplicando update	Güncelleme uygulanıyor
+Grupo concluído	Grup tamamlandı
+Concluído com falhas	Hatalarla tamamlandı
+Alguns PKGs não foram extraídos. Veja o log.	Bazı PKG'ler çıkarılamadı. Günlüğe bak.
+Preparando cópia temporária para leitura.	Okuma için geçici kopya hazırlanıyor.
+Selecione o PKG base deste update.	Bu güncelleme için temel PKG'yi seç.
+Mais de um PKG base é compatível com este update.	Bu güncellemeyle uyumlu birden fazla temel PKG var.
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	İkili delta güncellemeleri yeniden oluşturma gerektirir ve dosya olarak uygulanamaz.
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	Sırayı belirlemek için güncellemelerin birbirinden farklı ve geçerli APP_VER sürümleri olmalı.
+O lote inclui um update da mesma versão ou anterior ao PKG base.	Toplu işlem, temel PKG ile aynı veya daha eski sürümde bir güncelleme içeriyor.
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	Toplu çıkarma için klasörleri yeniden adlandırabilen bir depolama sağlayıcısı seç.
+O destino já existe:	Hedef zaten var:
+Jogo	Oyun
+Versão	Sürüm
+Selecionar arquivo PKG	PKG dosyasını seç
+Arquivo do pacote	Paket dosyası
+Selecione o PKG para consultar os metadados antes de extrair.	Çıkarmadan önce üst verileri görmek için PKG'yi seç.
+Nenhuma pasta escolhida	Klasör seçilmedi
+Escolher pasta	Klasör seç
+Extrair arquivos	Dosyaları çıkar
+Configuração	Kurulum
+Defina onde salvar os arquivos extraídos.	Çıkarılan dosyaların nereye kaydedileceğini belirle.
+Pasta de destino	Hedef klasör
+Pronto para extrair	Çıkarmaya hazır
+Aguardando seleção de arquivo e destino.	Dosya ve hedef seçimi bekleniyor.
+Cancelar	İptal
+Extrair PKG	PKG çıkar
+Ferramenta de extração para pacotes PlayStation 4.	PlayStation 4 paketleri için çıkarma aracı.
+Fechar	Kapat
+Sobre o OrbisExtract	OrbisExtract hakkında
+Repositório	Depo
+Site do autor	Yazarın web sitesi
+Changelog	Değişiklik günlüğü
+Licença GPL-3.0	GPL-3.0 Lisansı
+Verificar atualizações	Güncellemeleri denetle
+Abrir atualização	Güncellemeyi aç
+Agora não	Şimdi değil
+Atualização do OrbisExtract	OrbisExtract güncellemesi
+Registro de extrações	Çıkarma günlüğü
+Relatórios locais por pacote PKG	PKG paketi başına yerel raporlar
+Voltar	Geri
+Limpar registro	Günlüğü temizle
+Confirmar limpeza	Temizlemeyi onayla
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	Tamamlanan, iptal edilen ve başarısız olan çıkarmalar burada görünür.
+extrações	çıkarma
+concluídas	tamamlandı
+com falhas	hatalı
+canceladas	iptal edildi
+Ocultar relatório	Raporu gizle
+Idioma, tema e informações do OrbisExtract.	Dil, tema ve OrbisExtract hakkında bilgiler.
+Sobre	Hakkında
+Atualizações	Güncellemeler
+Autor	Yazar
+Mostrar mais	Daha fazla göster
+Desempenho	Performans
+Mede só o uso do OrbisExtract durante a extração.	Yalnızca çıkarma sırasında OrbisExtract'ın kullanımını ölçer.
+Memória	Bellek
+Leitura de disco	Disk okuma
+Gravação de disco	Disk yazma
+Aguardando a extração	Çıkarma bekleniyor
+Medindo ao vivo	Canlı ölçülüyor
+Última extração	Son çıkarma
+Indisponível neste sistema	Bu sistemde kullanılamıyor
+pico	tepe
+média	ortalama
+total	toplam
+Configurações	Ayarlar
+Idioma	Dil
+Tema	Tema
+Escuro	Koyu
+Noite	Gece
+Automático (sistema)	Otomatik (sistem)
+Arquivo selecionado.	Dosya seçildi.
+Metadados serão validados durante a extração.	Üst veriler çıkarma sırasında doğrulanacak.
+Lendo metadados do PKG…	PKG üst verileri okunuyor…
+Metadados do PKG lidos.	PKG üst verileri okundu.
+Metadados indisponíveis; o pacote ainda pode ser tentado.	Üst veriler kullanılamıyor; paketi yine de çıkarmayı deneyebilirsin.
+Selecionar pacote PlayStation PKG	PlayStation PKG paketini seç
+Pacotes PKG	PKG paketleri
+Escolher pasta para os arquivos extraídos	Çıkarılan dosyalar için klasör seç
+Preparando	Hazırlanıyor
+Preparando a extração…	Çıkarma hazırlanıyor…
+Preparando pacote	Paket hazırlanıyor
+Abrindo e validando a estrutura interna do PKG…	PKG'nin iç yapısı açılıp doğrulanıyor…
+Concluindo	Tamamlanıyor
+Concluído	Tamamlandı
+Cancelado	İptal edildi
+A extração foi interrompida.	Çıkarma kesintiye uğradı.
+Extração cancelada.	Çıkarma iptal edildi.
+Falha na extração	Çıkarma başarısız oldu
+Veja o log detalhado para mais informações.	Daha fazla bilgi için ayrıntılı günlüğe bak.
+Você já está na versão mais recente.	Zaten en son sürümdesin.
+Novidades:	Yenilikler:
+OrbisExtract iniciado.	OrbisExtract başlatıldı.
+Nova versão	Yeni sürüm
+disponível.	mevcut.
+Deseja abrir a página para baixar a atualização?	Güncellemeyi indirmek için sayfayı açmak ister misin?
+Não foi possível verificar atualizações:	Güncellemeler denetlenemedi:
+Não foi possível abrir o link:	Bağlantı açılamadı:
+Navegador indisponível.	Tarayıcı kullanılamıyor.
+de	/
+arquivos	dosya
+Extraindo	Çıkarılıyor
+Histórico	Geçmiş
+Histórico de extrações	Çıkarma geçmişi
+Nenhuma extração registrada.	Kayıtlı çıkarma yok.
+Ver relatório	Raporu gör
+Pausar	Duraklat
+Retomar	Devam et
+Pausado	Duraklatıldı
+Extração concluída com sucesso em	Çıkarma şu sürede başarıyla tamamlandı:
+Preparando extração	Çıkarma hazırlanıyor
+Extraindo arquivos	Dosyalar çıkarılıyor
+Extração concluída	Çıkarma tamamlandı
+Destino:	Hedef:
+arquivos processados	dosya işlendi
+OrbisExtract · Extração	OrbisExtract · Çıkarma
+Progresso da extração de pacotes PKG em segundo plano	Arka planda PKG paketi çıkarma ilerlemesi
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	LibOrbisPkg kitaplığı rastgele erişilebilir bir kaynak gerektirir.
+Escolha uma pasta local ou de rede para extrair em lote.	Toplu çıkarma için yerel veya ağ klasörü seç.
+Este PKG é criptografado ou exige passcode.	Bu PKG şifreli veya bir parola (passcode) gerektiriyor.
+Imagem PFS ausente ou fora dos limites do PKG.	PFS görüntüsü eksik veya PKG sınırlarının dışında.
+O PKG contém uma entrada sem nome.	PKG adsız bir girdi içeriyor.
+O PKG não contém a imagem interna pfs_image.dat.	PKG, iç görüntü olan pfs_image.dat dosyasını içermiyor.
+O provedor não criou uma pasta temporária para o grupo.	Sağlayıcı grup için geçici klasör oluşturmadı.
+O provedor não publicou a pasta do grupo.	Sağlayıcı grup klasörünü yayınlamadı.
+O provedor não retornou uma pasta temporária válida.	Sağlayıcı geçerli bir geçici klasör döndürmedi.
+Os metadados do PKG excedem o limite de leitura do provedor.	PKG üst verileri sağlayıcının okuma sınırını aşıyor.
+Passcode inválido para este PKG.	Bu PKG için parola geçersiz.
+TITLE_ID e Content ID são incompatíveis no PKG.	PKG'de TITLE_ID ile Content ID uyuşmuyor.
+O arquivo não é um PKG válido ou está corrompido.	Dosya geçerli bir PKG değil veya bozuk.
+Caminho duplicado no PKG:	PKG'de yinelenen yol:
+Conflito entre caminhos no PKG:	PKG'de yol çakışması:
+Entrada PKG fora dos limites:	PKG girdisi sınırların dışında:
+Arquivo truncado:	Kesilmiş dosya:
+Caminho interno inseguro no PKG:	PKG'de güvenli olmayan iç yol:
+Os metadados mudaram antes da extração:	Üst veriler çıkarmadan önce değişti:
+Título não informado	Başlık belirtilmedi
+Versão não informada	Sürüm belirtilmedi
+Espaço insuficiente para a cópia temporária. Necessário:	Geçici kopya için yeterli alan yok. Gereken:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	Kaldığı yerden devam etmek için "Mevcut dosyaları doğrulayarak devam et" seçeneğini işaretle ve yeniden çıkar.
+Minimizar	Simge durumuna küçült
+Maximizar ou restaurar	Büyüt veya geri yükle
+Não foi possível abrir o seletor de arquivos:	Dosya seçici açılamadı:
+Não foi possível selecionar a pasta:	Klasör seçilemedi:
+Falha na extração:	Çıkarma başarısız oldu:
+Manifesto de atualização inválido.	Geçersiz güncelleme bildirimi.
+Link de atualização inválido ou indisponível para esta plataforma.	Güncelleme bağlantısı geçersiz veya bu platformda kullanılamıyor.
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract arayüzü başlatamadı
+OrbisExtract — erro de inicialização	OrbisExtract — başlatma hatası
+Pacote selecionado:	Seçilen paket:
+Destino selecionado:	Seçilen hedef:
+Aviso ao abrir o seletor de pacotes:	Paket seçici açılırken uyarı:
+Aviso ao abrir o seletor de pastas:	Klasör seçici açılırken uyarı:
+Aviso ao ler metadados:	Üst veriler okunurken uyarı:
+Iniciando extração. Pacote:	Çıkarma başlatılıyor. Paket:
+Passcode: não utilizado nesta versão.	Parola: bu sürümde kullanılmıyor.
+Lendo o PKG selecionado diretamente, sem copiá-lo.	Seçilen PKG kopyalanmadan doğrudan okunuyor.
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	Sağlayıcı rastgele erişime izin vermiyor; okuma için gereken geçici kopya hazırlanıyor.
+Falha ao acessar destino:	Hedefe erişilemedi:
+Extração concluída. Arquivos:	Çıkarma tamamlandı. Dosyalar:
+Processo de extração finalizado.	Çıkarma işlemi bitti.
+Pasta '	Klasör '
+Criando diretório de saída:	Çıktı dizini oluşturuluyor:
+Criando arquivo temporário:	Geçici dosya oluşturuluyor:
+Caminho interno inseguro:	Güvenli olmayan iç yol:
+O provedor de armazenamento não forneceu a pasta de destino.	Depolama sağlayıcısı hedef klasörü sağlamadı.
+Pasta pai inválida ao criar '	Şunu oluştururken üst klasör geçersiz: '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	Depolama sağlayıcısı şu dizini açamadı veya oluşturamadı: '
+Pasta de destino inválida para '	Şunun için hedef klasör geçersiz: '
+O provedor de armazenamento não criou o arquivo de destino para '	Depolama sağlayıcısı şunun için hedef dosyayı oluşturmadı: '
+Não foi possível abrir o arquivo temporário para escrita: '	Geçici dosya yazma için açılamadı: '
+Arquivo temporário de destino inválido.	Geçersiz geçici hedef dosyası.
+O arquivo já existe:	Dosya zaten var:
+Retomar e verificar arquivos existentes	Mevcut dosyaları doğrulayarak devam et
+Extrair somente o update?	Yalnızca güncelleme çıkarılsın mı?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	Yalnızca güncelleme dosyaları çıkarılacak. Bu, güncellemeyi yüklemez ve tam oyunu oluşturmaz.
+Extrair só o update	Yalnızca güncellemeyi çıkar
+Extraindo somente os arquivos do update.	Yalnızca güncelleme dosyaları çıkarılıyor.
+Verificando	Doğrulanıyor
+Arquivo existente diferente do PKG:	Mevcut dosya PKG'den farklı:
+Espaço insuficiente no destino.	Hedefte yeterli alan yok.
+Uma pasta ocupa o caminho do arquivo:	Bir klasör dosya yolunu kaplıyor:
+Corpo fora dos limites do PKG.	Gövde PKG sınırlarının dışında.
+Este destino não permite verificar arquivos existentes.	Bu hedef mevcut dosyaların doğrulanmasına izin vermiyor.
+Destino local recebeu um temporário inválido.	Yerel hedef geçersiz bir geçici dosya aldı.
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• flugel.dev yazı tipiyle yeni tasarım, günlük ve ayarlar için ayrı ekranlar, performans ölçer ve 12 dil.
+Nenhum PKG pôde ser preparado.	Hazırlanabilen PKG yok.
+O provedor alterou o nome da pasta '	Sağlayıcı klasörü yeniden adlandırdı: '
+Não foi possível remover a pasta temporária:	Geçici klasör kaldırılamadı:
+O provedor alterou o nome de '	Sağlayıcı yeniden adlandırdı: '
+Um arquivo ocupa o caminho da pasta '	Bir dosya klasör yolunu kaplıyor: '
+disponível:	kullanılabilir:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract, yalnızca 3. sürüm olmak üzere GNU Genel Kamu Lisansı altında dağıtılır.
+Registro	Günlük
+Update	Güncelleme

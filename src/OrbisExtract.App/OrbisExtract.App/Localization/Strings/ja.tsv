@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	パッケージが選択されていません
+Selecionar arquivos PKG	PKGファイルを選択
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	ベースゲームとそのアップデートを含め、1つ以上のPKGを選択してください。
+PKGs selecionados	選択済みのPKG
+Jogo base	ベースゲーム
+Capa indisponível:	カバー画像を利用できません:
+Buscando arte online…	カバー画像をオンラインで検索中…
+Sem arte online disponível.	利用できるオンラインのカバー画像がありません。
+Origem da imagem	画像の出典
+Licença da imagem	画像のライセンス
+em execução	実行中
+Grupos de extração	展開グループ
+operações simultâneas	同時ジョブ
+RAM para o lote	バッチ用RAM
+estimativa por extração	展開ごとの推定
+Extraindo PKG	PKGを展開中
+Aplicando update	アップデートを適用中
+Grupo concluído	グループ完了
+Concluído com falhas	一部失敗で完了
+Alguns PKGs não foram extraídos. Veja o log.	一部のPKGは展開されませんでした。ログを確認してください。
+Preparando cópia temporária para leitura.	読み取り用の一時コピーを準備しています。
+Selecione o PKG base deste update.	このアップデートのベースPKGを選択してください。
+Mais de um PKG base é compatível com este update.	このアップデートに対応するベースPKGが複数あります。
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	バイナリ差分アップデートは再構築が必要なため、ファイルとして適用できません。
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	適用順を決めるには、アップデートごとに異なる有効なAPP_VERが必要です。
+O lote inclui um update da mesma versão ou anterior ao PKG base.	バッチにベースPKGと同じ、またはそれより古いバージョンのアップデートが含まれています。
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	バッチ展開には、フォルダー名の変更に対応したストレージプロバイダーを選択してください。
+O destino já existe:	展開先はすでに存在します:
+Jogo	ゲーム
+Versão	バージョン
+Selecionar arquivo PKG	PKGファイルを選択
+Arquivo do pacote	パッケージファイル
+Selecione o PKG para consultar os metadados antes de extrair.	展開前にメタデータを確認するPKGを選択してください。
+Nenhuma pasta escolhida	フォルダーが選択されていません
+Escolher pasta	フォルダーを選択
+Extrair arquivos	ファイルを展開
+Configuração	設定
+Defina onde salvar os arquivos extraídos.	展開したファイルの保存先を指定します。
+Pasta de destino	展開先フォルダー
+Pronto para extrair	展開の準備ができました
+Aguardando seleção de arquivo e destino.	ファイルと展開先の選択を待っています。
+Cancelar	キャンセル
+Extrair PKG	PKGを展開
+Ferramenta de extração para pacotes PlayStation 4.	PlayStation 4パッケージ用の展開ツール。
+Fechar	閉じる
+Sobre o OrbisExtract	OrbisExtractについて
+Repositório	リポジトリ
+Site do autor	作者のWebサイト
+Changelog	変更履歴
+Licença GPL-3.0	GPL-3.0ライセンス
+Verificar atualizações	アップデートを確認
+Abrir atualização	アップデートを開く
+Agora não	今はしない
+Atualização do OrbisExtract	OrbisExtractのアップデート
+Registro de extrações	展開ログ
+Relatórios locais por pacote PKG	PKGパッケージごとのローカルレポート
+Voltar	戻る
+Limpar registro	ログを消去
+Confirmar limpeza	消去を確認
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	完了、キャンセル、失敗した展開がここに表示されます。
+extrações	件の展開
+concluídas	件完了
+com falhas	件失敗あり
+canceladas	件キャンセル
+Ocultar relatório	レポートを隠す
+Idioma, tema e informações do OrbisExtract.	言語、テーマ、OrbisExtractの情報。
+Sobre	情報
+Atualizações	アップデート
+Autor	作者
+Mostrar mais	もっと見る
+Desempenho	パフォーマンス
+Mede só o uso do OrbisExtract durante a extração.	展開中のOrbisExtractの使用状況のみを測定します。
+Memória	メモリ
+Leitura de disco	ディスク読み取り
+Gravação de disco	ディスク書き込み
+Aguardando a extração	展開を待機中
+Medindo ao vivo	リアルタイム測定中
+Última extração	前回の展開
+Indisponível neste sistema	このシステムでは利用できません
+pico	ピーク
+média	平均
+total	合計
+Configurações	設定
+Idioma	言語
+Tema	テーマ
+Escuro	ダーク
+Noite	ナイト
+Automático (sistema)	自動(システム)
+Arquivo selecionado.	ファイルを選択しました。
+Metadados serão validados durante a extração.	メタデータは展開中に検証されます。
+Lendo metadados do PKG…	PKGのメタデータを読み取り中…
+Metadados do PKG lidos.	PKGのメタデータを読み取りました。
+Metadados indisponíveis; o pacote ainda pode ser tentado.	メタデータを利用できません。それでもパッケージの展開は試せます。
+Selecionar pacote PlayStation PKG	PlayStation PKGパッケージを選択
+Pacotes PKG	PKGパッケージ
+Escolher pasta para os arquivos extraídos	展開したファイルのフォルダーを選択
+Preparando	準備中
+Preparando a extração…	展開を準備中…
+Preparando pacote	パッケージを準備中
+Abrindo e validando a estrutura interna do PKG…	PKGの内部構造を開いて検証中…
+Concluindo	完了処理中
+Concluído	完了
+Cancelado	キャンセル済み
+A extração foi interrompida.	展開は中断されました。
+Extração cancelada.	展開をキャンセルしました。
+Falha na extração	展開に失敗しました
+Veja o log detalhado para mais informações.	詳細は詳細ログをご覧ください。
+Você já está na versão mais recente.	すでに最新バージョンです。
+Novidades:	新機能:
+OrbisExtract iniciado.	OrbisExtractを起動しました。
+Nova versão	新バージョン
+disponível.	が利用可能です。
+Deseja abrir a página para baixar a atualização?	ダウンロードページを開きますか?
+Não foi possível verificar atualizações:	アップデートを確認できませんでした:
+Não foi possível abrir o link:	リンクを開けませんでした:
+Navegador indisponível.	ブラウザーを利用できません。
+de	/
+arquivos	ファイル
+Extraindo	展開中
+Histórico	履歴
+Histórico de extrações	展開履歴
+Nenhuma extração registrada.	記録された展開はありません。
+Ver relatório	レポートを表示
+Pausar	一時停止
+Retomar	再開
+Pausado	一時停止中
+Extração concluída com sucesso em	展開が正常に完了しました。所要時間:
+Preparando extração	展開を準備中
+Extraindo arquivos	ファイルを展開中
+Extração concluída	展開が完了しました
+Destino:	展開先:
+arquivos processados	ファイルを処理しました
+OrbisExtract · Extração	OrbisExtract · 展開
+Progresso da extração de pacotes PKG em segundo plano	バックグラウンドでのPKG展開の進行状況
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	LibOrbisPkgライブラリにはシーク可能なソースが必要です。
+Escolha uma pasta local ou de rede para extrair em lote.	バッチ展開にはローカルまたはネットワークのフォルダーを選択してください。
+Este PKG é criptografado ou exige passcode.	このPKGは暗号化されているか、パスコードが必要です。
+Imagem PFS ausente ou fora dos limites do PKG.	PFSイメージがない、またはPKGの範囲外です。
+O PKG contém uma entrada sem nome.	PKGに名前のないエントリが含まれています。
+O PKG não contém a imagem interna pfs_image.dat.	PKGに内部イメージpfs_image.datが含まれていません。
+O provedor não criou uma pasta temporária para o grupo.	プロバイダーがグループ用の一時フォルダーを作成しませんでした。
+O provedor não publicou a pasta do grupo.	プロバイダーがグループのフォルダーを公開しませんでした。
+O provedor não retornou uma pasta temporária válida.	プロバイダーが有効な一時フォルダーを返しませんでした。
+Os metadados do PKG excedem o limite de leitura do provedor.	PKGのメタデータがプロバイダーの読み取り上限を超えています。
+Passcode inválido para este PKG.	このPKGのパスコードが無効です。
+TITLE_ID e Content ID são incompatíveis no PKG.	PKG内のTITLE_IDとContent IDが一致しません。
+O arquivo não é um PKG válido ou está corrompido.	このファイルは有効なPKGではないか、破損しています。
+Caminho duplicado no PKG:	PKG内でパスが重複しています:
+Conflito entre caminhos no PKG:	PKG内でパスが競合しています:
+Entrada PKG fora dos limites:	PKGのエントリが範囲外です:
+Arquivo truncado:	切り詰められたファイル:
+Caminho interno inseguro no PKG:	PKG内の安全でない内部パス:
+Os metadados mudaram antes da extração:	展開前にメタデータが変更されました:
+Título não informado	タイトルが指定されていません
+Versão não informada	バージョンが指定されていません
+Espaço insuficiente para a cópia temporária. Necessário:	一時コピー用の空き容量が不足しています。必要容量:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	中断した場所から続けるには、「既存のファイルを検証して再開」にチェックを入れて、もう一度展開してください。
+Minimizar	最小化
+Maximizar ou restaurar	最大化または元に戻す
+Não foi possível abrir o seletor de arquivos:	ファイル選択画面を開けませんでした:
+Não foi possível selecionar a pasta:	フォルダーを選択できませんでした:
+Falha na extração:	展開に失敗しました:
+Manifesto de atualização inválido.	アップデートのマニフェストが無効です。
+Link de atualização inválido ou indisponível para esta plataforma.	アップデートのリンクが無効、またはこのプラットフォームでは利用できません。
+OrbisExtract não conseguiu iniciar a interface	OrbisExtractはインターフェースを起動できませんでした
+OrbisExtract — erro de inicialização	OrbisExtract — 起動エラー
+Pacote selecionado:	選択したパッケージ:
+Destino selecionado:	選択した展開先:
+Aviso ao abrir o seletor de pacotes:	パッケージ選択画面を開く際の警告:
+Aviso ao abrir o seletor de pastas:	フォルダー選択画面を開く際の警告:
+Aviso ao ler metadados:	メタデータの読み取り時の警告:
+Iniciando extração. Pacote:	展開を開始します。パッケージ:
+Passcode: não utilizado nesta versão.	パスコード: このバージョンでは使用されません。
+Lendo o PKG selecionado diretamente, sem copiá-lo.	選択したPKGをコピーせずに直接読み取っています。
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	プロバイダーはランダムアクセスに対応していません。読み取りに必要な一時コピーを準備しています。
+Falha ao acessar destino:	展開先にアクセスできませんでした:
+Extração concluída. Arquivos:	展開が完了しました。ファイル数:
+Processo de extração finalizado.	展開処理が終了しました。
+Pasta '	フォルダー '
+Criando diretório de saída:	出力ディレクトリを作成中:
+Criando arquivo temporário:	一時ファイルを作成中:
+Caminho interno inseguro:	安全でない内部パス:
+O provedor de armazenamento não forneceu a pasta de destino.	ストレージプロバイダーが展開先フォルダーを提供しませんでした。
+Pasta pai inválida ao criar '	次の作成時に親フォルダーが無効です: '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	ストレージプロバイダーが次のディレクトリを開けない、または作成できませんでした: '
+Pasta de destino inválida para '	次の展開先フォルダーが無効です: '
+O provedor de armazenamento não criou o arquivo de destino para '	ストレージプロバイダーが次の展開先ファイルを作成しませんでした: '
+Não foi possível abrir o arquivo temporário para escrita: '	書き込み用に一時ファイルを開けませんでした: '
+Arquivo temporário de destino inválido.	一時的な展開先ファイルが無効です。
+O arquivo já existe:	ファイルはすでに存在します:
+Retomar e verificar arquivos existentes	既存のファイルを検証して再開
+Extrair somente o update?	アップデートのみ展開しますか?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	アップデートのファイルだけが展開されます。アップデートのインストールや完全なゲームの生成は行われません。
+Extrair só o update	アップデートのみ展開
+Extraindo somente os arquivos do update.	アップデートのファイルのみを展開しています。
+Verificando	検証中
+Arquivo existente diferente do PKG:	既存のファイルがPKGと異なります:
+Espaço insuficiente no destino.	展開先の空き容量が不足しています。
+Uma pasta ocupa o caminho do arquivo:	フォルダーがファイルのパスを占有しています:
+Corpo fora dos limites do PKG.	本体がPKGの範囲外です。
+Este destino não permite verificar arquivos existentes.	この展開先では既存ファイルを検証できません。
+Destino local recebeu um temporário inválido.	ローカルの展開先が無効な一時ファイルを受け取りました。
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• flugel.devのフォントを使った新デザイン、ログと設定の専用画面、パフォーマンスメーター、12言語に対応。
+Nenhum PKG pôde ser preparado.	準備できたPKGがありませんでした。
+O provedor alterou o nome da pasta '	プロバイダーがフォルダー名を変更しました: '
+Não foi possível remover a pasta temporária:	一時フォルダーを削除できませんでした:
+O provedor alterou o nome de '	プロバイダーが名前を変更しました: '
+Um arquivo ocupa o caminho da pasta '	ファイルがフォルダーのパスを占有しています: '
+disponível:	利用可能:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtractはGNU一般公衆利用許諾書バージョン3のみの下で配布されています。
+Registro	ログ
+Update	アップデート

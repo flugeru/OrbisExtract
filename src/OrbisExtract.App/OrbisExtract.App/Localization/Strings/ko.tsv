@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	선택한 패키지 없음
+Selecionar arquivos PKG	PKG 파일 선택
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	기본 게임과 업데이트를 포함해 PKG를 하나 이상 선택하세요.
+PKGs selecionados	선택한 PKG
+Jogo base	기본 게임
+Capa indisponível:	표지를 사용할 수 없음:
+Buscando arte online…	온라인에서 표지를 찾는 중…
+Sem arte online disponível.	사용할 수 있는 온라인 표지가 없습니다.
+Origem da imagem	이미지 출처
+Licença da imagem	이미지 라이선스
+em execução	실행 중
+Grupos de extração	추출 그룹
+operações simultâneas	동시 작업
+RAM para o lote	일괄 처리용 RAM
+estimativa por extração	추출당 예상치
+Extraindo PKG	PKG 추출 중
+Aplicando update	업데이트 적용 중
+Grupo concluído	그룹 완료
+Concluído com falhas	일부 실패와 함께 완료
+Alguns PKGs não foram extraídos. Veja o log.	일부 PKG가 추출되지 않았습니다. 로그를 확인하세요.
+Preparando cópia temporária para leitura.	읽기를 위한 임시 사본을 준비하는 중입니다.
+Selecione o PKG base deste update.	이 업데이트의 기본 PKG를 선택하세요.
+Mais de um PKG base é compatível com este update.	이 업데이트와 호환되는 기본 PKG가 둘 이상입니다.
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	바이너리 델타 업데이트는 재구성이 필요하므로 파일로 적용할 수 없습니다.
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	순서를 정하려면 업데이트마다 서로 다르고 올바른 APP_VER 버전이 필요합니다.
+O lote inclui um update da mesma versão ou anterior ao PKG base.	일괄 처리에 기본 PKG와 같거나 더 오래된 버전의 업데이트가 포함되어 있습니다.
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	일괄 추출을 하려면 폴더 이름 변경을 지원하는 저장소 제공자를 선택하세요.
+O destino já existe:	대상이 이미 있습니다:
+Jogo	게임
+Versão	버전
+Selecionar arquivo PKG	PKG 파일 선택
+Arquivo do pacote	패키지 파일
+Selecione o PKG para consultar os metadados antes de extrair.	추출하기 전에 메타데이터를 확인할 PKG를 선택하세요.
+Nenhuma pasta escolhida	선택한 폴더 없음
+Escolher pasta	폴더 선택
+Extrair arquivos	파일 추출
+Configuração	설정
+Defina onde salvar os arquivos extraídos.	추출한 파일을 저장할 위치를 정하세요.
+Pasta de destino	대상 폴더
+Pronto para extrair	추출 준비 완료
+Aguardando seleção de arquivo e destino.	파일과 대상 선택을 기다리는 중입니다.
+Cancelar	취소
+Extrair PKG	PKG 추출
+Ferramenta de extração para pacotes PlayStation 4.	PlayStation 4 패키지용 추출 도구입니다.
+Fechar	닫기
+Sobre o OrbisExtract	OrbisExtract 정보
+Repositório	저장소
+Site do autor	제작자 웹사이트
+Changelog	변경 내역
+Licença GPL-3.0	GPL-3.0 라이선스
+Verificar atualizações	업데이트 확인
+Abrir atualização	업데이트 열기
+Agora não	나중에
+Atualização do OrbisExtract	OrbisExtract 업데이트
+Registro de extrações	추출 기록
+Relatórios locais por pacote PKG	PKG 패키지별 로컬 보고서
+Voltar	뒤로
+Limpar registro	기록 지우기
+Confirmar limpeza	지우기 확인
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	완료, 취소, 실패한 추출이 여기에 표시됩니다.
+extrações	추출
+concluídas	완료
+com falhas	실패 포함
+canceladas	취소됨
+Ocultar relatório	보고서 숨기기
+Idioma, tema e informações do OrbisExtract.	언어, 테마 및 OrbisExtract 정보.
+Sobre	정보
+Atualizações	업데이트
+Autor	제작자
+Mostrar mais	더 보기
+Desempenho	성능
+Mede só o uso do OrbisExtract durante a extração.	추출하는 동안 OrbisExtract의 사용량만 측정합니다.
+Memória	메모리
+Leitura de disco	디스크 읽기
+Gravação de disco	디스크 쓰기
+Aguardando a extração	추출 대기 중
+Medindo ao vivo	실시간 측정 중
+Última extração	마지막 추출
+Indisponível neste sistema	이 시스템에서는 사용할 수 없음
+pico	최고
+média	평균
+total	합계
+Configurações	설정
+Idioma	언어
+Tema	테마
+Escuro	어둡게
+Noite	밤
+Automático (sistema)	자동(시스템)
+Arquivo selecionado.	파일을 선택했습니다.
+Metadados serão validados durante a extração.	메타데이터는 추출하는 동안 검증됩니다.
+Lendo metadados do PKG…	PKG 메타데이터를 읽는 중…
+Metadados do PKG lidos.	PKG 메타데이터를 읽었습니다.
+Metadados indisponíveis; o pacote ainda pode ser tentado.	메타데이터를 사용할 수 없습니다. 그래도 패키지 추출은 시도할 수 있습니다.
+Selecionar pacote PlayStation PKG	PlayStation PKG 패키지 선택
+Pacotes PKG	PKG 패키지
+Escolher pasta para os arquivos extraídos	추출한 파일의 폴더 선택
+Preparando	준비 중
+Preparando a extração…	추출을 준비하는 중…
+Preparando pacote	패키지 준비 중
+Abrindo e validando a estrutura interna do PKG…	PKG 내부 구조를 열고 검증하는 중…
+Concluindo	마무리 중
+Concluído	완료
+Cancelado	취소됨
+A extração foi interrompida.	추출이 중단되었습니다.
+Extração cancelada.	추출이 취소되었습니다.
+Falha na extração	추출 실패
+Veja o log detalhado para mais informações.	자세한 내용은 상세 로그를 확인하세요.
+Você já está na versão mais recente.	이미 최신 버전입니다.
+Novidades:	새로운 기능:
+OrbisExtract iniciado.	OrbisExtract가 시작되었습니다.
+Nova versão	새 버전
+disponível.	사용 가능.
+Deseja abrir a página para baixar a atualização?	다운로드 페이지를 여시겠습니까?
+Não foi possível verificar atualizações:	업데이트를 확인할 수 없습니다:
+Não foi possível abrir o link:	링크를 열 수 없습니다:
+Navegador indisponível.	브라우저를 사용할 수 없습니다.
+de	/
+arquivos	파일
+Extraindo	추출 중
+Histórico	기록
+Histórico de extrações	추출 기록
+Nenhuma extração registrada.	기록된 추출이 없습니다.
+Ver relatório	보고서 보기
+Pausar	일시 정지
+Retomar	계속
+Pausado	일시 정지됨
+Extração concluída com sucesso em	추출이 성공적으로 완료되었습니다. 소요 시간:
+Preparando extração	추출 준비 중
+Extraindo arquivos	파일 추출 중
+Extração concluída	추출 완료
+Destino:	대상:
+arquivos processados	파일 처리됨
+OrbisExtract · Extração	OrbisExtract · 추출
+Progresso da extração de pacotes PKG em segundo plano	백그라운드 PKG 추출 진행률
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	LibOrbisPkg 라이브러리에는 임의 접근이 가능한 소스가 필요합니다.
+Escolha uma pasta local ou de rede para extrair em lote.	일괄 추출을 하려면 로컬 또는 네트워크 폴더를 선택하세요.
+Este PKG é criptografado ou exige passcode.	이 PKG는 암호화되어 있거나 패스코드가 필요합니다.
+Imagem PFS ausente ou fora dos limites do PKG.	PFS 이미지가 없거나 PKG 범위를 벗어났습니다.
+O PKG contém uma entrada sem nome.	PKG에 이름이 없는 항목이 있습니다.
+O PKG não contém a imagem interna pfs_image.dat.	PKG에 내부 이미지 pfs_image.dat가 없습니다.
+O provedor não criou uma pasta temporária para o grupo.	제공자가 그룹용 임시 폴더를 만들지 않았습니다.
+O provedor não publicou a pasta do grupo.	제공자가 그룹 폴더를 게시하지 않았습니다.
+O provedor não retornou uma pasta temporária válida.	제공자가 올바른 임시 폴더를 반환하지 않았습니다.
+Os metadados do PKG excedem o limite de leitura do provedor.	PKG 메타데이터가 제공자의 읽기 한도를 초과합니다.
+Passcode inválido para este PKG.	이 PKG의 패스코드가 올바르지 않습니다.
+TITLE_ID e Content ID são incompatíveis no PKG.	PKG의 TITLE_ID와 Content ID가 일치하지 않습니다.
+O arquivo não é um PKG válido ou está corrompido.	올바른 PKG 파일이 아니거나 손상되었습니다.
+Caminho duplicado no PKG:	PKG에 중복된 경로:
+Conflito entre caminhos no PKG:	PKG의 경로 충돌:
+Entrada PKG fora dos limites:	범위를 벗어난 PKG 항목:
+Arquivo truncado:	잘린 파일:
+Caminho interno inseguro no PKG:	PKG의 안전하지 않은 내부 경로:
+Os metadados mudaram antes da extração:	추출 전에 메타데이터가 변경되었습니다:
+Título não informado	제목이 지정되지 않음
+Versão não informada	버전이 지정되지 않음
+Espaço insuficiente para a cópia temporária. Necessário:	임시 사본을 위한 공간이 부족합니다. 필요 공간:
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	중단된 지점에서 이어가려면 "기존 파일 검증 후 이어서 추출"을 선택하고 다시 추출하세요.
+Minimizar	최소화
+Maximizar ou restaurar	최대화 또는 복원
+Não foi possível abrir o seletor de arquivos:	파일 선택기를 열 수 없습니다:
+Não foi possível selecionar a pasta:	폴더를 선택할 수 없습니다:
+Falha na extração:	추출 실패:
+Manifesto de atualização inválido.	업데이트 매니페스트가 올바르지 않습니다.
+Link de atualização inválido ou indisponível para esta plataforma.	업데이트 링크가 올바르지 않거나 이 플랫폼에서 사용할 수 없습니다.
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract가 인터페이스를 시작하지 못했습니다
+OrbisExtract — erro de inicialização	OrbisExtract — 시작 오류
+Pacote selecionado:	선택한 패키지:
+Destino selecionado:	선택한 대상:
+Aviso ao abrir o seletor de pacotes:	패키지 선택기를 여는 중 경고:
+Aviso ao abrir o seletor de pastas:	폴더 선택기를 여는 중 경고:
+Aviso ao ler metadados:	메타데이터를 읽는 중 경고:
+Iniciando extração. Pacote:	추출을 시작합니다. 패키지:
+Passcode: não utilizado nesta versão.	패스코드: 이 버전에서는 사용하지 않습니다.
+Lendo o PKG selecionado diretamente, sem copiá-lo.	선택한 PKG를 복사하지 않고 직접 읽고 있습니다.
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	제공자가 임의 접근을 지원하지 않습니다. 읽기에 필요한 임시 사본을 준비하는 중입니다.
+Falha ao acessar destino:	대상에 접근할 수 없습니다:
+Extração concluída. Arquivos:	추출이 완료되었습니다. 파일:
+Processo de extração finalizado.	추출 과정이 끝났습니다.
+Pasta '	폴더 '
+Criando diretório de saída:	출력 디렉터리를 만드는 중:
+Criando arquivo temporário:	임시 파일을 만드는 중:
+Caminho interno inseguro:	안전하지 않은 내부 경로:
+O provedor de armazenamento não forneceu a pasta de destino.	저장소 제공자가 대상 폴더를 제공하지 않았습니다.
+Pasta pai inválida ao criar '	다음을 만들 때 상위 폴더가 올바르지 않습니다: '
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	저장소 제공자가 다음 디렉터리를 열거나 만들 수 없었습니다: '
+Pasta de destino inválida para '	다음의 대상 폴더가 올바르지 않습니다: '
+O provedor de armazenamento não criou o arquivo de destino para '	저장소 제공자가 다음의 대상 파일을 만들지 않았습니다: '
+Não foi possível abrir o arquivo temporário para escrita: '	쓰기용으로 임시 파일을 열 수 없습니다: '
+Arquivo temporário de destino inválido.	대상 임시 파일이 올바르지 않습니다.
+O arquivo já existe:	파일이 이미 있습니다:
+Retomar e verificar arquivos existentes	기존 파일 검증 후 이어서 추출
+Extrair somente o update?	업데이트만 추출할까요?
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	업데이트 파일만 추출됩니다. 업데이트가 설치되거나 완전한 게임이 만들어지지는 않습니다.
+Extrair só o update	업데이트만 추출
+Extraindo somente os arquivos do update.	업데이트 파일만 추출하는 중입니다.
+Verificando	검증 중
+Arquivo existente diferente do PKG:	기존 파일이 PKG와 다릅니다:
+Espaço insuficiente no destino.	대상의 공간이 부족합니다.
+Uma pasta ocupa o caminho do arquivo:	폴더가 파일 경로를 차지하고 있습니다:
+Corpo fora dos limites do PKG.	본문이 PKG 범위를 벗어났습니다.
+Este destino não permite verificar arquivos existentes.	이 대상에서는 기존 파일을 검증할 수 없습니다.
+Destino local recebeu um temporário inválido.	로컬 대상이 올바르지 않은 임시 파일을 받았습니다.
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• flugel.dev 글꼴을 사용한 새 디자인, 기록·설정 전용 화면, 성능 측정기, 12개 언어 지원.
+Nenhum PKG pôde ser preparado.	준비된 PKG가 없습니다.
+O provedor alterou o nome da pasta '	제공자가 폴더 이름을 변경했습니다: '
+Não foi possível remover a pasta temporária:	임시 폴더를 삭제할 수 없습니다:
+O provedor alterou o nome de '	제공자가 이름을 변경했습니다: '
+Um arquivo ocupa o caminho da pasta '	파일이 폴더 경로를 차지하고 있습니다: '
+disponível:	사용 가능:
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract는 GNU 일반 공중 사용 허가서 버전 3에 따라서만 배포됩니다.
+Registro	로그
+Update	업데이트

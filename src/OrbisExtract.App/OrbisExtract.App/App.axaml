@@ -2,13 +2,88 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="OrbisExtract.App.App">
   <Application.Resources>
-    <FontFamily x:Key="AppFont">/Assets/Fonts#Familjen Grotesk</FontFamily>
-    <FontFamily x:Key="ContentControlThemeFontFamily">/Assets/Fonts#Familjen Grotesk</FontFamily>
+    <SolidColorBrush x:Key="OE.Background" Color="#0B0F14" />
+    <SolidColorBrush x:Key="OE.Surface" Color="#151B24" />
+    <SolidColorBrush x:Key="OE.SurfaceElevated" Color="#1D2530" />
+    <SolidColorBrush x:Key="OE.Outline" Color="#2B3542" />
+    <SolidColorBrush x:Key="OE.Primary" Color="#B9A7FF" />
+    <SolidColorBrush x:Key="OE.PrimaryContainer" Color="#29243B" />
+    <SolidColorBrush x:Key="OE.OnPrimary" Color="#1A1033" />
+    <SolidColorBrush x:Key="OE.Success" Color="#71D6A3" />
+    <SolidColorBrush x:Key="OE.Warning" Color="#FFCC80" />
+    <SolidColorBrush x:Key="OE.Error" Color="#FF8A8A" />
+    <SolidColorBrush x:Key="OE.TextPrimary" Color="#F5F7FA" />
+    <SolidColorBrush x:Key="OE.TextSecondary" Color="#AAB4C3" />
+    <SolidColorBrush x:Key="OE.TextDisabled" Color="#667181" />
+    <SolidColorBrush x:Key="OE.PrimaryHover" Color="#CBBEFF" />
+    <SolidColorBrush x:Key="OE.PrimaryPressed" Color="#A593F2" />
+    <SolidColorBrush x:Key="OE.PrimaryBright" Color="#D6CCFF" />
+    <SolidColorBrush x:Key="OE.ContainerStrong" Color="#39314F" />
+    <FontFamily x:Key="AppFont">/Assets/Fonts#Familjen Grotesk, Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Malgun Gothic, Noto Sans, Noto Sans CJK SC, Noto Sans CJK JP, Noto Sans CJK KR, sans-serif</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">/Assets/Fonts#Familjen Grotesk, Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Malgun Gothic, Noto Sans, Noto Sans CJK SC, Noto Sans CJK JP, Noto Sans CJK KR, sans-serif</FontFamily>
   </Application.Resources>
   <Application.Styles>
     <FluentTheme />
     <Style Selector="Window, UserControl">
       <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Transitions"><Transitions /></Setter>
+    </Style>
+    <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Transitions"><Transitions /></Setter>
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="ProgressBar">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Value" Duration="0:0:0.35" Easing="LinearEasing" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource OE.Primary}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.OnPrimary}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.PrimaryHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.OnPrimary}" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.PrimaryPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.OnPrimary}" />
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.Primary}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.OnPrimary}" />
+    </Style>
+    <Style Selector="Button.outlined">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OE.Outline}" />
+    </Style>
+    <Style Selector="Button.outlined:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.PrimaryContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.PrimaryBright}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OE.Primary}" />
+    </Style>
+    <Style Selector="Button.outlined:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.ContainerStrong}" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OE.Primary}" />
+    </Style>
+    <Style Selector="Button.outlined:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource OE.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OE.Outline}" />
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.PrimaryContainer}" />
+    </Style>
+    <Style Selector="Button.icon:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource OE.ContainerStrong}" />
     </Style>
     <Style Selector="ComboBox.pkgPicker">
       <Style.Resources>
@@ -29,8 +104,8 @@
       <Setter Property="Foreground" Value="#F5F7FA" />
       <Setter Property="BorderBrush" Value="#2B3542" />
       <Setter Property="CornerRadius" Value="12" />
-      <Setter Property="MinHeight" Value="44" />
-      <Setter Property="Padding" Value="14,8,0,8" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="12,6,0,6" />
       <Setter Property="MaxDropDownHeight" Value="320" />
       <Setter Property="ItemTemplate">
         <DataTemplate>

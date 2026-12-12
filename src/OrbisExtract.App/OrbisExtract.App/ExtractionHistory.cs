@@ -36,6 +36,15 @@ internal static class ExtractionHistory
         }
     }
 
+    public static void Clear()
+    {
+        lock (Sync)
+        {
+            try { if (File.Exists(FilePath)) File.Delete(FilePath); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
     public static void Add(ExtractionHistoryEntry entry)
     {
         lock (Sync)

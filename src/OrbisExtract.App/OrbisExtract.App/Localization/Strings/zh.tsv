@@ -1,0 +1,212 @@
+Nenhum pacote selecionado	未选择任何包
+Selecionar arquivos PKG	选择 PKG 文件
+Selecione um ou mais PKGs, incluindo o jogo base e seus updates.	选择一个或多个 PKG，包括基础游戏及其更新。
+PKGs selecionados	已选择的 PKG
+Jogo base	基础游戏
+Capa indisponível:	封面不可用：
+Buscando arte online…	正在在线查找封面…
+Sem arte online disponível.	没有可用的在线封面。
+Origem da imagem	图片来源
+Licença da imagem	图片许可
+em execução	运行中
+Grupos de extração	提取组
+operações simultâneas	并发任务
+RAM para o lote	批处理内存
+estimativa por extração	每次提取的预估
+Extraindo PKG	正在提取 PKG
+Aplicando update	正在应用更新
+Grupo concluído	组已完成
+Concluído com falhas	已完成，但有失败项
+Alguns PKGs não foram extraídos. Veja o log.	部分 PKG 未能提取。请查看日志。
+Preparando cópia temporária para leitura.	正在准备用于读取的临时副本。
+Selecione o PKG base deste update.	请选择此更新对应的基础 PKG。
+Mais de um PKG base é compatível com este update.	有多个基础 PKG 与此更新兼容。
+Updates binários delta exigem reconstrução e não podem ser aplicados como arquivos.	二进制增量更新需要重建，无法作为文件应用。
+Os updates precisam ter versões APP_VER distintas e válidas para definir a ordem.	更新必须具有互不相同且有效的 APP_VER 版本，才能确定顺序。
+O lote inclui um update da mesma versão ou anterior ao PKG base.	批处理中包含与基础 PKG 版本相同或更旧的更新。
+Escolha um provedor de armazenamento que permita renomear pastas para extrair em lote.	请选择支持重命名文件夹的存储提供程序，以便批量提取。
+O destino já existe:	目标已存在：
+Jogo	游戏
+Versão	版本
+Selecionar arquivo PKG	选择 PKG 文件
+Arquivo do pacote	包文件
+Selecione o PKG para consultar os metadados antes de extrair.	请选择 PKG，以便在提取前查看元数据。
+Nenhuma pasta escolhida	未选择文件夹
+Escolher pasta	选择文件夹
+Extrair arquivos	提取文件
+Configuração	设置
+Defina onde salvar os arquivos extraídos.	选择提取文件的保存位置。
+Pasta de destino	目标文件夹
+Pronto para extrair	准备就绪，可以提取
+Aguardando seleção de arquivo e destino.	正在等待选择文件和目标。
+Cancelar	取消
+Extrair PKG	提取 PKG
+Ferramenta de extração para pacotes PlayStation 4.	适用于 PlayStation 4 包的提取工具。
+Fechar	关闭
+Sobre o OrbisExtract	关于 OrbisExtract
+Repositório	代码仓库
+Site do autor	作者网站
+Changelog	更新日志
+Licença GPL-3.0	GPL-3.0 许可证
+Verificar atualizações	检查更新
+Abrir atualização	打开更新
+Agora não	暂不
+Atualização do OrbisExtract	OrbisExtract 更新
+Registro de extrações	提取日志
+Relatórios locais por pacote PKG	每个 PKG 包的本地报告
+Voltar	返回
+Limpar registro	清除日志
+Confirmar limpeza	确认清除
+As extrações concluídas, canceladas ou com falhas aparecem aqui.	已完成、已取消和失败的提取将显示在这里。
+extrações	次提取
+concluídas	已完成
+com falhas	有失败
+canceladas	已取消
+Ocultar relatório	隐藏报告
+Idioma, tema e informações do OrbisExtract.	语言、主题以及 OrbisExtract 的信息。
+Sobre	关于
+Atualizações	更新
+Autor	作者
+Mostrar mais	显示更多
+Desempenho	性能
+Mede só o uso do OrbisExtract durante a extração.	仅测量 OrbisExtract 在提取期间的资源占用。
+Memória	内存
+Leitura de disco	磁盘读取
+Gravação de disco	磁盘写入
+Aguardando a extração	等待提取
+Medindo ao vivo	实时测量中
+Última extração	上次提取
+Indisponível neste sistema	此系统不可用
+pico	峰值
+média	平均
+total	总计
+Configurações	设置
+Idioma	语言
+Tema	主题
+Escuro	深色
+Noite	夜间
+Automático (sistema)	自动（跟随系统）
+Arquivo selecionado.	已选择文件。
+Metadados serão validados durante a extração.	元数据将在提取期间进行验证。
+Lendo metadados do PKG…	正在读取 PKG 元数据…
+Metadados do PKG lidos.	已读取 PKG 元数据。
+Metadados indisponíveis; o pacote ainda pode ser tentado.	元数据不可用；仍可尝试提取该包。
+Selecionar pacote PlayStation PKG	选择 PlayStation PKG 包
+Pacotes PKG	PKG 包
+Escolher pasta para os arquivos extraídos	选择提取文件的文件夹
+Preparando	准备中
+Preparando a extração…	正在准备提取…
+Preparando pacote	正在准备包
+Abrindo e validando a estrutura interna do PKG…	正在打开并验证 PKG 内部结构…
+Concluindo	正在收尾
+Concluído	已完成
+Cancelado	已取消
+A extração foi interrompida.	提取已中断。
+Extração cancelada.	提取已取消。
+Falha na extração	提取失败
+Veja o log detalhado para mais informações.	更多信息请查看详细日志。
+Você já está na versão mais recente.	您已是最新版本。
+Novidades:	新内容：
+OrbisExtract iniciado.	OrbisExtract 已启动。
+Nova versão	新版本
+disponível.	可用。
+Deseja abrir a página para baixar a atualização?	是否打开下载更新的页面？
+Não foi possível verificar atualizações:	无法检查更新：
+Não foi possível abrir o link:	无法打开链接：
+Navegador indisponível.	浏览器不可用。
+de	/
+arquivos	个文件
+Extraindo	正在提取
+Histórico	历史记录
+Histórico de extrações	提取历史
+Nenhuma extração registrada.	没有提取记录。
+Ver relatório	查看报告
+Pausar	暂停
+Retomar	继续
+Pausado	已暂停
+Extração concluída com sucesso em	提取成功完成，用时
+Preparando extração	正在准备提取
+Extraindo arquivos	正在提取文件
+Extração concluída	提取完成
+Destino:	目标：
+arquivos processados	个文件已处理
+OrbisExtract · Extração	OrbisExtract · 提取
+Progresso da extração de pacotes PKG em segundo plano	后台 PKG 包提取进度
+A biblioteca LibOrbisPkg exige uma origem pesquisável.	LibOrbisPkg 库需要可随机访问的来源。
+Escolha uma pasta local ou de rede para extrair em lote.	请选择本地或网络文件夹以进行批量提取。
+Este PKG é criptografado ou exige passcode.	此 PKG 已加密或需要通行码（passcode）。
+Imagem PFS ausente ou fora dos limites do PKG.	PFS 映像缺失或超出 PKG 范围。
+O PKG contém uma entrada sem nome.	PKG 中包含一个没有名称的条目。
+O PKG não contém a imagem interna pfs_image.dat.	PKG 中不包含内部映像 pfs_image.dat。
+O provedor não criou uma pasta temporária para o grupo.	提供程序未为该组创建临时文件夹。
+O provedor não publicou a pasta do grupo.	提供程序未发布该组的文件夹。
+O provedor não retornou uma pasta temporária válida.	提供程序未返回有效的临时文件夹。
+Os metadados do PKG excedem o limite de leitura do provedor.	PKG 元数据超出提供程序的读取限制。
+Passcode inválido para este PKG.	此 PKG 的通行码无效。
+TITLE_ID e Content ID são incompatíveis no PKG.	PKG 中的 TITLE_ID 与 Content ID 不匹配。
+O arquivo não é um PKG válido ou está corrompido.	该文件不是有效的 PKG，或已损坏。
+Caminho duplicado no PKG:	PKG 中的路径重复：
+Conflito entre caminhos no PKG:	PKG 中的路径冲突：
+Entrada PKG fora dos limites:	PKG 条目超出范围：
+Arquivo truncado:	文件被截断：
+Caminho interno inseguro no PKG:	PKG 中不安全的内部路径：
+Os metadados mudaram antes da extração:	元数据在提取前发生了变化：
+Título não informado	未提供标题
+Versão não informada	未提供版本
+Espaço insuficiente para a cópia temporária. Necessário:	临时副本的空间不足。需要：
+Para continuar de onde parou, marque "Retomar e verificar arquivos existentes" e extraia de novo.	要从中断处继续，请勾选“继续并验证已有文件”，然后重新提取。
+Minimizar	最小化
+Maximizar ou restaurar	最大化或还原
+Não foi possível abrir o seletor de arquivos:	无法打开文件选择器：
+Não foi possível selecionar a pasta:	无法选择文件夹：
+Falha na extração:	提取失败：
+Manifesto de atualização inválido.	更新清单无效。
+Link de atualização inválido ou indisponível para esta plataforma.	更新链接无效或不适用于此平台。
+OrbisExtract não conseguiu iniciar a interface	OrbisExtract 无法启动界面
+OrbisExtract — erro de inicialização	OrbisExtract — 启动错误
+Pacote selecionado:	已选择的包：
+Destino selecionado:	已选择的目标：
+Aviso ao abrir o seletor de pacotes:	打开包选择器时出现警告：
+Aviso ao abrir o seletor de pastas:	打开文件夹选择器时出现警告：
+Aviso ao ler metadados:	读取元数据时出现警告：
+Iniciando extração. Pacote:	开始提取。包：
+Passcode: não utilizado nesta versão.	通行码：此版本不使用。
+Lendo o PKG selecionado diretamente, sem copiá-lo.	正在直接读取所选 PKG，不进行复制。
+O provedor não permite acesso aleatório; preparando uma cópia temporária necessária para leitura.	提供程序不支持随机访问；正在准备读取所需的临时副本。
+Falha ao acessar destino:	无法访问目标：
+Extração concluída. Arquivos:	提取完成。文件数：
+Processo de extração finalizado.	提取过程已结束。
+Pasta '	文件夹 '
+Criando diretório de saída:	正在创建输出目录：
+Criando arquivo temporário:	正在创建临时文件：
+Caminho interno inseguro:	不安全的内部路径：
+O provedor de armazenamento não forneceu a pasta de destino.	存储提供程序未提供目标文件夹。
+Pasta pai inválida ao criar '	创建时父文件夹无效：'
+O provedor de armazenamento não conseguiu abrir nem criar o diretório '	存储提供程序无法打开或创建目录 '
+Pasta de destino inválida para '	以下项目的目标文件夹无效：'
+O provedor de armazenamento não criou o arquivo de destino para '	存储提供程序未为以下项目创建目标文件：'
+Não foi possível abrir o arquivo temporário para escrita: '	无法以写入方式打开临时文件：'
+Arquivo temporário de destino inválido.	目标临时文件无效。
+O arquivo já existe:	文件已存在：
+Retomar e verificar arquivos existentes	继续并验证已有文件
+Extrair somente o update?	仅提取更新？
+Só os arquivos do update serão extraídos. Isso não instala a atualização nem gera o jogo completo.	只会提取更新文件。这不会安装更新，也不会生成完整的游戏。
+Extrair só o update	仅提取更新
+Extraindo somente os arquivos do update.	正在仅提取更新文件。
+Verificando	正在验证
+Arquivo existente diferente do PKG:	现有文件与 PKG 不同：
+Espaço insuficiente no destino.	目标空间不足。
+Uma pasta ocupa o caminho do arquivo:	有文件夹占用了该文件的路径：
+Corpo fora dos limites do PKG.	正文超出 PKG 范围。
+Este destino não permite verificar arquivos existentes.	此目标不支持验证已有文件。
+Destino local recebeu um temporário inválido.	本地目标收到了无效的临时文件。
+• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• 采用 flugel.dev 字体的新设计、日志与设置专属页面、性能监测以及 12 种语言。
+Nenhum PKG pôde ser preparado.	没有可准备的 PKG。
+O provedor alterou o nome da pasta '	提供程序重命名了文件夹 '
+Não foi possível remover a pasta temporária:	无法删除临时文件夹：
+O provedor alterou o nome de '	提供程序重命名了 '
+Um arquivo ocupa o caminho da pasta '	有文件占用了文件夹路径 '
+disponível:	可用：
+O OrbisExtract é distribuído sob a Licença Pública Geral GNU, somente versão 3.	OrbisExtract 仅依据 GNU 通用公共许可证第 3 版分发。
+Registro	日志
+Update	更新
