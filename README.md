@@ -42,7 +42,7 @@ Besides that:
 | Linux x64 | AppImage |
 | Android 7.0+ | APK |
 
-The Windows installer is per user, does not ask for administrator rights and carries everything the app needs, so there is no separate .NET to install.
+The Windows installer updates an existing installation in place and carries everything the app needs, so there is no separate .NET to install. It asks for administrator rights, as installing under Program Files requires.
 
 [Website](https://flugeru.github.io/OrbisExtract/en.html) · [Support](https://flugeru.github.io/OrbisExtract/support-en.html) · [Privacy](https://flugeru.github.io/OrbisExtract/privacy-policy-en.html) · [Terms](https://flugeru.github.io/OrbisExtract/terms-en.html)
 
@@ -88,7 +88,7 @@ python tests/check_android_updates.py
 | Output | Command |
 |---|---|
 | Windows | `powershell -ExecutionPolicy Bypass -File scripts/publish-windows.ps1` |
-| Windows installer | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (needs Rust with MSVC and the Windows SDK, and publishes the app first) |
+| Windows installer | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (needs Inno Setup 6 and publishes the app first; the older Rust installer is `scripts/build-installer-rust.ps1`) |
 | Linux | `bash scripts/publish-linux.sh` |
 | AppImage, after the Linux build | `bash scripts/build-appimage.sh` (needs `appimagetool`) |
 | Android | `bash scripts/publish-android.sh` |
@@ -109,5 +109,9 @@ VirusTotal reports for the [1.0.5 release](https://github.com/flugeru/OrbisExtra
 - The interface uses Familjen Grotesk (SIL OFL).
 
 The project is licensed under [GPL-3.0-only](LICENSE). See also the [third-party notices](THIRD-PARTY-NOTICES.md) and the [prior MIT notice](PRIOR-MIT-LICENSE-NOTICE.md).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). Read the full [code signing policy](CODE_SIGNING_POLICY.md): what is signed, who approves a release, and the privacy policy. The first signed release has not been published yet.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

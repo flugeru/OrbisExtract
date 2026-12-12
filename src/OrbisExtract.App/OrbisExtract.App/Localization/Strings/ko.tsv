@@ -200,7 +200,7 @@ Uma pasta ocupa o caminho do arquivo:	폴더가 파일 경로를 차지하고 �
 Corpo fora dos limites do PKG.	본문이 PKG 범위를 벗어났습니다.
 Este destino não permite verificar arquivos existentes.	이 대상에서는 기존 파일을 검증할 수 없습니다.
 Destino local recebeu um temporário inválido.	로컬 대상이 올바르지 않은 임시 파일을 받았습니다.
-• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• flugel.dev 글꼴을 사용한 새 디자인, 기록·설정 전용 화면, 성능 측정기, 12개 언어 지원.
+• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas.	• 새 디자인, 기록·설정 전용 화면, 성능 측정기, 12개 언어 지원.
 Nenhum PKG pôde ser preparado.	준비된 PKG가 없습니다.
 O provedor alterou o nome da pasta '	제공자가 폴더 이름을 변경했습니다: '
 Não foi possível remover a pasta temporária:	임시 폴더를 삭제할 수 없습니다:

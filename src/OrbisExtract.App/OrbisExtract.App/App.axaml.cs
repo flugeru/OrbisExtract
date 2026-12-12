@@ -278,6 +278,7 @@ public sealed class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         UiTheme.Apply(UiTheme.Current.Id, persist: false);
+        UiTheme.ApplyFont(Localization.AppLanguage.Code);
         try
         {
             var mainView = new MainView();

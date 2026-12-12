@@ -200,7 +200,7 @@ Uma pasta ocupa o caminho do arquivo:	フォルダーがファイルのパスを
 Corpo fora dos limites do PKG.	本体がPKGの範囲外です。
 Este destino não permite verificar arquivos existentes.	この展開先では既存ファイルを検証できません。
 Destino local recebeu um temporário inválido.	ローカルの展開先が無効な一時ファイルを受け取りました。
-• Novo visual com a fonte do flugel.dev, telas de registro e configurações, medidor de desempenho e 12 idiomas.	• flugel.devのフォントを使った新デザイン、ログと設定の専用画面、パフォーマンスメーター、12言語に対応。
+• Novo visual, telas próprias de registro e configurações, medidor de desempenho e 12 idiomas.	• 新しいデザイン、ログと設定の専用画面、パフォーマンスメーター、12言語に対応。
 Nenhum PKG pôde ser preparado.	準備できたPKGがありませんでした。
 O provedor alterou o nome da pasta '	プロバイダーがフォルダー名を変更しました: '
 Não foi possível remover a pasta temporária:	一時フォルダーを削除できませんでした:

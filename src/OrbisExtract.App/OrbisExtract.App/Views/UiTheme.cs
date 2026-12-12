@@ -164,6 +164,28 @@ public static class UiTheme
         return brush;
     }
 
+    private const string SystemFonts = "Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Malgun Gothic, Noto Sans, sans-serif";
+
+    /// <summary>
+    /// Familjen Grotesk cobre só o alfabeto latino. Para japonês, chinês e coreano o app leva fontes
+    /// reduzidas aos caracteres que usa, porque o Android não escolhe sozinho uma fonte CJK para o texto
+    /// do app. A ordem muda com o idioma, para os ideogramas comuns saírem com o desenho da língua certa.
+    /// </summary>
+    public static void ApplyFont(string languageCode)
+    {
+        if (Application.Current is not { } app) return;
+        string[] order = languageCode switch
+        {
+            "zh" => ["SC", "JA", "KO"],
+            "ko" => ["KO", "JA", "SC"],
+            _ => ["JA", "SC", "KO"],
+        };
+        var stack = "avares://OrbisExtract.App/Assets/Fonts#Familjen Grotesk, " + string.Join(", ", order.Select(code => $"avares://OrbisExtract.App/Assets/Fonts#Orbis Sans {code}")) + ", " + SystemFonts;
+        var family = FontFamily.Parse(stack);
+        app.Resources["AppFont"] = family;
+        app.Resources["ContentControlThemeFontFamily"] = family;
+    }
+
     public static void Apply(string id, bool persist = true)
     {
         var theme = Themes.FirstOrDefault(t => t.Id == id) ?? Themes[0];

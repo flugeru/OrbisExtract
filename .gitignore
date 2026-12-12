@@ -40,3 +40,7 @@ Desktop.ini
 
 # Instalador (Rust)
 /installer/target/
+
+# Imagens do assistente do Inno Setup, geradas por packaging/windows/generate-wizard-image.ps1
+packaging/windows/wizard-*.bmp
+packaging/windows/wizard-*.png

@@ -42,7 +42,7 @@ Fora isso:
 | Linux x64 | AppImage |
 | Android 7.0+ | APK |
 
-O instalador do Windows é por usuário, não pede direitos de administrador e leva tudo o que o app precisa, então não há .NET separado para instalar.
+O instalador do Windows atualiza uma instalação existente no lugar e leva tudo o que o app precisa, então não há .NET separado para instalar. Ele pede direitos de administrador, como toda instalação em Arquivos de Programas.
 
 [Site](https://flugeru.github.io/OrbisExtract/) · [Suporte](https://flugeru.github.io/OrbisExtract/support.html) · [Privacidade](https://flugeru.github.io/OrbisExtract/privacy-policy.html) · [Termos](https://flugeru.github.io/OrbisExtract/terms.html)
 
@@ -88,7 +88,7 @@ python tests/check_android_updates.py
 | Saída | Comando |
 |---|---|
 | Windows | `powershell -ExecutionPolicy Bypass -File scripts/publish-windows.ps1` |
-| Instalador do Windows | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (precisa de Rust com MSVC e do SDK do Windows, e publica o app antes) |
+| Instalador do Windows | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (precisa do Inno Setup 6 e publica o app antes; o instalador antigo em Rust é `scripts/build-installer-rust.ps1`) |
 | Linux | `bash scripts/publish-linux.sh` |
 | AppImage, depois do build Linux | `bash scripts/build-appimage.sh` (precisa do `appimagetool`) |
 | Android | `bash scripts/publish-android.sh` |
@@ -109,5 +109,9 @@ Relatórios do VirusTotal dos arquivos da [versão 1.0.5](https://github.com/flu
 - A interface usa a fonte Familjen Grotesk (SIL OFL).
 
 O projeto é licenciado sob [GPL-3.0-only](LICENSE). Veja também os [avisos de terceiros](THIRD-PARTY-NOTICES.md) e o [aviso da licença MIT anterior](PRIOR-MIT-LICENSE-NOTICE.md).
+
+## Política de assinatura de código
+
+Assinatura de código gratuita fornecida pela [SignPath.io](https://signpath.io), certificado da [SignPath Foundation](https://signpath.org). Veja a [política de assinatura de código](CODE_SIGNING_POLICY.md) completa (em inglês): o que é assinado, quem aprova uma versão e a política de privacidade. A primeira versão assinada ainda não foi publicada.
 
 [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)
