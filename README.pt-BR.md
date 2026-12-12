@@ -99,10 +99,10 @@ Relatórios do VirusTotal dos arquivos da [versão 1.0.8](https://github.com/flu
 
 | Arquivo | Relatório |
 |---|---|
-| Instalador Windows x64 (`.exe`) | [Ver relatório](https://www.virustotal.com/gui/file/d1a646e355ec9cf23d03a36ca1ed4d84ba68d95d5342eca31c6796254d766382) |
-| Portátil Windows x64 (`.zip`) | [Ver relatório](https://www.virustotal.com/gui/file/0f51c1a464dd0391acb36ebc1f3c3f91807d57efd6a2ca994f2bbff69adb8054) |
-| Linux x64 (`.AppImage`) | [Ver relatório](https://www.virustotal.com/gui/file/d03d1e72882ab6ceb558936ea60728f09275d0cf8da5424fd801cdc13219a405) |
-| Android (`.apk`) | [Ver relatório](https://www.virustotal.com/gui/file/3a708506fd60d563bb0778fa348e1b791a73a066ca6b1bf6af09c3661db5466b) |
+| Instalador Windows x64 (`.exe`) | [Ver relatório](https://www.virustotal.com/gui/file/2412c194bc6ebfc8da3a900cb9894b58689488872d4cc00cfa90f1fbf0e6e7e9) |
+| Portátil Windows x64 (`.zip`) | [Ver relatório](https://www.virustotal.com/gui/file/b3200a84f5abb6741e2e0e6d4323bfc315c718948f6e6baf55594228b15ab846) |
+| Linux x64 (`.AppImage`) | [Ver relatório](https://www.virustotal.com/gui/file/843cbb519a884bc9801697cec8e06d484c7683a02fc79437147961b3139a5371) |
+| Android (`.apk`) | [Ver relatório](https://www.virustotal.com/gui/file/87920b4cf3182c136c9045fc17426f21dc00d6a6f07d4ffa158a12b9c0a35bf5) |
 
 - [OpenOrbis/LibOrbisPkg](https://github.com/OpenOrbis/LibOrbisPkg) lê os pacotes. Está incluída com alterações locais em `vendor/LibOrbisPkg/`, sob LGPL-3.0.
 - [Avalonia UI](https://avaloniaui.net) desenha a interface (MIT).
