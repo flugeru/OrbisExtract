@@ -12,6 +12,8 @@ Selecione o jogo e os updates juntos e receba o jogo atualizado em uma pasta só
 
 [English](README.md) · Português (Brasil)
 
+<a href="https://flugel.dev/OrbisExtract/?lang=pt"><img src="assets/project-page.pt-BR.svg" alt="Página do projeto" height="54" /></a>
+
 <br>
 
 <img src="assets/screenshots/pt-BR/god-of-war-3-04-completed.png" alt="OrbisExtract depois de extrair God of War III Remastered com o patch v1.02" width="860" />
