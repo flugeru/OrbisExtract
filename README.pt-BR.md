@@ -110,8 +110,4 @@ Relatórios do VirusTotal dos arquivos da [versão 1.0.5](https://github.com/flu
 
 O projeto é licenciado sob [GPL-3.0-only](LICENSE). Veja também os [avisos de terceiros](THIRD-PARTY-NOTICES.md) e o [aviso da licença MIT anterior](PRIOR-MIT-LICENSE-NOTICE.md).
 
-## Política de assinatura de código
-
-Assinatura de código gratuita fornecida pela [SignPath.io](https://signpath.io), certificado da [SignPath Foundation](https://signpath.org). Veja a [política de assinatura de código](CODE_SIGNING_POLICY.md) completa (em inglês): o que é assinado, quem aprova uma versão e a política de privacidade. A primeira versão assinada ainda não foi publicada.
-
 [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)

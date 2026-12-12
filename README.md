@@ -110,8 +110,4 @@ VirusTotal reports for the [1.0.5 release](https://github.com/flugeru/OrbisExtra
 
 The project is licensed under [GPL-3.0-only](LICENSE). See also the [third-party notices](THIRD-PARTY-NOTICES.md) and the [prior MIT notice](PRIOR-MIT-LICENSE-NOTICE.md).
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). Read the full [code signing policy](CODE_SIGNING_POLICY.md): what is signed, who approves a release, and the privacy policy. The first signed release has not been published yet.
-
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
