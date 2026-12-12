@@ -1,6 +1,6 @@
 ﻿#Requires -Version 5.1
 # Monta o instalador do Windows (Rust, autodesenhado): publica o app, compila o desinstalador,
-# empacota tudo em tar.xz e embute o pacote no instalador. Precisa de Rust (MSVC) e do SDK do
+# empacota tudo em tar.xz e anexa o pacote ao final do instalador, como fazem Inno Setup e NSIS. Precisa de Rust (MSVC) e do SDK do
 # Windows (rc.exe).
 [CmdletBinding()]
 param([switch] $SkipPublish)
@@ -54,19 +54,25 @@ try {
     $size = & cargo run --quiet --release --manifest-path $manifest --target-dir (Join-Path $work 'pack') --example pack -- $stage $payload
     if ($LASTEXITCODE -ne 0) { throw 'Empacotamento falhou.' }
 
-    $env:ORBIS_PAYLOAD = $payload
-    $env:ORBIS_PAYLOAD_SIZE = "$size".Trim()
+    $env:ORBIS_SETUP = '1'
     Invoke-Checked 'cargo build (instalador)' {
         cargo build --profile installer --manifest-path $manifest --target-dir (Join-Path $work 'setup')
     }
 }
 finally {
     $env:RUSTFLAGS = $earlier
-    Remove-Item Env:ORBIS_PAYLOAD, Env:ORBIS_PAYLOAD_SIZE -ErrorAction SilentlyContinue
+    Remove-Item Env:ORBIS_SETUP -ErrorAction SilentlyContinue
 }
 
 $setup = Join-Path $outDir "OrbisExtract-Setup-$version-x64.exe"
 Copy-Item (Join-Path $work 'setup\installer\orbisextract-installer.exe') $setup -Force
+
+# O pacote vai depois do executável: [tar.xz]["ORBISPK1"][tamanho compactado u64][tamanho descompactado u64].
+$packed = [IO.File]::ReadAllBytes($payload)
+$trailer = [byte[]]([Text.Encoding]::ASCII.GetBytes('ORBISPK1') + [BitConverter]::GetBytes([uint64]$packed.LongLength) + [BitConverter]::GetBytes([uint64]("$size".Trim())))
+$stream = [IO.File]::Open($setup, [IO.FileMode]::Append, [IO.FileAccess]::Write)
+try { $stream.Write($packed, 0, $packed.Length); $stream.Write($trailer, 0, $trailer.Length) }
+finally { $stream.Dispose() }
 $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
 Set-Content -Path (Join-Path $outDir 'SHA256SUMS.txt') -Value "$hash  $(Split-Path $setup -Leaf)" -Encoding ascii
 Write-Host ("Instalador: {0} ({1:N1} MB)" -f $setup, ((Get-Item $setup).Length / 1MB))
