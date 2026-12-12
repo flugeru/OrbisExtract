@@ -13,7 +13,7 @@ How packages are read and extracted did not change in this version. This release
 - **Extraction log screen**, replacing the pop-up. One card per extraction with its result, date, duration, file count and size, an expandable report, counters at the top, a "Clear log" button that asks twice, and an empty state.
 - **Settings screen**, replacing the pop-ups for language and About. It holds the language, the theme, the About block (version, repository and author links, update check, license summary) and Esc goes back.
 - **Night theme**, darker than the default. Themes switch instantly from Settings and are remembered.
-- **Windows installer rewritten in Rust**, replacing Inno Setup. It installs for the current user without asking for administrator rights, carries the .NET runtime so nothing else has to be installed, can add a desktop shortcut, includes an uninstaller and speaks the same 12 languages, chosen from the Windows language. If an older Inno Setup install is found, the new one is installed next to it and the old one is left alone.
+- **New look for the Windows installer.** Still built with Inno Setup, now with the OrbisExtract mark in the wizard, a dark theme, and the same 12 languages as the app, chosen from the Windows language. It updates an existing installation in place, carries the .NET runtime so nothing else has to be installed, and offers a desktop shortcut.
 
 ### Changed
 
@@ -25,7 +25,7 @@ How packages are read and extracted did not change in this version. This release
 - **Motion:** short entrance animations for screens and cards, and a progress bar that glides instead of jumping. Everything is skipped when Windows has animation effects turned off.
 - **First launch:** the window opens sized to fit the screen and centered. If the screen is too small, it opens maximized.
 - **Title bar** shows the app icon next to the name.
-- **Smaller downloads:** the Windows build went from 201 MB to 99 MB by dropping debug symbols and unused language resources, and the installer is about 30 MB (it was 51 MB).
+- **Smaller downloads:** the Windows build went from 201 MB to 99 MB by dropping debug symbols and unused language resources, and the installer is about 33 MB (it was 51 MB).
 
 ### Fixed
 
@@ -33,5 +33,4 @@ How packages are read and extracted did not change in this version. This release
 
 ### Removed
 
-- The Inno Setup script and its wizard image generator.
 - The Inter font package.

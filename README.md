@@ -42,7 +42,7 @@ Besides that:
 | Linux x64 | AppImage |
 | Android 7.0+ | APK |
 
-The Windows installer is per user, does not ask for administrator rights and carries everything the app needs, so there is no separate .NET to install.
+The Windows installer updates an existing installation in place and carries everything the app needs, so there is no separate .NET to install. It asks for administrator rights, as installing under Program Files requires.
 
 [Website](https://flugeru.github.io/OrbisExtract/en.html) · [Support](https://flugeru.github.io/OrbisExtract/support-en.html) · [Privacy](https://flugeru.github.io/OrbisExtract/privacy-policy-en.html) · [Terms](https://flugeru.github.io/OrbisExtract/terms-en.html)
 
@@ -88,7 +88,7 @@ python tests/check_android_updates.py
 | Output | Command |
 |---|---|
 | Windows | `powershell -ExecutionPolicy Bypass -File scripts/publish-windows.ps1` |
-| Windows installer | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (needs Rust with MSVC and the Windows SDK, and publishes the app first) |
+| Windows installer | `powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1` (needs Inno Setup 6 and publishes the app first; the older Rust installer is `scripts/build-installer-rust.ps1`) |
 | Linux | `bash scripts/publish-linux.sh` |
 | AppImage, after the Linux build | `bash scripts/build-appimage.sh` (needs `appimagetool`) |
 | Android | `bash scripts/publish-android.sh` |

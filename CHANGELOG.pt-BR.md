@@ -13,7 +13,7 @@ A leitura e a extração dos pacotes não mudaram nesta versão. Esta versão tr
 - **Tela de registro de extrações**, no lugar da janela suspensa. Um cartão por extração com resultado, data, duração, quantidade de arquivos e tamanho, relatório que expande, contadores no topo, botão "Limpar registro" com confirmação em dois toques e um estado vazio.
 - **Tela de configurações**, no lugar das janelas de idioma e Sobre. Reúne o idioma, o tema e o bloco Sobre (versão, links do repositório e do autor, verificação de atualização e resumo da licença). O Esc volta.
 - **Tema Noite**, mais escuro que o padrão. Os temas trocam na hora, em Configurações, e ficam salvos.
-- **Instalador do Windows refeito em Rust**, no lugar do Inno Setup. Instala só para o usuário atual, sem pedir administrador, leva o .NET junto para não ser preciso instalar mais nada, pode criar atalho na área de trabalho, inclui desinstalador e fala os mesmos 12 idiomas, escolhidos pelo idioma do Windows. Se houver uma instalação antiga feita pelo Inno Setup, a nova é instalada ao lado e a antiga não é mexida.
+- **Novo visual para o instalador do Windows.** Continua feito com o Inno Setup, agora com a marca do OrbisExtract no assistente, tema escuro e os mesmos 12 idiomas do app, escolhidos pelo idioma do Windows. Atualiza uma instalação existente no lugar, leva o .NET junto para não ser preciso instalar mais nada e oferece atalho na área de trabalho.
 
 ### Mudou
 
@@ -25,7 +25,7 @@ A leitura e a extração dos pacotes não mudaram nesta versão. Esta versão tr
 - **Movimento:** animações curtas de entrada para telas e cartões, e uma barra de progresso que desliza em vez de pular. Tudo é dispensado quando o Windows está com os efeitos de animação desligados.
 - **Primeira abertura:** a janela abre do tamanho da tela e centralizada. Se a tela for pequena demais, abre maximizada.
 - **Barra de título** com o ícone do app ao lado do nome.
-- **Downloads menores:** a versão do Windows caiu de 201 MB para 99 MB sem símbolos de depuração e sem recursos de idioma que não são usados, e o instalador tem cerca de 30 MB (eram 51 MB).
+- **Downloads menores:** a versão do Windows caiu de 201 MB para 99 MB sem símbolos de depuração e sem recursos de idioma que não são usados, e o instalador tem cerca de 33 MB (eram 51 MB).
 
 ### Corrigido
 
@@ -33,5 +33,4 @@ A leitura e a extração dos pacotes não mudaram nesta versão. Esta versão tr
 
 ### Removido
 
-- O script do Inno Setup e o gerador de imagem do assistente.
 - O pacote da fonte Inter.
