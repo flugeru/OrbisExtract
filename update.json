@@ -1,20 +1,22 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "releaseNotes": [
-    "Android: extração muito mais rápida em pastas escolhidas pelo seletor do sistema, notificação de progresso que continua em segundo plano e aviso sonoro ao terminar."
+    "Android: corrigida falha ao retomar extrações de um único PKG em subpastas já existentes e o botão Voltar no diálogo de update avulso.",
+    "Interface: corrigidas as barras de comparação em Configurações para idiomas com vírgula decimal e a contagem de falhas no registro de extrações."
   ],
   "releaseNotesEn": [
-    "Android: much faster extraction into folders chosen with the system picker, a progress notification that keeps updating in the background, and a sound when it finishes."
+    "Android: fixed a crash when resuming a single-PKG extraction inside existing subfolders and Back navigation on the standalone-update dialog.",
+    "Interface: fixed the Settings comparison bars on comma-decimal locales and failed extraction counts in the extraction log."
   ],
   "androidPlayUrl": "https://play.google.com/store/apps/details?id=com.flugel.orbisextract",
-  "androidGithubUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
-  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
-  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8",
+  "androidGithubUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.9",
+  "windowsUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.9",
+  "linuxUrl": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.9",
   "androidGithub": {
     "published": true,
-    "version": "1.0.8",
-    "versionCode": 1080397,
-    "url": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.8"
+    "version": "1.0.9",
+    "versionCode": 1090400,
+    "url": "https://github.com/flugeru/OrbisExtract/releases/tag/1.0.9"
   },
   "androidPlay": {
     "published": false,
