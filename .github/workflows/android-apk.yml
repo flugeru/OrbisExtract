@@ -29,7 +29,7 @@ on:
       - 'Directory.*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -171,27 +171,23 @@ jobs:
           "$AAPT" dump badging artifacts/release/OrbisExtract.apk >/dev/null
           ls -lh artifacts/release/OrbisExtract.apk
 
-      - name: Upload APK and metadata to tmpfiles.org
+      - name: Upload APK and metadata to draft release 1.0.9
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          upload() {
-            local file="$1"
-            local sha
-            sha="$(sha256sum "$file" | cut -d ' ' -f 1)"
-            local resp url dl
-            resp="$(curl -fsS --retry 3 --retry-delay 5 -F "file=@${file}" https://tmpfiles.org/api/v1/upload)"
-            dl="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="success", d; print(d["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1))' "$resp")"
-            echo "FILE: $(basename "$file") | SHA256: $sha | URL: $dl"
-            echo "| \`$(basename "$file")\` | \`$sha\` | $dl |" >> "$GITHUB_STEP_SUMMARY"
-          }
           cp artifacts/release/OrbisExtract.apk "artifacts/release/OrbisExtract-1.0.9-signed.apk"
-          echo "### Android APK (tmpfiles.org — expires in 60 min)" >> "$GITHUB_STEP_SUMMARY"
-          echo "| File | SHA-256 | Download |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          upload "artifacts/release/OrbisExtract-1.0.9-signed.apk"
-          upload "artifacts/release/signing-certificate.txt"
-          upload "artifacts/release/package-info.txt"
+          gh release view 1.0.9 >/dev/null 2>&1 || gh release create 1.0.9 --draft --title "OrbisExtract 1.0.9" --notes "Draft build from run ${{ github.run_id }}" || true
+          gh release upload 1.0.9 \
+            "artifacts/release/OrbisExtract-1.0.9-signed.apk" \
+            "artifacts/release/signing-certificate.txt" \
+            "artifacts/release/package-info.txt" \
+            --clobber
+          echo "### Android APK (Draft Release 1.0.9)" >> "$GITHUB_STEP_SUMMARY"
+          for f in "artifacts/release/OrbisExtract-1.0.9-signed.apk" "artifacts/release/signing-certificate.txt" "artifacts/release/package-info.txt"; do
+            echo "- \`$(basename "$f")\`: \`$(sha256sum "$f" | cut -d ' ' -f 1)\`" >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: Remove runner signing key
         if: always()
@@ -254,8 +250,10 @@ jobs:
           Write-Output ("Instalador: " + $setup.Name + " (" + [math]::Round($setup.Length/1MB,1) + " MB)")
           if ($setup.Length -lt 1MB) { throw "Instalador suspeito (pequeno demais)" }
 
-      - name: Package portable ZIP and upload Windows builds to tmpfiles.org
+      - name: Package portable ZIP and upload Windows builds to draft release 1.0.9
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $setup = Get-Item artifacts/installer/*.exe | Select-Object -First 1
@@ -264,18 +262,18 @@ jobs:
           $zipOut = "artifacts/OrbisExtract-1.0.9-windows-x64-portable.zip"
           Compress-Archive -Path "artifacts/windows/*" -DestinationPath $zipOut -CompressionLevel Optimal -Force
 
-          Add-Content $env:GITHUB_STEP_SUMMARY "### Windows x64 (tmpfiles.org — expires in 60 min)"
-          Add-Content $env:GITHUB_STEP_SUMMARY "| File | SHA-256 | Download |"
-          Add-Content $env:GITHUB_STEP_SUMMARY "|---|---|---|"
+          gh release view 1.0.9 *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create 1.0.9 --draft --title "OrbisExtract 1.0.9" --notes "Draft build from run ${{ github.run_id }}" *> $null
+          }
+          gh release upload 1.0.9 $setupOut $zipOut --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed" }
 
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Windows x64 (Draft Release 1.0.9)"
           foreach ($path in @($setupOut, $zipOut)) {
             $sha = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
-            $resp = curl.exe -fsS --retry 3 --retry-delay 5 -F "file=@$path" https://tmpfiles.org/api/v1/upload | ConvertFrom-Json
-            if ($resp.status -ne 'success') { throw "tmpfiles upload failed for $path" }
-            $dl = $resp.data.url -replace 'tmpfiles\.org/', 'tmpfiles.org/dl/'
             $name = Split-Path $path -Leaf
-            Write-Output "FILE: $name | SHA256: $sha | URL: $dl"
-            Add-Content $env:GITHUB_STEP_SUMMARY "| ``$name`` | ``$sha`` | $dl |"
+            Add-Content $env:GITHUB_STEP_SUMMARY "- ``$name``: ``$sha``"
           }
 
   build-appimage:
@@ -333,17 +331,16 @@ jobs:
           head -n 3 squashfs-root/AppRun
           rm -rf squashfs-root
 
-      - name: Upload AppImage to tmpfiles.org
+      - name: Upload AppImage to draft release 1.0.9
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           out="artifacts/OrbisExtract-1.0.9-x86_64.AppImage"
           cp artifacts/OrbisExtract-x86_64.AppImage "$out"
           sha="$(sha256sum "$out" | cut -d ' ' -f 1)"
-          resp="$(curl -fsS --retry 3 --retry-delay 5 -F "file=@${out}" https://tmpfiles.org/api/v1/upload)"
-          dl="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="success", d; print(d["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1))' "$resp")"
-          echo "FILE: $(basename "$out") | SHA256: $sha | URL: $dl"
-          echo "### Linux AppImage (tmpfiles.org — expires in 60 min)" >> "$GITHUB_STEP_SUMMARY"
-          echo "| File | SHA-256 | Download |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| \`$(basename "$out")\` | \`$sha\` | $dl |" >> "$GITHUB_STEP_SUMMARY"
+          gh release view 1.0.9 >/dev/null 2>&1 || gh release create 1.0.9 --draft --title "OrbisExtract 1.0.9" --notes "Draft build from run ${{ github.run_id }}" || true
+          gh release upload 1.0.9 "$out" --clobber
+          echo "### Linux AppImage (Draft Release 1.0.9)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`$(basename "$out")\`: \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
