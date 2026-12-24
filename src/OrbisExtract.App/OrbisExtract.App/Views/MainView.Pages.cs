@@ -92,6 +92,7 @@ public sealed partial class MainView
 
     private bool HandleBack()
     {
+        if (_standaloneUpdateOverlay.IsVisible) { _standaloneUpdateDecision?.TrySetResult(false); return true; }
         if (_updateOverlay.IsVisible) { _updateOverlay.IsVisible = false; return true; }
         if (_screen != Screen.Main) { Navigate(Screen.Main); return true; }
         return false;
@@ -203,7 +204,7 @@ public sealed partial class MainView
         }
 
         var completed = entries.Count(entry => entry.Result == "Concluído");
-        var failed = entries.Count(entry => entry.Result == "Concluído com falhas");
+        var failed = entries.Count(entry => entry.Result is "Concluído com falhas" or "Falha na extração");
         var cancelled = entries.Count(entry => entry.Result == "Cancelado");
         AddStat(entries.Count, "extrações", UiTheme.TextPrimary);
         if (completed > 0) AddStat(completed, "concluídas", UiTheme.Success);
@@ -363,7 +364,15 @@ public sealed partial class MainView
     {
         Control Row(string size, double ratio, string time)
         {
-            var bar = new Grid { ColumnDefinitions = new ColumnDefinitions($"{ratio:0.###}*,{1 - ratio:0.###}*"), VerticalAlignment = VerticalAlignment.Center };
+            var bar = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions
+                {
+                    new ColumnDefinition(ratio, GridUnitType.Star),
+                    new ColumnDefinition(1 - ratio, GridUnitType.Star)
+                },
+                VerticalAlignment = VerticalAlignment.Center
+            };
             bar.Children.Add(new Border { Height = 6, CornerRadius = new CornerRadius(3), Background = UiTheme.Brush(UiTheme.Progress) });
             var row = new Grid { ColumnDefinitions = new ColumnDefinitions("56,*,64"), ColumnSpacing = 12 };
             row.Children.Add(UiTheme.Text(size, 13, UiTheme.TextPrimary));

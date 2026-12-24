@@ -2,6 +2,18 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.0.9
+
+Esta versão corrige uma falha ao retomar extrações no Android e pequenos ajustes de interface introduzidos na 1.0.8.
+
+### Corrigido
+
+- **Android:** retomar a extração de um único PKG com "Retomar e verificar arquivos existentes" falhava com `KeyNotFoundException` ao gravar arquivos pendentes em subpastas já existentes.
+- **Android:** pressionar Voltar com o diálogo de confirmação de update avulso aberto minimizava o app em vez de fechar o diálogo.
+- **Configurações:** as barras de comparação de 5 GB e 20 GB em **Como funciona a extração** ficavam com largura zero em idiomas que usam vírgula como separador decimal (incluindo português, espanhol, francês, alemão, italiano, russo, turco e indonésio).
+- **Registro de extrações:** extrações com falha total (`Falha na extração`) agora entram na contagem dos cartões de resumo.
+- **Notificações no Android:** o temporizador de progresso em segundo plano agora é interrompido antes da notificação final de conclusão, cancelamento ou erro.
+
 ## 1.0.8
 
 Esta versão corrige a extração lenta no Android.

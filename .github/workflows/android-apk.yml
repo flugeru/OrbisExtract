@@ -115,7 +115,7 @@ jobs:
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$HOME/.local/share/orbisextract-signing/development.jks"
           keytool -list -keystore "$HOME/.local/share/orbisextract-signing/development.jks" \
             -alias androiddebugkey -storepass android >/dev/null
-          echo "APK_VERSION_CODE=$((1080000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "APK_VERSION_CODE=$((1090000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
       - name: Publish signed development APK
         run: >-
@@ -171,13 +171,27 @@ jobs:
           "$AAPT" dump badging artifacts/release/OrbisExtract.apk >/dev/null
           ls -lh artifacts/release/OrbisExtract.apk
 
-      - name: Upload installable APK only
-        uses: actions/upload-artifact@v7
-        with:
-          name: OrbisExtract-Android-APK
-          path: artifacts/release/*
-          if-no-files-found: error
-          retention-days: 14
+      - name: Upload APK and metadata to tmpfiles.org
+        shell: bash
+        run: |
+          set -euo pipefail
+          upload() {
+            local file="$1"
+            local sha
+            sha="$(sha256sum "$file" | cut -d ' ' -f 1)"
+            local resp url dl
+            resp="$(curl -fsS --retry 3 --retry-delay 5 -F "file=@${file}" https://tmpfiles.org/api/v1/upload)"
+            dl="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="success", d; print(d["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1))' "$resp")"
+            echo "FILE: $(basename "$file") | SHA256: $sha | URL: $dl"
+            echo "| \`$(basename "$file")\` | \`$sha\` | $dl |" >> "$GITHUB_STEP_SUMMARY"
+          }
+          cp artifacts/release/OrbisExtract.apk "artifacts/release/OrbisExtract-1.0.9-signed.apk"
+          echo "### Android APK (tmpfiles.org — expires in 60 min)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| File | SHA-256 | Download |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          upload "artifacts/release/OrbisExtract-1.0.9-signed.apk"
+          upload "artifacts/release/signing-certificate.txt"
+          upload "artifacts/release/package-info.txt"
 
       - name: Remove runner signing key
         if: always()
@@ -240,21 +254,29 @@ jobs:
           Write-Output ("Instalador: " + $setup.Name + " (" + [math]::Round($setup.Length/1MB,1) + " MB)")
           if ($setup.Length -lt 1MB) { throw "Instalador suspeito (pequeno demais)" }
 
-      - name: Upload Windows installer
-        uses: actions/upload-artifact@v7
-        with:
-          name: orbisextract-windows-setup
-          path: artifacts/installer/*.exe
-          if-no-files-found: error
-          retention-days: 14
+      - name: Package portable ZIP and upload Windows builds to tmpfiles.org
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-Item artifacts/installer/*.exe | Select-Object -First 1
+          $setupOut = "artifacts/OrbisExtract-1.0.9-windows-x64-setup.exe"
+          Copy-Item $setup.FullName $setupOut -Force
+          $zipOut = "artifacts/OrbisExtract-1.0.9-windows-x64-portable.zip"
+          Compress-Archive -Path "artifacts/windows/*" -DestinationPath $zipOut -CompressionLevel Optimal -Force
 
-      - name: Upload Windows artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: orbisextract-windows-exe
-          path: artifacts/windows/**
-          if-no-files-found: error
-          retention-days: 14
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Windows x64 (tmpfiles.org — expires in 60 min)"
+          Add-Content $env:GITHUB_STEP_SUMMARY "| File | SHA-256 | Download |"
+          Add-Content $env:GITHUB_STEP_SUMMARY "|---|---|---|"
+
+          foreach ($path in @($setupOut, $zipOut)) {
+            $sha = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
+            $resp = curl.exe -fsS --retry 3 --retry-delay 5 -F "file=@$path" https://tmpfiles.org/api/v1/upload | ConvertFrom-Json
+            if ($resp.status -ne 'success') { throw "tmpfiles upload failed for $path" }
+            $dl = $resp.data.url -replace 'tmpfiles\.org/', 'tmpfiles.org/dl/'
+            $name = Split-Path $path -Leaf
+            Write-Output "FILE: $name | SHA256: $sha | URL: $dl"
+            Add-Content $env:GITHUB_STEP_SUMMARY "| ``$name`` | ``$sha`` | $dl |"
+          }
 
   build-appimage:
     if: ${{ !inputs.android_only }}
@@ -311,10 +333,17 @@ jobs:
           head -n 3 squashfs-root/AppRun
           rm -rf squashfs-root
 
-      - name: Upload AppImage artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: orbisextract-linux-appimage
-          path: artifacts/OrbisExtract-x86_64.AppImage
-          if-no-files-found: error
-          retention-days: 14
+      - name: Upload AppImage to tmpfiles.org
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="artifacts/OrbisExtract-1.0.9-x86_64.AppImage"
+          cp artifacts/OrbisExtract-x86_64.AppImage "$out"
+          sha="$(sha256sum "$out" | cut -d ' ' -f 1)"
+          resp="$(curl -fsS --retry 3 --retry-delay 5 -F "file=@${out}" https://tmpfiles.org/api/v1/upload)"
+          dl="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="success", d; print(d["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1))' "$resp")"
+          echo "FILE: $(basename "$out") | SHA256: $sha | URL: $dl"
+          echo "### Linux AppImage (tmpfiles.org — expires in 60 min)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| File | SHA-256 | Download |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| \`$(basename "$out")\` | \`$sha\` | $dl |" >> "$GITHUB_STEP_SUMMARY"

@@ -3,7 +3,7 @@
 ; Para olhar o assistente sem pedir administrador: ISCC /DUiTest ...
 
 #ifndef AppVersion
-  #define AppVersion "1.0.8"
+  #define AppVersion "1.0.9"
 #endif
 
 #define AppName "OrbisExtract"

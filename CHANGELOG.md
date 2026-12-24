@@ -2,6 +2,18 @@
 
 Português (Brasil): [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md)
 
+## 1.0.9
+
+This release fixes a crash when resuming an extraction on Android and small interface issues introduced in 1.0.8.
+
+### Fixed
+
+- **Android:** resuming a single-PKG extraction with "Resume and verify existing files" crashed with a `KeyNotFoundException` when writing pending files inside already-existing folders.
+- **Android:** pressing Back while the standalone-update confirmation dialog was open sent the app to the background instead of closing the dialog.
+- **Settings:** the 5 GB and 20 GB comparison bars in **How extraction works** rendered at zero width on locales that use a comma as the decimal separator (such as Portuguese, Spanish, French, German, Italian, Russian, Turkish and Indonesian).
+- **Extraction log:** failed extractions (`Falha na extração`) are now counted in the summary chips.
+- **Android notifications:** stop the background progress timer before posting the completion, cancellation or error notification to avoid a late progress tick.
+
 ## 1.0.8
 
 This release fixes slow extraction on Android.

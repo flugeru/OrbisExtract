@@ -102,7 +102,7 @@ notes = notes_path.read_text(encoding='utf-8')
 for note_line in notes.splitlines():
     report = re.search(r'virustotal\.com/gui/file/([a-f0-9]{64})', note_line)
     if report:
-        asset_name = re.search(r'\[\x60([^\x60]+)\x60\]', note_line).group(1)
+        asset_name = re.search(r'`([^`]+)`', note_line).group(1)
         assert hashlib.sha256((out / asset_name).read_bytes()).hexdigest() == report.group(1), asset_name
 notes += f'\n\nBuild: [{run_id}]({run["html_url"]}) · Commit: `{source_sha}`\n'
 final_notes = root / 'release-notes.md'

@@ -1235,20 +1235,23 @@ public sealed partial class MainView : UserControl
             }
             SetLocalized(_stateTitle, () => AppLanguage.Text(historyResult));
             SetLocalized(_counter, () => $"{historyFiles:N0} {AppLanguage.Text("arquivos processados")} · {FormatSize((ulong)historyBytes)}");
+            var duration = _clock.Elapsed.ToString(@"hh\:mm\:ss");
             if (failures == 0)
             {
-                var duration = _clock.Elapsed.ToString(@"hh\:mm\:ss");
+                notificationClock.Change(Timeout.Infinite, Timeout.Infinite);
                 SetBanner(() => $"{AppLanguage.Text("Extração concluída com sucesso em")} {duration}.", UiTheme.Success);
                 AppNotificationHelper.CompleteExtraction(historyFiles, historyBytes);
             }
             else
             {
+                notificationClock.Change(Timeout.Infinite, Timeout.Infinite);
                 ShowBanner("Alguns PKGs não foram extraídos. Veja o log.", UiTheme.Warning);
                 AppNotificationHelper.ShowError(AppLanguage.Text("Alguns PKGs não foram extraídos. Veja o log."));
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
+            notificationClock.Change(Timeout.Infinite, Timeout.Infinite);
             historyResult = "Cancelado";
             _progress.IsIndeterminate = false;
             SetLocalized(_stateTitle, () => AppLanguage.Text("Cancelado"));
@@ -1260,6 +1263,7 @@ public sealed partial class MainView : UserControl
         }
         catch (Exception ex)
         {
+            notificationClock.Change(Timeout.Infinite, Timeout.Infinite);
             _progress.IsIndeterminate = false;
             SetLocalized(_stateTitle, () => AppLanguage.Text("Falha na extração"));
             SetLocalized(_counter, () => AppLanguage.Text("Veja o log detalhado para mais informações."));
@@ -1270,6 +1274,7 @@ public sealed partial class MainView : UserControl
         }
         finally
         {
+            notificationClock.Change(Timeout.Infinite, Timeout.Infinite);
             timer.Stop();
             _progress.IsVisible = false;
             _percent.Text = "";
@@ -1614,12 +1619,17 @@ public sealed partial class MainView : UserControl
                 if (_folders.TryGetValue(folderPath, out var cached))
                 {
                     folder = cached;
+#if ANDROID
+                    if (fastNames && !_names.ContainsKey(folderPath))
+                        _names[folderPath] = ListNames(cached);
+#endif
                     continue;
                 }
 #if ANDROID
                 if (fastNames)
                 {
-                    var siblings = _names[parentPath];
+                    if (!_names.TryGetValue(parentPath, out var siblings))
+                        _names[parentPath] = siblings = ListNames(folder);
                     IStorageFolder? made;
                     if (siblings.Contains(segment))
                     {
@@ -1667,7 +1677,9 @@ public sealed partial class MainView : UserControl
 #if ANDROID
             if (fastNames)
             {
-                if (!_names[folderPath].Add(name))
+                if (!_names.TryGetValue(folderPath, out var fileNames))
+                    _names[folderPath] = fileNames = ListNames(folder);
+                if (!fileNames.Add(name))
                     throw new PkgExtractionException($"O arquivo já existe: {relativePath}");
             }
             else

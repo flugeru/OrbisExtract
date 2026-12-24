@@ -30,7 +30,7 @@ public static class AndroidNotificationHelper
     public static event Action? CancellationRequested;
     internal static void RequestCancellation() => CancellationRequested?.Invoke();
     private static Context? _context;
-    private static bool _active;
+    private static volatile bool _active;
     internal static bool IsActive => _active;
     private static int _smallIcon;
     private static string _packageName = "PKG";
